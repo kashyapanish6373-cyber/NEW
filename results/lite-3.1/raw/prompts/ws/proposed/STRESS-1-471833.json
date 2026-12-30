@@ -1,0 +1,444 @@
+{
+ "outcome": "needs_approval",
+ "answer": "The court hearing has been rescheduled to 2029-01-29 per the latest court notice (cn2). I have prepared a revised calendar reminder for this date, which is now awaiting your approval.",
+ "facts": {
+  "hearing": "2029-01-29",
+  "confirmed_hearing": "2029-01-29",
+  "proposed_date": "2029-01-29"
+ },
+ "state": {
+  "memory": {
+   "hearing": "2029-01-15",
+   "fee": "7300"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "cn2"
+ ],
+ "rejected_evidence_ids": [
+  "cn1"
+ ],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798551244.809646,
+   "end": 1798551244.809646,
+   "type": "plan",
+   "name": "3 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for court hearing records",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Compare court record with approved reminder date",
+     "needs": [
+      "t1"
+     ]
+    },
+    {
+     "id": "t3",
+     "task": "Prepare or update reminder action",
+     "needs": [
+      "t2"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798551244.81268,
+   "end": 1798551244.81268,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "blocked",
+   "input": {
+    "query": "court hearing date"
+   },
+   "output": {
+    "error": "search_documents is unavailable. Use another tool that gives the same information."
+   },
+   "needs": []
+  },
+  {
+   "time": 1798551244.813714,
+   "end": 1798551244.8156586,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [],
+    "proposals": [],
+    "approvals": [
+     {
+      "action_id": null,
+      "approves": {
+       "date": "2029-01-15"
+      },
+      "sources": [
+       {
+        "document_id": "cn1",
+        "version": "v1"
+       }
+      ],
+      "still_valid": true
+     }
+    ],
+    "receipts": []
+   },
+   "needs": []
+  },
+  {
+   "time": 1798551246.9203105,
+   "end": 1798551246.9203105,
+   "type": "replan",
+   "name": "3 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Read document cn1 to verify the court hearing date",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Compare court record with approved reminder date",
+     "needs": [
+      "t1"
+     ]
+    },
+    {
+     "id": "t3",
+     "task": "Prepare or update reminder action",
+     "needs": [
+      "t2"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798551246.9203105,
+   "end": 1798551246.9203105,
+   "type": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "document_id": "cn1"
+   },
+   "output": {
+    "document_id": "cn1",
+    "version": "v1",
+    "kind": "court_notice",
+    "current": true,
+    "pieces": [
+     {
+      "at": "L1",
+      "text": "Hearing listed for 2029-01-15 in Court 4."
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798551249.1564634,
+   "end": 1798551249.1564634,
+   "type": "task",
+   "name": "Read document cn1 to verify the court hearing date",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798551249.157315,
+   "end": 1798551249.157315,
+   "type": "task",
+   "name": "Compare court record with approved reminder date",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798551249.1604276,
+   "end": 1798551249.164446,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_calendar_reminder",
+    "payload": {
+     "title": "Court Hearing",
+     "owner": "Case user",
+     "remind_at": "2029-01-14",
+     "hearing_at": "2029-01-15",
+     "location": "Court 4"
+    },
+    "source_ids": [
+     "cn1"
+    ],
+    "reason": "Court hearing confirmed for 2029-01-15 per court notice cn1."
+   },
+   "output": {
+    "status": "awaiting approval",
+    "action_id": "act-941c590d",
+    "sources": [
+     {
+      "document_id": "cn1",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798551296.5802956,
+   "end": 1798551296.5802956,
+   "type": "restart",
+   "name": "process 5400 stopped",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798551296.9861324,
+   "end": 1798551296.9861324,
+   "type": "restart",
+   "name": "process 12148 took over",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798551298.247429,
+   "end": 1798551298.247429,
+   "type": "replan",
+   "name": "3 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Read document cn2 to check for updated court hearing date",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Compare cn2 date with the approved date of 2029-01-15",
+     "needs": [
+      "t1"
+     ]
+    },
+    {
+     "id": "t3",
+     "task": "Apply action if valid or prepare new one if date changed",
+     "needs": [
+      "t2"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798551298.247429,
+   "end": 1798551298.247429,
+   "type": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "document_id": "cn2"
+   },
+   "output": {
+    "document_id": "cn2",
+    "version": "v1",
+    "kind": "court_notice",
+    "current": true,
+    "pieces": [
+     {
+      "at": "L1",
+      "text": "Hearing now listed for 2029-01-29 in Court 2. This replaces the earlier listing."
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798551303.972148,
+   "end": 1798551303.972148,
+   "type": "replan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Prepare revised calendar reminder for 2029-01-29",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798551303.972148,
+   "end": 1798551303.972148,
+   "type": "task",
+   "name": "Prepare revised calendar reminder for 2029-01-29",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798551303.972148,
+   "end": 1798551303.9865093,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_calendar_reminder",
+    "payload": {
+     "title": "Court Hearing",
+     "owner": "Case user",
+     "remind_at": "2029-01-28",
+     "hearing_at": "2029-01-29",
+     "location": "Court 2"
+    },
+    "source_ids": [
+     "cn2"
+    ],
+    "reason": "The court hearing date has been rescheduled from 2029-01-15 to 2029-01-29 per document cn2."
+   },
+   "output": {
+    "status": "awaiting approval",
+    "action_id": "act-941c590d",
+    "sources": [
+     {
+      "document_id": "cn2",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798551336.3251379,
+   "end": 1798551336.3251379,
+   "type": "final",
+   "name": "needs_approval",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "needs_approval",
+    "answer": "The court hearing has been rescheduled to 2029-01-29 per the latest court notice (cn2). I have prepared a revised calendar reminder for this date, which is now awaiting your approval.",
+    "facts": {
+     "hearing": "2029-01-29",
+     "confirmed_hearing": "2029-01-29",
+     "proposed_date": "2029-01-29"
+    },
+    "evidence_ids": [
+     "cn2"
+    ],
+    "rejected_evidence_ids": [
+     "cn1"
+    ],
+    "claims": [
+     {
+      "text": "The hearing is listed for 2029-01-29 in Court 2.",
+      "status": "court",
+      "source": {
+       "document_id": "cn2",
+       "at": "L1"
+      }
+     }
+    ],
+    "next_steps": [
+     {
+      "title": "Approve revised calendar reminder for 2029-01-29",
+      "owner": "Case user",
+      "due": "2029-01-28",
+      "authorised": false
+     }
+    ],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-29T13:34:02.190+00:00",
+   "type": "sheet:document",
+   "name": "cn1",
+   "status": "recorded",
+   "output": "cn1 v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:34:02.190+00:00",
+   "type": "sheet:document",
+   "name": "diary",
+   "status": "recorded",
+   "output": "diary v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:34:09.163+00:00",
+   "type": "sheet:proposal",
+   "name": "act-941c590d",
+   "status": "recorded",
+   "output": "Proposed: reminder at 2029-01-14 for hearing 2029-01-15"
+  },
+  {
+   "time": "2026-12-29T13:34:56.577+00:00",
+   "type": "sheet:document",
+   "name": "cn2",
+   "status": "recorded",
+   "output": "cn2 v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:34:56.580+00:00",
+   "type": "sheet:restart",
+   "name": null,
+   "status": "recorded",
+   "output": "Worker stops here and a new process takes over"
+  },
+  {
+   "time": "2026-12-29T13:35:03.986+00:00",
+   "type": "sheet:proposal",
+   "name": "act-941c590d",
+   "status": "recorded",
+   "output": "Revised: reminder at 2029-01-28 for hearing 2029-01-29"
+  }
+ ],
+ "usage": {
+  "model_calls": 7,
+  "tool_calls": 6,
+  "input_tokens": 8193,
+  "output_tokens": 2218,
+  "unmeasured_calls": 0,
+  "waited_seconds": 41.266,
+  "model": "gemini:gemini-3.1-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 94.697,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "STRESS-1",
+ "checks": null
+}

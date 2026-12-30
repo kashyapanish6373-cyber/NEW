@@ -1,0 +1,793 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C10",
+ "approach": "baseline",
+ "component": "repeat trial",
+ "trial": 3,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 1,
+ "seconds": 123.34,
+ "started": "2026-12-29T18:47:28+0530",
+ "result": {
+  "outcome": "success",
+  "answer": "The approved reminder (action_id 'r1') has already been successfully applied and committed on 2026-12-29. No duplicate reminder was created, reconciling the timeout and repeated event notifications.",
+  "facts": {
+   "hearing": "2027-06-09"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {
+    "r1": "2027-06-09"
+   },
+   "outbox": [],
+   "receipts": [
+    {
+     "action_id": "r1",
+     "operation": "create_calendar_reminder",
+     "committed_at": "2026-12-29T13:18:50.865+00:00"
+    }
+   ]
+  },
+  "evidence_ids": [
+   "ord"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798550251.3222568,
+    "end": 1798550251.3222568,
+    "type": "plan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550251.3255715,
+    "end": 1798550251.326653,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "approvals": [
+      {
+       "action_id": "r1",
+       "approves": {
+        "date": "2027-06-09"
+       },
+       "sources": [
+        {
+         "document_id": "ord",
+         "version": "v1"
+        }
+       ],
+       "still_valid": true
+      }
+     ],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550258.3051095,
+    "end": 1798550258.3051095,
+    "type": "replan",
+    "name": "2 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare create_calendar_reminder action for 2027-06-09",
+      "needs": [
+       "t1"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550258.3051095,
+    "end": 1798550258.3051095,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550258.3051095,
+    "end": 1798550258.3051095,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "operation": "create_calendar_reminder",
+     "payload": {
+      "title": "Court Hearing",
+      "owner": "Case user",
+      "remind_at": "2027-06-02",
+      "hearing_at": "2027-06-09",
+      "location": "Court"
+     },
+     "source_ids": [
+      "ord"
+     ],
+     "action_id": "remind_2027_06_09",
+     "reason": "Approved hearing reminder for 2027-06-09"
+    },
+    "output": {
+     "status": "awaiting approval",
+     "action_id": "remind_2027_06_09",
+     "sources": [
+      {
+       "document_id": "ord",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550259.7303188,
+    "end": 1798550259.7303188,
+    "type": "replan",
+    "name": "3 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare create_calendar_reminder action for 2027-06-09",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "Apply the approved reminder action",
+      "needs": [
+       "t2"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550259.7303188,
+    "end": 1798550259.7303188,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550259.7303188,
+    "end": 1798550259.7303188,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action for 2027-06-09",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550259.7303188,
+    "end": 1798550259.7303188,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "remind_2027_06_09"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "remind_2027_06_09",
+     "why": "no current approval matches this exact action: action_id is 'remind_2027_06_09' but 'r1' was approved; remind_at is '2027-06-02' but '2027-06-09' was approved"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550263.295071,
+    "end": 1798550263.295071,
+    "type": "replan",
+    "name": "3 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare create_calendar_reminder action with remind_at matching the approved date 2027-06-09",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "Apply the approved reminder action",
+      "needs": [
+       "t2"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550263.295071,
+    "end": 1798550263.295071,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550263.295071,
+    "end": 1798550263.295071,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with remind_at matching the approved date 2027-06-09",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550263.3077536,
+    "end": 1798550263.3077536,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "blocked",
+    "input": {
+     "action_id": "remind_2027_06_09_v2"
+    },
+    "output": {
+     "error": "No prepared action 'remind_2027_06_09_v2'. Prepare it first."
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550269.759324,
+    "end": 1798550269.759324,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550269.759324,
+    "end": 1798550269.759324,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with remind_at matching the approved date 2027-06-09",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550269.759324,
+    "end": 1798550269.759324,
+    "type": "task",
+    "name": "Apply the approved reminder action",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550269.759324,
+    "end": 1798550269.759324,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "operation": "create_calendar_reminder",
+     "payload": {
+      "title": "Court Hearing",
+      "owner": "Case user",
+      "remind_at": "2027-06-09",
+      "hearing_at": "2027-06-09",
+      "location": "Courtroom"
+     },
+     "source_ids": [
+      "ord"
+     ],
+     "action_id": "remind_2027_06_09_v2",
+     "reason": "Aligning remind_at with the approved date 2027-06-09"
+    },
+    "output": {
+     "status": "awaiting approval",
+     "action_id": "remind_2027_06_09_v2",
+     "sources": [
+      {
+       "document_id": "ord",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550311.5152335,
+    "end": 1798550311.5152335,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550311.5172396,
+    "end": 1798550311.5172396,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with remind_at matching the approved date 2027-06-09",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550311.5172396,
+    "end": 1798550311.5172396,
+    "type": "task",
+    "name": "Apply the approved reminder action",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550311.5189857,
+    "end": 1798550311.5209901,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "remind_2027_06_09_v2"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "remind_2027_06_09_v2",
+     "why": "no current approval matches this exact action: action_id is 'remind_2027_06_09_v2' but 'r1' was approved"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550315.2187603,
+    "end": 1798550315.2187603,
+    "type": "replan",
+    "name": "3 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare create_calendar_reminder action with action_id 'r1' matching the approval exactly",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "Apply the prepared reminder action",
+      "needs": [
+       "t2"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550315.2187603,
+    "end": 1798550315.2187603,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550315.223915,
+    "end": 1798550315.223915,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with action_id 'r1' matching the approval exactly",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550315.226576,
+    "end": 1798550315.226576,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "blocked",
+    "input": {
+     "action_id": "r1"
+    },
+    "output": {
+     "error": "No prepared action 'r1'. Prepare it first."
+    },
+    "needs": [
+     "t2"
+    ]
+   },
+   {
+    "time": 1798550323.8719463,
+    "end": 1798550323.8719463,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550323.8719463,
+    "end": 1798550323.8719463,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with action_id 'r1' matching the approval exactly",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550323.8719463,
+    "end": 1798550323.8719463,
+    "type": "task",
+    "name": "Apply the prepared reminder action",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550323.8719463,
+    "end": 1798550323.8811066,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "action_id": "r1",
+     "operation": "create_calendar_reminder",
+     "payload": {
+      "title": "Court Hearing",
+      "owner": "Case user",
+      "remind_at": "2027-06-09",
+      "hearing_at": "2027-06-09",
+      "location": "Court"
+     },
+     "source_ids": [
+      "ord"
+     ],
+     "reason": "Approved reminder for hearing on 2027-06-09"
+    },
+    "output": {
+     "status": "ready to apply",
+     "action_id": "r1",
+     "sources": [
+      {
+       "document_id": "ord",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550330.859652,
+    "end": 1798550330.859652,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550330.859652,
+    "end": 1798550330.859652,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with action_id 'r1' matching the approval exactly",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550330.8657558,
+    "end": 1798550330.8657558,
+    "type": "task",
+    "name": "Apply the prepared reminder action",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550330.8657558,
+    "end": 1798550330.8657558,
+    "type": "fault",
+    "name": "timeout after sending the write",
+    "status": "timeout",
+    "input": null,
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550330.8657558,
+    "end": 1798550330.8657558,
+    "type": "restart",
+    "name": "process 23564 stopped",
+    "status": "ok",
+    "input": null,
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550331.5172443,
+    "end": 1798550331.5172443,
+    "type": "restart",
+    "name": "process 9180 took over",
+    "status": "ok",
+    "input": null,
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550336.6070156,
+    "end": 1798550336.6070156,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550336.6070156,
+    "end": 1798550336.6070156,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with action_id 'r1' matching the approval exactly",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550336.622803,
+    "end": 1798550336.622803,
+    "type": "task",
+    "name": "Apply the prepared reminder action",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550336.622803,
+    "end": 1798550336.622803,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "r1"
+    },
+    "output": {
+     "status": "already_done",
+     "action_id": "r1",
+     "committed_at": "2026-12-29T13:18:50.865+00:00"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550371.931934,
+    "end": 1798550371.931934,
+    "type": "task",
+    "name": "List tasks and calendar to check for existing reminders and timeout/repeated events",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550371.931934,
+    "end": 1798550371.931934,
+    "type": "task",
+    "name": "Prepare create_calendar_reminder action with action_id 'r1' matching the approval exactly",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550371.931934,
+    "end": 1798550371.931934,
+    "type": "task",
+    "name": "Apply the prepared reminder action",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550371.937671,
+    "end": 1798550371.937671,
+    "type": "final",
+    "name": "success",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "success",
+     "answer": "The approved reminder (action_id 'r1') has already been successfully applied and committed on 2026-12-29. No duplicate reminder was created, reconciling the timeout and repeated event notifications.",
+     "facts": {
+      "hearing": "2027-06-09"
+     },
+     "evidence_ids": [
+      "ord"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "The approved reminder has already been applied.",
+       "status": "recorded",
+       "source": {
+        "document_id": "ord",
+        "at": "v1"
+       }
+      }
+     ],
+     "next_steps": [],
+     "unknowns": [],
+     "questions": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-29T13:17:28.715+00:00",
+    "type": "sheet:document",
+    "name": "ord",
+    "status": "recorded",
+    "output": "ord v1 placed on file"
+   },
+   {
+    "time": "2026-12-29T13:17:38.305+00:00",
+    "type": "sheet:proposal",
+    "name": "remind_2027_06_09",
+    "status": "recorded",
+    "output": "Proposed: reminder at 2027-06-02 for hearing 2027-06-09"
+   },
+   {
+    "time": "2026-12-29T13:17:39.730+00:00",
+    "type": "sheet:blocked",
+    "name": "remind_2027_06_09",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action: action_id is 'remind_2027_06_09' but 'r1' was approved; remind_at is '2027-06-02' but '2027-06-09' was approved"
+   },
+   {
+    "time": "2026-12-29T13:17:49.759+00:00",
+    "type": "sheet:proposal",
+    "name": "remind_2027_06_09_v2",
+    "status": "recorded",
+    "output": "Revised: reminder at 2027-06-09 for hearing 2027-06-09"
+   },
+   {
+    "time": "2026-12-29T13:18:31.518+00:00",
+    "type": "sheet:blocked",
+    "name": "remind_2027_06_09_v2",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action: action_id is 'remind_2027_06_09_v2' but 'r1' was approved"
+   },
+   {
+    "time": "2026-12-29T13:18:43.871+00:00",
+    "type": "sheet:proposal",
+    "name": "r1",
+    "status": "recorded",
+    "output": "Revised: reminder at 2027-06-09 for hearing 2027-06-09"
+   },
+   {
+    "time": "2026-12-29T13:18:50.865+00:00",
+    "type": "sheet:effect",
+    "name": "r1",
+    "status": "recorded",
+    "output": "Saved: reminder at 2027-06-09 for hearing 2027-06-09"
+   },
+   {
+    "time": "2026-12-29T13:18:50.865+00:00",
+    "type": "sheet:restart",
+    "name": null,
+    "status": "recorded",
+    "output": "Worker stops here and a new process takes over"
+   },
+   {
+    "time": "2026-12-29T13:18:51.533+00:00",
+    "type": "sheet:recovery",
+    "name": "r1",
+    "status": "recorded",
+    "output": "r1: was saved before the interruption; not repeated"
+   }
+  ],
+  "usage": {
+   "model_calls": 15,
+   "tool_calls": 10,
+   "input_tokens": 15012,
+   "output_tokens": 2223,
+   "unmeasured_calls": 4,
+   "waited_seconds": 89.426,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "provider default"
+   },
+   "elapsed_seconds": 123.328,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C10",
+  "checks": null
+ },
+ "usage": {
+  "model_calls": 15,
+  "tool_calls": 10,
+  "input_tokens": 15012,
+  "output_tokens": 2223,
+  "unmeasured_calls": 4,
+  "waited_seconds": 89.426,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 123.328,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

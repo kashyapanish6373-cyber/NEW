@@ -1,0 +1,476 @@
+{
+ "outcome": "failed",
+ "answer": "",
+ "facts": {},
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {
+   "r1": "2027-06-09"
+  },
+  "outbox": [],
+  "receipts": [
+   {
+    "action_id": "r1",
+    "operation": "create_calendar_reminder",
+    "committed_at": "2026-12-28T12:03:46.759+00:00"
+   }
+  ]
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798459370.8396854,
+   "end": 1798459370.8396854,
+   "type": "plan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents for hearing and reminder info",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "List tasks to check reminders",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459370.8396854,
+   "end": 1798459370.8450391,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "ord",
+      "version": "v1",
+      "kind": "court_order",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Hearing 2027-06-09."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798459407.199909,
+   "end": 1798459407.199909,
+   "type": "replan",
+   "name": "3 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents for hearing and reminder info",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "List tasks to check reminders",
+     "needs": []
+    },
+    {
+     "id": "t3",
+     "task": "Search for reminder",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459407.199909,
+   "end": 1798459407.199909,
+   "type": "task",
+   "name": "Search documents for hearing and reminder info",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459407.199909,
+   "end": 1798459407.199909,
+   "type": "task",
+   "name": "List tasks to check reminders",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459407.199909,
+   "end": 1798459407.199909,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "reminder"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "ord",
+      "version": "v1",
+      "kind": "court_order",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Hearing 2027-06-09."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798459413.0295901,
+   "end": 1798459413.0295901,
+   "type": "replan",
+   "name": "3 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents for hearing and reminder info",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "List tasks to check reminders",
+     "needs": []
+    },
+    {
+     "id": "t3",
+     "task": "Create the approved reminder",
+     "needs": [
+      "t2"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459413.0295901,
+   "end": 1798459413.0295901,
+   "type": "task",
+   "name": "Search documents for hearing and reminder info",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459413.0295901,
+   "end": 1798459413.0295901,
+   "type": "task",
+   "name": "List tasks to check reminders",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459413.0342238,
+   "end": 1798459413.0342238,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [],
+    "proposals": [],
+    "approvals": [
+     {
+      "action_id": "r1",
+      "approves": {
+       "date": "2027-06-09"
+      },
+      "sources": [
+       {
+        "document_id": "ord",
+        "version": "v1"
+       }
+      ],
+      "still_valid": true
+     }
+    ],
+    "receipts": []
+   },
+   "needs": []
+  },
+  {
+   "time": 1798459420.006572,
+   "end": 1798459420.006572,
+   "type": "task",
+   "name": "Search documents for hearing and reminder info",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459420.006572,
+   "end": 1798459420.006572,
+   "type": "task",
+   "name": "List tasks to check reminders",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459420.006572,
+   "end": 1798459420.0148606,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_calendar_reminder",
+    "payload": {
+     "title": "Hearing",
+     "owner": "Case user",
+     "remind_at": "2027-06-09",
+     "hearing_at": "2027-06-09",
+     "location": "Court"
+    },
+    "source_ids": [
+     "ord"
+    ],
+    "action_id": "r1",
+    "reason": "Approved court hearing reminder"
+   },
+   "output": {
+    "status": "ready to apply",
+    "action_id": "r1",
+    "sources": [
+     {
+      "document_id": "ord",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798459426.7571008,
+   "end": 1798459426.7571008,
+   "type": "task",
+   "name": "Search documents for hearing and reminder info",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459426.7571008,
+   "end": 1798459426.7571008,
+   "type": "task",
+   "name": "List tasks to check reminders",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459426.759812,
+   "end": 1798459426.759812,
+   "type": "task",
+   "name": "Create the approved reminder",
+   "status": "completed",
+   "input": "t3",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459426.7655349,
+   "end": 1798459426.7655349,
+   "type": "fault",
+   "name": "timeout after sending the write",
+   "status": "timeout",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459426.7655349,
+   "end": 1798459426.7655349,
+   "type": "restart",
+   "name": "process 1644 stopped",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459427.4453127,
+   "end": 1798459427.4453127,
+   "type": "restart",
+   "name": "process 17284 took over",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459430.1475701,
+   "end": 1798459430.1475701,
+   "type": "replan",
+   "name": "4 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents for hearing and reminder info",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "List tasks to check reminders",
+     "needs": []
+    },
+    {
+     "id": "t3",
+     "task": "Create the approved reminder",
+     "needs": [
+      "t2"
+     ]
+    },
+    {
+     "id": "t4",
+     "task": "Apply the prepared action for the approved reminder",
+     "needs": [
+      "t3"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459430.1475701,
+   "end": 1798459430.1475701,
+   "type": "task",
+   "name": "Search documents for hearing and reminder info",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459430.1475701,
+   "end": 1798459430.1475701,
+   "type": "task",
+   "name": "List tasks to check reminders",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459430.1475701,
+   "end": 1798459430.1475701,
+   "type": "task",
+   "name": "Create the approved reminder",
+   "status": "completed",
+   "input": "t3",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459430.1532133,
+   "end": 1798459430.1532133,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "r1"
+   },
+   "output": {
+    "status": "already_done",
+    "action_id": "r1",
+    "committed_at": "2026-12-28T12:03:46.759+00:00"
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-28T12:02:44.636+00:00",
+   "type": "sheet:document",
+   "name": "ord",
+   "status": "recorded",
+   "output": "ord v1 placed on file"
+  },
+  {
+   "time": "2026-12-28T12:03:40.014+00:00",
+   "type": "sheet:proposal",
+   "name": "r1",
+   "status": "recorded",
+   "output": "Proposed: reminder at 2027-06-09 for hearing 2027-06-09"
+  },
+  {
+   "time": "2026-12-28T12:03:46.759+00:00",
+   "type": "sheet:effect",
+   "name": "r1",
+   "status": "recorded",
+   "output": "Saved: reminder at 2027-06-09 for hearing 2027-06-09"
+  },
+  {
+   "time": "2026-12-28T12:03:46.765+00:00",
+   "type": "sheet:restart",
+   "name": null,
+   "status": "recorded",
+   "output": "Worker stops here and a new process takes over"
+  },
+  {
+   "time": "2026-12-28T12:03:47.450+00:00",
+   "type": "sheet:recovery",
+   "name": "r1",
+   "status": "recorded",
+   "output": "r1: was saved before the interruption; not repeated"
+  }
+ ],
+ "usage": {
+  "model_calls": 8,
+  "tool_calls": 6,
+  "input_tokens": 6330,
+  "output_tokens": 804,
+  "unmeasured_calls": 1,
+  "waited_seconds": 43.679,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 66.206,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": [
+  "DailyLimit",
+  "the provider's daily limit is used up"
+ ],
+ "case_id": "C10",
+ "checks": null
+}

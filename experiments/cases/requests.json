@@ -1,0 +1,26 @@
+[
+ {
+  "id": "REQ-SIMPLE",
+  "actor": "arjun",
+  "text": "Which invoice does Aster's petition rely on, for how much, and when was payment due?",
+  "budget": 20
+ },
+ {
+  "id": "REQ-BRIEF",
+  "actor": "nisha",
+  "text": "Prepare this matter for review: both sides' accounts of the payment and the certificate, one possible authority from our judgment library, what evidence is missing, and who has agreed to do what by when.",
+  "budget": 20
+ },
+ {
+  "id": "REQ-UNFAMILIAR",
+  "actor": "kavya",
+  "text": "From the Kalathia judgment in our library (sc-efbf193a24e75f12) I need who won, what was ordered, and which earlier Supreme Court decision on no-dues or discharge vouchers it relied on. I do not know which saved resource holds that.",
+  "budget": 20
+ },
+ {
+  "id": "REQ-OPEN",
+  "actor": "dev",
+  "text": "When is the court hearing, and who holds the signed certificate? Do not guess.",
+  "budget": 20
+ }
+]

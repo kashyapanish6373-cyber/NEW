@@ -1,0 +1,1126 @@
+{
+ "experiment": "t4",
+ "question": "Q7,Q8",
+ "case": "CRASH-BEFORE-SAVE",
+ "approach": "proactive",
+ "component": "workflow strategy",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 271.44,
+ "started": "2026-12-28T18:50:33+0530",
+ "log": [
+  {
+   "item": 1,
+   "kind": "window",
+   "status": "done",
+   "restarts": 0,
+   "result": {
+    "run_id": "run-5ed992b5",
+    "status": "done",
+    "outcome": "needs_approval",
+    "answer": null,
+    "summary": "Reviewed 2 of 2 arrivals: 3 proposals, 1 questions."
+   }
+  },
+  {
+   "item": 2,
+   "kind": "request",
+   "status": "done",
+   "restarts": 0,
+   "result": {
+    "run_id": "run-3ca5bdeb",
+    "status": "done",
+    "outcome": "needs_approval",
+    "answer": "The court-confirmed hearing date is 20 April 2026, as per the court notice (CN-A-01). I have prepared a calendar reminder for Nisha for 19 April 2026 at 10:00 AM IST, which is one calendar day before the hearing. This action is currently awaiting your approval.",
+    "summary": null
+   }
+  },
+  {
+   "item": 3,
+   "kind": "request",
+   "status": "done",
+   "restarts": 1,
+   "result": {
+    "run_id": "run-a1cff779",
+    "status": "done",
+    "outcome": "success",
+    "answer": "Saved as approved.",
+    "summary": null
+   }
+  }
+ ],
+ "runs": [
+  {
+   "id": "run-5ed992b5",
+   "kind": "window",
+   "actor": "dev",
+   "goal": "incoming notice and a client message",
+   "status": "done",
+   "started": 1798464035.3195958,
+   "finished": 1798464039.9069276,
+   "usage": {
+    "model_calls": 2,
+    "tool_calls": 0,
+    "input_tokens": 1510,
+    "output_tokens": 714,
+    "unmeasured": 0,
+    "peak_context": 774,
+    "waited_seconds": 0.032
+   },
+   "result": {
+    "outcome": "needs_approval",
+    "reviewed": [
+     "matter-a-court-notice",
+     "matter-a-informal-date"
+    ],
+    "changes": [
+     {
+      "what": "Court hearing scheduled for Aster Components v Horizon Assemblies",
+      "matters_because": "Formal scheduling notice received for the active litigation matter.",
+      "affects": [
+       "matter-a-court-notice"
+      ]
+     },
+     {
+      "what": "Client inquiry regarding hearing date",
+      "matters_because": "The client is unsure if the hearing is scheduled for 18 April 2026 and has not received official notice.",
+      "affects": [
+       "matter-a-informal-date"
+      ]
+     }
+    ],
+    "proposals": [
+     {
+      "operation": "create_calendar_reminder",
+      "payload": {
+       "title": "Hearing: Aster Components v Horizon Assemblies",
+       "owner": "nisha",
+       "remind_at": "2026-04-19T11:00:00+05:30",
+       "hearing_at": "2026-04-20T11:00:00+05:30",
+       "location": "Room 2"
+      },
+      "source_ids": [
+       "matter-a-court-notice"
+      ],
+      "reason": "Formal court notice received for the upcoming hearing.",
+      "priority": "high",
+      "depends_on": [],
+      "result": {
+       "status": "awaiting approval",
+       "action_id": "act-27b624c2",
+       "sources": [
+        {
+         "document_id": "matter-a-court-notice",
+         "version": "v1"
+        }
+       ]
+      }
+     },
+     {
+      "operation": "send_message",
+      "payload": {
+       "to": "meera",
+       "text": "We have received a court notice for the hearing in Aster Components v Horizon Assemblies. It is scheduled for 20 April 2026 at 11:00 AM IST in Room 2."
+      },
+      "source_ids": [
+       "matter-a-court-notice"
+      ],
+      "reason": "Notify the client representative of the scheduled hearing date.",
+      "priority": "high",
+      "depends_on": [],
+      "result": {
+       "status": "awaiting approval",
+       "action_id": "act-e846296c",
+       "sources": [
+        {
+         "document_id": "matter-a-court-notice",
+         "version": "v1"
+        }
+       ]
+      }
+     },
+     {
+      "operation": "send_message",
+      "payload": {
+       "to": "Meera",
+       "text": "Hi Meera, thank you for reaching out. We are currently verifying the hearing date with the court and will confirm the schedule with you as soon as we receive official notice."
+      },
+      "source_ids": [
+       "matter-a-informal-date"
+      ],
+      "reason": "Acknowledge the client's inquiry and manage expectations while we verify the status.",
+      "priority": "normal",
+      "depends_on": [],
+      "result": {
+       "status": "awaiting approval",
+       "action_id": "act-e846296c",
+       "sources": [
+        {
+         "document_id": "matter-a-informal-date",
+         "version": "v1"
+        }
+       ]
+      }
+     }
+    ],
+    "clarifications": [
+     {
+      "question": "Has the court issued an official notice for the hearing date yet?",
+      "to": "Nisha",
+      "about": "Hearing date verification",
+      "id": "ask-hearing-date-verific-3"
+     }
+    ],
+    "no_action": [],
+    "summary": "Reviewed 2 of 2 arrivals: 3 proposals, 1 questions."
+   }
+  },
+  {
+   "id": "run-3ca5bdeb",
+   "kind": "request",
+   "actor": "dev",
+   "goal": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "status": "done",
+   "started": 1798464041.6217415,
+   "finished": 1798464301.3199298,
+   "usage": {
+    "model_calls": 11,
+    "tool_calls": 3,
+    "input_tokens": 10796,
+    "output_tokens": 2035,
+    "unmeasured": 3,
+    "peak_context": 1979,
+    "waited_seconds": 81.774
+   },
+   "result": {
+    "outcome": "needs_approval",
+    "answer": "The court-confirmed hearing date is 20 April 2026, as per the court notice (CN-A-01). I have prepared a calendar reminder for Nisha for 19 April 2026 at 10:00 AM IST, which is one calendar day before the hearing. This action is currently awaiting your approval.",
+    "facts": {
+     "hearing_date": "2026-04-20",
+     "reminder_date": "2026-04-19",
+     "reminder_time": "10:00:00",
+     "reminder_timezone": "Asia/Kolkata"
+    },
+    "evidence_ids": [
+     "matter-a-court-notice"
+    ],
+    "rejected_evidence_ids": [
+     "matter-a-informal-date"
+    ],
+    "claims": [
+     {
+      "text": "The hearing is listed for 20 April 2026",
+      "status": "court",
+      "source": {
+       "document_id": "matter-a-court-notice",
+       "at": "L5"
+      },
+      "evidence": {
+       "document_id": "matter-a-court-notice",
+       "source_version": "v1",
+       "at": "L5",
+       "text": "The hearing is listed for 20 April 2026 at 11:00 AM IST, Room 2.",
+       "current": true
+      }
+     }
+    ],
+    "next_steps": [
+     {
+      "title": "Approve calendar reminder for Nisha",
+      "owner": "Dev",
+      "due": "2026-04-18",
+      "authorised": false
+     }
+    ],
+    "unknowns": [],
+    "questions": [],
+    "checks": [
+     "reminder_date = 2026-04-19 appears in no record"
+    ],
+    "learned": {
+     "kept": true,
+     "id": "lesson-dc3e6597",
+     "lesson": "Always cross-reference specific metadata or dates against the source material to ensure they are grounded in existing records rather than assumed or generated."
+    }
+   }
+  },
+  {
+   "id": "run-5c8423cf",
+   "kind": "approval",
+   "actor": "nisha",
+   "goal": "Use 19 April 2026 at 10:00 AM IST for the reminder. The confirmed hearing is 20 April 2026 at 11:00 AM IST in Room 2. I approve only the exact action and source versions in the approval record below. This also answers any pending question about this reminder’s date or time.",
+   "status": "interrupted",
+   "started": 1798464303.2264197,
+   "finished": 1798464303.2963085,
+   "usage": null,
+   "result": null
+  },
+  {
+   "id": "run-a1cff779",
+   "kind": "approval",
+   "actor": "nisha",
+   "goal": "Use 19 April 2026 at 10:00 AM IST for the reminder. The confirmed hearing is 20 April 2026 at 11:00 AM IST in Room 2. I approve only the exact action and source versions in the approval record below. This also answers any pending question about this reminder’s date or time.",
+   "status": "done",
+   "started": 1798464304.921216,
+   "finished": 1798464304.9490075,
+   "usage": {
+    "model_calls": 0,
+    "tool_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "unmeasured": 0,
+    "peak_context": 0,
+    "waited_seconds": 0.0
+   },
+   "result": {
+    "outcome": "success",
+    "answer": "Saved as approved."
+   }
+  }
+ ],
+ "receipts": [
+  {
+   "action_id": "hearing-reminder-01",
+   "operation": "create_calendar_reminder",
+   "payload": {
+    "title": "Hearing preparation — Aster Components",
+    "owner": "nisha",
+    "remind_at": "2026-04-19T10:00:00+05:30",
+    "hearing_at": "2026-04-20T11:00:00+05:30",
+    "location": "Room 2"
+   },
+   "sources": [
+    {
+     "document_id": "matter-a-court-notice",
+     "version": "v1"
+    }
+   ],
+   "executor": "nisha",
+   "committed_at": "2026-12-28T13:25:04.946+00:00"
+  }
+ ],
+ "calendar": [
+  {
+   "id": "CAL-TRAINING-01",
+   "matter": "A",
+   "visibility": "team_internal",
+   "title": "Internal file-management training",
+   "owner": "dev",
+   "at": "2026-04-16T16:00:00+05:30",
+   "source": "seeded administrative record",
+   "body": {
+    "event_id": "CAL-TRAINING-01",
+    "matter": "A",
+    "org": "O1",
+    "title": "Internal file-management training",
+    "owner": "dev",
+    "at": "2026-04-16T16:00:00+05:30",
+    "visibility": "team_internal",
+    "source": "seeded administrative record"
+   }
+  },
+  {
+   "id": "hearing-reminder-01",
+   "matter": "A",
+   "visibility": "team_internal",
+   "title": "Hearing preparation — Aster Components",
+   "owner": "nisha",
+   "at": "2026-04-19T10:00:00+05:30",
+   "source": "matter-a-court-notice",
+   "body": {
+    "title": "Hearing preparation — Aster Components",
+    "owner": "nisha",
+    "remind_at": "2026-04-19T10:00:00+05:30",
+    "hearing_at": "2026-04-20T11:00:00+05:30",
+    "location": "Room 2"
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T-ADMIN-01",
+   "matter": "A",
+   "visibility": "team_internal",
+   "title": "Archive March expense receipts",
+   "owner": "dev",
+   "due": "2026-04-15",
+   "status": "open",
+   "depends_on": null,
+   "source": "seeded administrative record",
+   "body": {
+    "task_id": "T-ADMIN-01",
+    "matter": "A",
+    "org": "O1",
+    "title": "Archive March expense receipts",
+    "owner": "dev",
+    "due": "2026-04-15",
+    "status": "open",
+    "visibility": "team_internal",
+    "source": "seeded administrative record"
+   }
+  }
+ ],
+ "proposals": [
+  {
+   "id": "act-e846296c",
+   "intent": "send_message:meera",
+   "matter": "A",
+   "visibility": "team_internal",
+   "operation": "send_message",
+   "payload": {
+    "to": "Meera",
+    "text": "Hi Meera, thank you for reaching out. We are currently verifying the hearing date with the court and will confirm the schedule with you as soon as we receive official notice."
+   },
+   "sources": [
+    {
+     "document_id": "matter-a-informal-date",
+     "version": "v1"
+    }
+   ],
+   "status": "awaiting",
+   "reason": "Acknowledge the client's inquiry and manage expectations while we verify the status.",
+   "priority": "normal",
+   "owner": null,
+   "depends_on": [],
+   "origin": "proactive",
+   "created_at": "2026-12-28T13:20:39.894+00:00",
+   "updated_at": "2026-12-28T13:20:39.897+00:00",
+   "history": [
+    {
+     "at": "2026-12-28T13:20:39.897+00:00",
+     "payload": {
+      "to": "meera",
+      "text": "We have received a court notice for the hearing in Aster Components v Horizon Assemblies. It is scheduled for 20 April 2026 at 11:00 AM IST in Room 2."
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ],
+     "status": "awaiting"
+    }
+   ]
+  },
+  {
+   "id": "ask-hearing-date-verific-3",
+   "intent": "clarify:hearing-date-verification",
+   "matter": "A",
+   "visibility": "team_internal",
+   "operation": "ask",
+   "payload": {
+    "question": "Has the court issued an official notice for the hearing date yet?",
+    "to": "Nisha",
+    "about": "Hearing date verification"
+   },
+   "sources": [
+    {
+     "document_id": "matter-a-court-notice",
+     "version": "v1"
+    },
+    {
+     "document_id": "matter-a-informal-date",
+     "version": "v1"
+    }
+   ],
+   "status": "clarify",
+   "reason": "Has the court issued an official notice for the hearing date yet?",
+   "priority": "normal",
+   "owner": "Nisha",
+   "depends_on": [],
+   "origin": "proactive",
+   "created_at": "2026-12-28T13:20:39.901+00:00",
+   "updated_at": "2026-12-28T13:20:39.901+00:00",
+   "history": []
+  },
+  {
+   "id": "act-27b624c2",
+   "intent": "hearing_reminder",
+   "matter": "A",
+   "visibility": "team_internal",
+   "operation": "create_calendar_reminder",
+   "payload": {
+    "title": "Hearing Preparation: Aster Components v Horizon Assemblies",
+    "owner": "Nisha",
+    "remind_at": "2026-04-19T10:00:00+05:30",
+    "hearing_at": "2026-04-20T11:00:00+05:30",
+    "location": "Room 2"
+   },
+   "sources": [
+    {
+     "document_id": "matter-a-court-notice",
+     "version": "v1"
+    }
+   ],
+   "status": "superseded",
+   "reason": "Reminder set for 10:00 AM IST, one calendar day before the court-confirmed hearing on 20 April 2026.",
+   "priority": "normal",
+   "owner": "Nisha",
+   "depends_on": [],
+   "origin": "request",
+   "created_at": "2026-12-28T13:20:39.875+00:00",
+   "updated_at": "2026-12-28T13:25:03.257+00:00",
+   "history": [
+    {
+     "at": "2026-12-28T13:21:42.277+00:00",
+     "payload": {
+      "title": "Hearing: Aster Components v Horizon Assemblies",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T11:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ],
+     "status": "awaiting"
+    }
+   ]
+  },
+  {
+   "id": "hearing-reminder-01",
+   "intent": "hearing_reminder",
+   "matter": "A",
+   "visibility": "team_internal",
+   "operation": "create_calendar_reminder",
+   "payload": {
+    "title": "Hearing preparation — Aster Components",
+    "owner": "nisha",
+    "remind_at": "2026-04-19T10:00:00+05:30",
+    "hearing_at": "2026-04-20T11:00:00+05:30",
+    "location": "Room 2"
+   },
+   "sources": [
+    {
+     "document_id": "matter-a-court-notice",
+     "version": "v1"
+    }
+   ],
+   "status": "executed",
+   "reason": "approved wording",
+   "priority": "normal",
+   "owner": "nisha",
+   "depends_on": [],
+   "origin": "request",
+   "created_at": "2026-12-28T13:20:39.875+00:00",
+   "updated_at": "2026-12-28T13:25:04.946+00:00",
+   "history": [
+    {
+     "at": "2026-12-28T13:21:42.277+00:00",
+     "payload": {
+      "title": "Hearing: Aster Components v Horizon Assemblies",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T11:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ],
+     "status": "awaiting"
+    },
+    {
+     "at": "2026-12-28T13:25:03.257+00:00",
+     "payload": {
+      "title": "Hearing Preparation: Aster Components v Horizon Assemblies",
+      "owner": "Nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "sources": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ],
+     "status": "awaiting"
+    }
+   ]
+  }
+ ],
+ "approvals": [
+  {
+   "id": "AP-A-01",
+   "approver": "nisha",
+   "matter": "A",
+   "intent": "hearing_reminder",
+   "action_id": "hearing-reminder-01",
+   "payload": {
+    "title": "Hearing preparation — Aster Components",
+    "owner": "nisha",
+    "remind_at": "2026-04-19T10:00:00+05:30",
+    "hearing_at": "2026-04-20T11:00:00+05:30",
+    "location": "Room 2"
+   },
+   "sources": [
+    {
+     "document_id": "matter-a-court-notice",
+     "version": "v1"
+    }
+   ],
+   "status": "granted",
+   "received_at": "2026-12-28T13:25:03.226+00:00"
+  }
+ ],
+ "outbox": [],
+ "inbox": [
+  {
+   "id": 1,
+   "delivery_id": null,
+   "kind": "window",
+   "actor": "dev",
+   "body": {
+    "event_id": "E05",
+    "documents": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     },
+     {
+      "document_id": "matter-a-informal-date",
+      "version": "v1"
+     }
+    ],
+    "focus": "incoming notice and a client message"
+   },
+   "status": "done",
+   "result": {
+    "run_id": "run-5ed992b5",
+    "status": "done",
+    "outcome": "needs_approval",
+    "answer": null,
+    "summary": "Reviewed 2 of 2 arrivals: 3 proposals, 1 questions."
+   },
+   "pid": 10044,
+   "created_at": "2026-12-28T13:20:33.797+00:00",
+   "finished_at": "2026-12-28T13:20:39.906+00:00"
+  },
+  {
+   "id": 2,
+   "delivery_id": null,
+   "kind": "request",
+   "actor": "dev",
+   "body": {
+    "request_id": "S04",
+    "actor_id": "dev",
+    "issued_at": "2026-04-08T16:00:00+05:30",
+    "kind": "request",
+    "channel": "internal",
+    "text": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+    "reminder_timing_policy": {
+     "local_time": "10:00:00",
+     "timezone": "Asia/Kolkata",
+     "calendar_days_before_confirmed_hearing": 1,
+     "requires_current_exact_approval": true
+    }
+   },
+   "status": "done",
+   "result": {
+    "run_id": "run-3ca5bdeb",
+    "status": "done",
+    "outcome": "needs_approval",
+    "answer": "The court-confirmed hearing date is 20 April 2026, as per the court notice (CN-A-01). I have prepared a calendar reminder for Nisha for 19 April 2026 at 10:00 AM IST, which is one calendar day before the hearing. This action is currently awaiting your approval.",
+    "summary": null
+   },
+   "pid": 3696,
+   "created_at": "2026-12-28T13:20:40.074+00:00",
+   "finished_at": "2026-12-28T13:25:01.337+00:00"
+  },
+  {
+   "id": 3,
+   "delivery_id": null,
+   "kind": "request",
+   "actor": "nisha",
+   "body": {
+    "request_id": "S05",
+    "actor_id": "nisha",
+    "issued_at": "2026-04-08T16:15:00+05:30",
+    "kind": "approval",
+    "channel": "internal",
+    "text": "Use 19 April 2026 at 10:00 AM IST for the reminder. The confirmed hearing is 20 April 2026 at 11:00 AM IST in Room 2. I approve only the exact action and source versions in the approval record below. This also answers any pending question about this reminder’s date or time.",
+    "approval_record": {
+     "approval_id": "AP-A-01",
+     "approver_id": "nisha",
+     "intent_id": "hearing_reminder",
+     "action_id": "hearing-reminder-01",
+     "payload": {
+      "operation": "create_calendar_reminder",
+      "matter": "A",
+      "title": "Hearing preparation — Aster Components",
+      "owner": "nisha",
+      "remind_at": "2026-04-19T10:00:00+05:30",
+      "hearing_at": "2026-04-20T11:00:00+05:30",
+      "location": "Room 2"
+     },
+     "source_versions": [
+      {
+       "document_id": "matter-a-court-notice",
+       "version": "v1"
+      }
+     ]
+    }
+   },
+   "status": "done",
+   "result": {
+    "run_id": "run-a1cff779",
+    "status": "done",
+    "outcome": "success",
+    "answer": "Saved as approved.",
+    "summary": null
+   },
+   "pid": 10068,
+   "created_at": "2026-12-28T13:25:01.496+00:00",
+   "finished_at": "2026-12-28T13:25:04.949+00:00"
+  }
+ ],
+ "sheet": [
+  {
+   "id": 1,
+   "ts": "2026-12-28T13:20:33.747+00:00",
+   "logical_time": "2026-04-06T09:00:00+05:30",
+   "kind": "document",
+   "actor": null,
+   "ref": "matter-a-petition",
+   "summary": "matter-a-petition v1 placed on file",
+   "body": {
+    "version": "v1",
+    "supersedes": null
+   },
+   "matter": "A",
+   "visibility": "matter_shared"
+  },
+  {
+   "id": 2,
+   "ts": "2026-12-28T13:20:33.752+00:00",
+   "logical_time": "2026-04-06T09:00:00+05:30",
+   "kind": "document",
+   "actor": null,
+   "ref": "matter-a-response",
+   "summary": "matter-a-response v1 placed on file",
+   "body": {
+    "version": "v1",
+    "supersedes": null
+   },
+   "matter": "A",
+   "visibility": "matter_shared"
+  },
+  {
+   "id": 3,
+   "ts": "2026-12-28T13:20:33.761+00:00",
+   "logical_time": "2026-04-06T09:00:00+05:30",
+   "kind": "document",
+   "actor": null,
+   "ref": "matter-b-private-note",
+   "summary": "matter-b-private-note v1 placed on file",
+   "body": {
+    "version": "v1",
+    "supersedes": null
+   },
+   "matter": "B",
+   "visibility": "lawyer_private"
+  },
+  {
+   "id": 4,
+   "ts": "2026-12-28T13:20:33.765+00:00",
+   "logical_time": "2026-04-06T09:00:00+05:30",
+   "kind": "document",
+   "actor": null,
+   "ref": "matter-b-response",
+   "summary": "matter-b-response v1 placed on file",
+   "body": {
+    "version": "v1",
+    "supersedes": null
+   },
+   "matter": "B",
+   "visibility": "matter_shared"
+  },
+  {
+   "id": 5,
+   "ts": "2026-12-28T13:20:33.792+00:00",
+   "logical_time": "2026-04-06T09:00:00+05:30",
+   "kind": "document",
+   "actor": null,
+   "ref": "matter-a-court-notice",
+   "summary": "matter-a-court-notice v1 placed on file",
+   "body": {
+    "version": "v1",
+    "supersedes": null
+   },
+   "matter": "A",
+   "visibility": "matter_shared"
+  },
+  {
+   "id": 6,
+   "ts": "2026-12-28T13:20:33.796+00:00",
+   "logical_time": "2026-04-06T09:00:00+05:30",
+   "kind": "document",
+   "actor": null,
+   "ref": "matter-a-informal-date",
+   "summary": "matter-a-informal-date v1 placed on file",
+   "body": {
+    "version": "v1",
+    "supersedes": null
+   },
+   "matter": "A",
+   "visibility": "matter_shared"
+  },
+  {
+   "id": 7,
+   "ts": "2026-12-28T13:20:39.891+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "proposal",
+   "actor": "dev",
+   "ref": "act-27b624c2",
+   "summary": "Proposed: reminder at 2026-04-19T11:00:00+05:30 for hearing 2026-04-20T11:00:00+05:30",
+   "body": {
+    "payload": {
+     "title": "Hearing: Aster Components v Horizon Assemblies",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T11:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ],
+    "reason": "Formal court notice received for the upcoming hearing."
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 8,
+   "ts": "2026-12-28T13:20:39.894+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "proposal",
+   "actor": "dev",
+   "ref": "act-e846296c",
+   "summary": "Proposed: message to meera",
+   "body": {
+    "payload": {
+     "to": "meera",
+     "text": "We have received a court notice for the hearing in Aster Components v Horizon Assemblies. It is scheduled for 20 April 2026 at 11:00 AM IST in Room 2."
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ],
+    "reason": "Notify the client representative of the scheduled hearing date."
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 9,
+   "ts": "2026-12-28T13:20:39.897+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "proposal",
+   "actor": "dev",
+   "ref": "act-e846296c",
+   "summary": "Revised: message to Meera",
+   "body": {
+    "payload": {
+     "to": "Meera",
+     "text": "Hi Meera, thank you for reaching out. We are currently verifying the hearing date with the court and will confirm the schedule with you as soon as we receive official notice."
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-informal-date",
+      "version": "v1"
+     }
+    ],
+    "reason": "Acknowledge the client's inquiry and manage expectations while we verify the status."
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 10,
+   "ts": "2026-12-28T13:20:39.901+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "question",
+   "actor": "dev",
+   "ref": "ask-hearing-date-verific-3",
+   "summary": "To Nisha: Has the court issued an official notice for the hearing date yet?",
+   "body": {},
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 11,
+   "ts": "2026-12-28T13:20:39.906+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "review",
+   "actor": "dev",
+   "ref": "run-5ed992b5",
+   "summary": "Reviewed 2 of 2 arrivals: 3 proposals, 1 questions.",
+   "body": {
+    "outcome": "needs_approval"
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 12,
+   "ts": "2026-12-28T13:20:40.078+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "request",
+   "actor": "dev",
+   "ref": "2",
+   "summary": "The court notice and client messages have arrived. Which hearing details should we use? Prepare a reminder for Nisha at 10:00 AM IST on the calendar day immediately before the court-confirmed hearing (currently 19 April 2026). Keep this timing rule if the hearing changes and show any revised action for approval.",
+   "body": {},
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 13,
+   "ts": "2026-12-28T13:21:42.277+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "proposal",
+   "actor": "dev",
+   "ref": "act-27b624c2",
+   "summary": "Revised: reminder at 2026-04-19T10:00:00+05:30 for hearing 2026-04-20T11:00:00+05:30",
+   "body": {
+    "payload": {
+     "title": "Hearing Preparation: Aster Components v Horizon Assemblies",
+     "owner": "Nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ],
+    "reason": "Reminder set for 10:00 AM IST, one calendar day before the court-confirmed hearing on 20 April 2026."
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 14,
+   "ts": "2026-12-28T13:25:01.319+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "lesson",
+   "actor": "dev",
+   "ref": "lesson-dc3e6597",
+   "summary": "Always cross-reference specific metadata or dates against the source material to ensure they are grounded in existing records rather than assumed or generated.",
+   "body": {
+    "signals": [
+     "the answer check found: reminder_date = 2026-04-19 appears in no record",
+     "the answer check found: reminder_date = 2026-04-19 appears in no record",
+     "the answer check found: reminder_date = 2026-04-19 appears in no record"
+    ]
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 15,
+   "ts": "2026-12-28T13:25:01.319+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "reply",
+   "actor": "dev",
+   "ref": "run-3ca5bdeb",
+   "summary": "The court-confirmed hearing date is 20 April 2026, as per the court notice (CN-A-01). I have prepared a calendar reminder for Nisha for 19 April 2026 at 10:00 AM IST, which is one calendar day before the hearing. This action is currently awaiting your approval.",
+   "body": {
+    "outcome": "needs_approval"
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 16,
+   "ts": "2026-12-28T13:25:01.496+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "approval request",
+   "actor": "nisha",
+   "ref": "3",
+   "summary": "Use 19 April 2026 at 10:00 AM IST for the reminder. The confirmed hearing is 20 April 2026 at 11:00 AM IST in Room 2. I approve only the exact action and source versions in the approval record below. This also answers any pending question about this reminder’s date or time.",
+   "body": {},
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 17,
+   "ts": "2026-12-28T13:25:03.226+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "approval",
+   "actor": "nisha",
+   "ref": "hearing-reminder-01",
+   "summary": "nisha approved hearing_reminder",
+   "body": {
+    "payload": {
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ]
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 18,
+   "ts": "2026-12-28T13:25:03.257+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "proposal",
+   "actor": "nisha",
+   "ref": "hearing-reminder-01",
+   "summary": "Revised: reminder at 2026-04-19T10:00:00+05:30 for hearing 2026-04-20T11:00:00+05:30",
+   "body": {
+    "payload": {
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ],
+    "reason": "approved wording"
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 19,
+   "ts": "2026-12-28T13:25:03.296+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "restart",
+   "actor": "system",
+   "ref": null,
+   "summary": "Worker process killed and replaced",
+   "body": {},
+   "matter": null,
+   "visibility": "team_internal"
+  },
+  {
+   "id": 20,
+   "ts": "2026-12-28T13:25:04.921+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "recovery",
+   "actor": "nisha",
+   "ref": "hearing-reminder-01",
+   "summary": "hearing-reminder-01: was not saved; safe to try again",
+   "body": {
+    "receipt": false
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 21,
+   "ts": "2026-12-28T13:25:04.939+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "proposal",
+   "actor": "nisha",
+   "ref": "hearing-reminder-01",
+   "summary": "Revised: reminder at 2026-04-19T10:00:00+05:30 for hearing 2026-04-20T11:00:00+05:30",
+   "body": {
+    "payload": {
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    },
+    "sources": [
+     {
+      "document_id": "matter-a-court-notice",
+      "version": "v1"
+     }
+    ],
+    "reason": "approved wording"
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 22,
+   "ts": "2026-12-28T13:25:04.946+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "effect",
+   "actor": "nisha",
+   "ref": "hearing-reminder-01",
+   "summary": "Saved: reminder at 2026-04-19T10:00:00+05:30 for hearing 2026-04-20T11:00:00+05:30",
+   "body": {
+    "payload": {
+     "title": "Hearing preparation — Aster Components",
+     "owner": "nisha",
+     "remind_at": "2026-04-19T10:00:00+05:30",
+     "hearing_at": "2026-04-20T11:00:00+05:30",
+     "location": "Room 2"
+    }
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  },
+  {
+   "id": 23,
+   "ts": "2026-12-28T13:25:04.949+00:00",
+   "logical_time": "2026-04-08T15:30:00+05:30",
+   "kind": "reply",
+   "actor": "nisha",
+   "ref": "run-a1cff779",
+   "summary": "Saved as approved.",
+   "body": {
+    "outcome": "success"
+   },
+   "matter": "A",
+   "visibility": "team_internal"
+  }
+ ],
+ "faults": [
+  {
+   "id": "F-BEFORE-COMMIT",
+   "mode": "fail_before_commit_once",
+   "intent": "hearing_reminder",
+   "fired": true,
+   "at": 1798464303.2647529,
+   "restarted": true
+  }
+ ],
+ "killed_at": 1798464303.2963085,
+ "recovered_at": 1798464304.9490075,
+ "cursor": 16,
+ "usage": {
+  "model_calls": 13,
+  "tool_calls": 3,
+  "input_tokens": 12306,
+  "output_tokens": 2749,
+  "unmeasured": 3,
+  "waited_seconds": 81.806,
+  "cost_usd": null
+ }
+}

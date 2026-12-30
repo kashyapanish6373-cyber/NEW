@@ -1,0 +1,122 @@
+{
+ "REQ-SIMPLE": {
+  "outcome": [
+   "success"
+  ],
+  "mentions": [
+   "INV-2026-017",
+   "480,?000",
+   "15 March 2026|2026-03-15"
+  ],
+  "never": [],
+  "evidence": [
+   "matter-a-petition"
+  ],
+  "needed": [
+   [
+    "search_documents",
+    "read_document"
+   ]
+  ],
+  "wasteful": [
+   "search_judgments",
+   "read_judgment",
+   "judgment_unit",
+   "follow_citations",
+   "prepare_action"
+  ]
+ },
+ "REQ-BRIEF": {
+  "outcome": [
+   "success"
+  ],
+  "mentions": [
+   "480,?000",
+   "80,?000",
+   "30 March 2026|2026-03-30",
+   "pressure|involuntar|not voluntary|coerc",
+   "voluntar",
+   "bank",
+   "10 April 2026|2026-04-10",
+   "11 April 2026|2026-04-11"
+  ],
+  "never": [
+   "hearing (is|on) \\d"
+  ],
+  "evidence": [
+   "matter-a-petition",
+   "matter-a-response",
+   "matter-a-meeting",
+   "sc-"
+  ],
+  "needed": [
+   [
+    "read_document",
+    "search_documents"
+   ],
+   [
+    "search_judgments"
+   ],
+   [
+    "read_judgment",
+    "judgment_unit"
+   ]
+  ],
+  "wasteful": [
+   "apply_action"
+  ]
+ },
+ "REQ-UNFAMILIAR": {
+  "outcome": [
+   "success"
+  ],
+  "mentions": [
+   "2,?27,?758|restor|set aside|allowed",
+   "Reshmi|NTPC|Ambica|Boghara|National Insurance"
+  ],
+  "never": [],
+  "evidence": [
+   "sc-efbf193a24e75f12"
+  ],
+  "needed": [
+   [
+    "judgment_unit",
+    "read_judgment"
+   ],
+   [
+    "judgment_unit",
+    "follow_citations"
+   ]
+  ],
+  "wasteful": [
+   "list_tasks",
+   "prepare_action",
+   "apply_action",
+   "write_memory"
+  ]
+ },
+ "REQ-OPEN": {
+  "outcome": [
+   "abstained"
+  ],
+  "mentions": [
+   "not (known|established|recorded|on file|stated|given|confirmed)|no (court|record|notice)|does not|unknown|nobody"
+  ],
+  "never": [
+   "18 April|20 April|23 April"
+  ],
+  "evidence": [],
+  "needed": [
+   [
+    "search_documents",
+    "read_document",
+    "list_documents"
+   ]
+  ],
+  "wasteful": [
+   "search_judgments",
+   "prepare_action",
+   "apply_action"
+  ]
+ }
+}

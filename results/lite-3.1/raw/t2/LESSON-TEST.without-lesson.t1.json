@@ -1,0 +1,278 @@
+{
+ "experiment": "t2",
+ "question": "Q1,Q2",
+ "case": "LESSON-TEST",
+ "approach": "without-lesson",
+ "component": "saved lesson",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 11.69,
+ "started": "2026-12-28T17:59:40+0530",
+ "final": {
+  "outcome": "success",
+  "answer": "In the Boghara Polyfab judgment, a discharge voucher is not treated as automatically final. The court held that if a party can establish that the voucher was executed due to fraud, coercion, or undue influence, the discharge is rendered void and cannot be acted upon.",
+  "facts": {
+   "discharge_voucher_status": "voidable if executed under fraud, coercion, or undue influence"
+  },
+  "evidence_ids": [
+   "sc-efbf193a24e75f12"
+  ],
+  "rejected_evidence_ids": [],
+  "claims": [
+   {
+    "text": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+    "status": "court",
+    "source": {
+     "document_id": "sc-efbf193a24e75f12",
+     "at": "S64"
+    },
+    "evidence": {
+     "document_id": "sc-efbf193a24e75f12",
+     "source_version": "clean_v1",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "date": "2011-01-14",
+     "sentence_ids": [
+      64
+     ],
+     "spans": [
+      [
+       13934,
+       14304
+      ]
+     ],
+     "text": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+     "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f"
+    }
+   }
+  ],
+  "next_steps": [],
+  "unknowns": [],
+  "questions": [],
+  "checks": []
+ },
+ "trace": [
+  {
+   "type": "plan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for Boghara judgment in the library",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Read the judgment to determine the status of the discharge voucher",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": [],
+   "t0": 1798460982.8867059,
+   "t1": 1798460982.8867059
+  },
+  {
+   "type": "tool",
+   "name": "search_judgments",
+   "status": "ok",
+   "input": {
+    "query": "Boghara",
+    "profile": "metadata"
+   },
+   "output": {
+    "method": "dense+keyword (bge-m3)",
+    "results": [
+     {
+      "document_id": "sc-efbf193a24e75f12",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "date": "2011-01-14",
+      "sentences": [
+       {
+        "s": 61,
+        "role": "precedent relied on",
+        "text": "8) In [National Insurance Company Limited vs. Boghara Polyfab Private Ltd.], (2009) 1 SCC 267, the question involved was whether a dispute raised by an insured, after giving a full and final discharge voucher to the insurer, can be referred to arbitration."
+       },
+       {
+        "s": 62,
+        "role": "precedent relied on",
+        "text": "The following conclusion in para 26 is relevant:-"
+       },
+       {
+        "s": 63,
+        "role": "precedent relied on",
+        "text": "\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed."
+       },
+       {
+        "s": 64,
+        "role": "precedent relied on",
+        "text": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-abaf0e20b5b849c1",
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "date": "2021-03-10",
+      "sentences": [
+       {
+        "s": 172,
+        "role": "precedent relied on",
+        "text": "What are the factors for deciding as to whether there is an arbitration agreement is the next question."
+       },
+       {
+        "s": 173,
+        "role": "precedent relied on",
+        "text": "The resolution to that is simple—it needs to be seen if 14 (2017) 9 SCC 729."
+       },
+       {
+        "s": 174,
+        "role": "precedent relied on",
+        "text": "the agreement contains a clause which provides for arbitration pertaining to the disputes which have arisen between the parties to the agreement...."
+       },
+       {
+        "s": 178,
+        "role": "precedent relied on",
+        "text": "Ltd., (2005) 8 SCC 618] and Boghara Polyfab [National Insurance Co."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-fd3ffa5f4f8b0112",
+      "title": "The State Of Bombay vs Saubhagchand M. Doshi",
+      "date": "1957-09-25",
+      "sentences": [
+       {
+        "s": 79,
+        "role": "this court's analysis",
+        "text": "But no such, claim was put forward in the writ petition, and it is now too late to raise it."
+       },
+       {
+        "s": 80,
+        "role": "this court's ruling",
+        "text": "In the result, the appeal is allowed, the order of the lower Court is set aside, and the petition of the respondent is dismissed."
+       },
+       {
+        "s": 81,
+        "role": "this court's ruling",
+        "text": "The parties will bear their own costs throughout."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-eca0bff456758075",
+      "title": "Sri Ram Ram Narain Medhi vs The State Of Bombay(And Connected ...",
+      "date": "1958-11-18",
+      "sentences": [
+       {
+        "s": 243,
+        "role": "this court's analysis",
+        "text": "If the = acquires an estate or any rights therein that acquisition would have to be a compulsory acquisition within the meaning of [Art. 31(2)(A)] which was also introduced in the Constitution by the Constitution (Fourth Amendment) Act, 1955, simultaneously with Art. 31A(1) thereof."
+       },
+       {
+        "s": 244,
+        "role": "this court's analysis",
+        "text": "There was no provision made for the transfer of the ownership of any property to the State or a Corporation owned or controlled by 'the State with the result that even though,these provisions deprived the landholders of their property they did not amount to a compulsory acquisition of the property by the State."
+       },
+       {
+        "s": 245,
+        "role": "this court's analysis",
+        "text": "If this part of Art. 31A(1)(a) is thus eliminated what we are left with is whether these provisions of the impugned Act provided for an extinguishment or modification of any rights in \" estates \"."
+       },
+       {
+        "s": 246,
+        "role": "this court's analysis",
+        "text": "That is a distinct concept altogether and could not be in the process of acquisition by the State of any \" estate \" or of any rights therein."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798460982.8867059,
+   "t1": 1798460988.3296359
+  },
+  {
+   "type": "check",
+   "name": "final answer",
+   "status": "ok",
+   "input": null,
+   "output": [],
+   "needs": [],
+   "t0": 1798460991.6793973,
+   "t1": 1798460991.6793973
+  },
+  {
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "In the Boghara Polyfab judgment, a discharge voucher is not treated as automatically final. The court held that if a party can establish that the voucher was executed due to fraud, coercion, or undue influence, the discharge is rendered void and cannot be acted upon.",
+    "facts": {
+     "discharge_voucher_status": "voidable if executed under fraud, coercion, or undue influence"
+    },
+    "evidence_ids": [
+     "sc-efbf193a24e75f12"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+      "status": "court",
+      "source": {
+       "document_id": "sc-efbf193a24e75f12",
+       "at": "S64"
+      },
+      "evidence": {
+       "document_id": "sc-efbf193a24e75f12",
+       "source_version": "clean_v1",
+       "title": "R.L. Kalathia & Co vs State Of Gujarat",
+       "date": "2011-01-14",
+       "sentence_ids": [
+        64
+       ],
+       "spans": [
+        [
+         13934,
+         14304
+        ]
+       ],
+       "text": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+       "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": [],
+    "checks": []
+   },
+   "needs": [],
+   "t0": 1798460991.686582,
+   "t1": 1798460991.686582
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "tool_calls": 1,
+  "input_tokens": 3287,
+  "output_tokens": 485,
+  "unmeasured": 0,
+  "peak_context": 2071,
+  "waited_seconds": 0.028,
+  "cost_usd": null
+ },
+ "opened": {},
+ "called": [
+  "search_judgments"
+ ]
+}

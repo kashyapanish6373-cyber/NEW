@@ -1,0 +1,23 @@
+{
+ "bench": {
+  "requests": 491,
+  "failed": {
+   "HTTP 503": 53,
+   "RemoteProtocolError": 2
+  },
+  "input_tokens": 535008,
+  "output_tokens": 70743,
+  "models": {
+   "gemini:gemini-3.5-flash-lite": 491
+  }
+ },
+ "t1": {
+  "requests": 3,
+  "failed": {},
+  "input_tokens": 3359,
+  "output_tokens": 405,
+  "models": {
+   "gemini:gemini-3.5-flash-lite": 3
+  }
+ }
+}

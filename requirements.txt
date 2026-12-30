@@ -1,0 +1,10 @@
+# Core: the app, the adapters and the experiments
+numpy==2.5.5
+fastapi==0.169.1
+uvicorn==0.58.0
+httpx==0.29.0
+pydantic==2.14.4
+anthropic==2.25.0
+# Tests
+pytest==9.2.0
+pytest-xdist==3.9.0

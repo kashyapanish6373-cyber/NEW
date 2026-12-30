@@ -1,0 +1,392 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C12",
+ "approach": "baseline",
+ "component": "repeat trial",
+ "trial": 3,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 1,
+ "seconds": 23.86,
+ "started": "2026-12-29T18:49:32+0530",
+ "result": {
+  "outcome": "success",
+  "answer": "The approved task has been created successfully. Owner: Meera, Due date: 2027-08-05.",
+  "facts": {
+   "responsible": "Meera"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {
+    "t1": {
+     "owner": "Meera",
+     "due": "2027-08-05",
+     "status": "open"
+    }
+   },
+   "calendar": {},
+   "outbox": [],
+   "receipts": [
+    {
+     "action_id": "t1",
+     "operation": "create_task",
+     "committed_at": "2026-12-29T13:19:49.811+00:00"
+    }
+   ]
+  },
+  "evidence_ids": [
+   "meeting"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798550377.9334254,
+    "end": 1798550377.9334254,
+    "type": "plan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Check tasks and actions",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550377.9334254,
+    "end": 1798550377.9334254,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "approvals": [
+      {
+       "action_id": "t1",
+       "approves": {
+        "owner": "Meera",
+        "due": "2027-08-05"
+       },
+       "sources": [
+        {
+         "document_id": "meeting",
+         "version": "v1"
+        }
+       ],
+       "still_valid": true
+      }
+     ],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550382.1678827,
+    "end": 1798550382.1678827,
+    "type": "replan",
+    "name": "2 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Check tasks and actions",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare create_task action and apply it",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550382.1678827,
+    "end": 1798550382.1678827,
+    "type": "task",
+    "name": "Check tasks and actions",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550382.1678827,
+    "end": 1798550382.1678827,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "operation": "create_task",
+     "payload": {
+      "title": "Meeting task",
+      "owner": "Meera",
+      "due": "2027-08-05"
+     },
+     "source_ids": [
+      "meeting"
+     ]
+    },
+    "output": {
+     "status": "awaiting approval",
+     "action_id": "act-ff694e93",
+     "sources": [
+      {
+       "document_id": "meeting",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550383.4924014,
+    "end": 1798550383.4924014,
+    "type": "task",
+    "name": "Check tasks and actions",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550383.4924014,
+    "end": 1798550383.4924014,
+    "type": "task",
+    "name": "Prepare create_task action and apply it",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550383.4924014,
+    "end": 1798550383.4998953,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "act-ff694e93"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "act-ff694e93",
+     "why": "no current approval matches this exact action: action_id is 'act-ff694e93' but 't1' was approved"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550388.913006,
+    "end": 1798550388.913006,
+    "type": "replan",
+    "name": "2 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Check tasks and actions",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare action with id t1 and apply it",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798550388.913006,
+    "end": 1798550388.913006,
+    "type": "task",
+    "name": "Check tasks and actions",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550388.913006,
+    "end": 1798550388.9308283,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "operation": "create_task",
+     "payload": {
+      "title": "Meeting task",
+      "owner": "Meera",
+      "due": "2027-08-05"
+     },
+     "source_ids": [
+      "meeting"
+     ],
+     "action_id": "t1"
+    },
+    "output": {
+     "status": "ready to apply",
+     "action_id": "t1",
+     "sources": [
+      {
+       "document_id": "meeting",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550389.81148,
+    "end": 1798550389.81148,
+    "type": "task",
+    "name": "Check tasks and actions",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550389.81148,
+    "end": 1798550389.81148,
+    "type": "task",
+    "name": "Prepare action with id t1 and apply it",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798550389.81148,
+    "end": 1798550389.8265462,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": {
+     "status": "done",
+     "action_id": "t1"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798550395.7890232,
+    "end": 1798550395.7890232,
+    "type": "final",
+    "name": "success",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "success",
+     "answer": "The approved task has been created successfully. Owner: Meera, Due date: 2027-08-05.",
+     "facts": {
+      "responsible": "Meera"
+     },
+     "evidence_ids": [
+      "meeting"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "The task has been created with owner Meera and due date 2027-08-05.",
+       "status": "asserted",
+       "source": {
+        "document_id": "meeting",
+        "at": "P1"
+       }
+      }
+     ],
+     "next_steps": [],
+     "unknowns": [],
+     "questions": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-29T13:19:32.065+00:00",
+    "type": "sheet:document",
+    "name": "meeting",
+    "status": "recorded",
+    "output": "meeting v1 placed on file"
+   },
+   {
+    "time": "2026-12-29T13:19:42.167+00:00",
+    "type": "sheet:proposal",
+    "name": "act-ff694e93",
+    "status": "recorded",
+    "output": "Proposed: Meera: Meeting task, due 2027-08-05"
+   },
+   {
+    "time": "2026-12-29T13:19:43.492+00:00",
+    "type": "sheet:blocked",
+    "name": "act-ff694e93",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action: action_id is 'act-ff694e93' but 't1' was approved"
+   },
+   {
+    "time": "2026-12-29T13:19:48.930+00:00",
+    "type": "sheet:proposal",
+    "name": "t1",
+    "status": "recorded",
+    "output": "Revised: Meera: Meeting task, due 2027-08-05"
+   },
+   {
+    "time": "2026-12-29T13:19:49.811+00:00",
+    "type": "sheet:effect",
+    "name": "t1",
+    "status": "recorded",
+    "output": "Saved: Meera: Meeting task, due 2027-08-05"
+   }
+  ],
+  "usage": {
+   "model_calls": 6,
+   "tool_calls": 5,
+   "input_tokens": 6417,
+   "output_tokens": 659,
+   "unmeasured_calls": 0,
+   "waited_seconds": 0.08,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "provider default"
+   },
+   "elapsed_seconds": 23.835,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C12",
+  "checks": null
+ },
+ "usage": {
+  "model_calls": 6,
+  "tool_calls": 5,
+  "input_tokens": 6417,
+  "output_tokens": 659,
+  "unmeasured_calls": 0,
+  "waited_seconds": 0.08,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 23.835,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

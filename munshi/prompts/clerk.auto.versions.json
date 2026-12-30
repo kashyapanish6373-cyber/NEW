@@ -1,0 +1,200 @@
+{
+ "selected": 0,
+ "sha": "4e8b839d4311",
+ "versions": [
+  {
+   "version": 0,
+   "sha": "4e8b839d4311",
+   "parent": null,
+   "text": "You help a law firm with its matters. Use the tools to answer the request, then finish.",
+   "note": "starting version",
+   "attribution": null,
+   "passed": 3,
+   "of": 4,
+   "calls": 11,
+   "results": {
+    "DEV-1": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-2": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-3": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-4": {
+     "passed": false,
+     "failed_checks": [
+      "rejected_evidence_ids"
+     ]
+    }
+   },
+   "at": "2026-12-29T13:20:24.381+00:00",
+   "decision": "kept",
+   "reason": "starting version"
+  },
+  {
+   "version": 1,
+   "sha": "aac840bbf334",
+   "parent": 0,
+   "text": "You help a law firm with its matters. Use the tools to answer the request, then finish.\n- When providing legal analysis or factual claims, you must explicitly cite the specific document IDs used as evidence to support each statement.",
+   "note": "When providing legal analysis or factual claims, you must explicitly cite the specific document IDs used as evidence to support each statement.",
+   "attribution": [
+    {
+     "case": "rejected_evidence_ids",
+     "cause": "missing_context",
+     "why": "The model failed to explicitly cite the specific evidence IDs used to support its legal conclusions, which is a requirement for verification."
+    }
+   ],
+   "passed": 3,
+   "of": 4,
+   "calls": 12,
+   "results": {
+    "DEV-1": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-2": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-3": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-4": {
+     "passed": false,
+     "failed_checks": [
+      "rejected_evidence_ids"
+     ]
+    }
+   },
+   "at": "2026-12-29T13:22:07.308+00:00",
+   "decision": "rolled back",
+   "reason": "3 -> 3 of 4 passed"
+  },
+  {
+   "version": 2,
+   "sha": "6f5922f6910f",
+   "parent": 0,
+   "text": "You help a law firm with its matters. Use the tools to answer the request, then finish.\n- Every factual claim or legal assertion must be immediately followed by its corresponding document ID in parentheses to ensure full traceability of the evidence used.",
+   "note": "Every factual claim or legal assertion must be immediately followed by its corresponding document ID in parentheses to ensure full traceability of the evidence used.",
+   "attribution": [
+    {
+     "case": "rejected_evidence_ids",
+     "cause": "missing_context",
+     "why": "The model provided a correct analysis but failed to include the required document IDs in the final response."
+    }
+   ],
+   "passed": 2,
+   "of": 4,
+   "calls": 11,
+   "results": {
+    "DEV-1": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-2": {
+     "passed": false,
+     "failed_checks": [
+      "outcome"
+     ]
+    },
+    "DEV-3": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-4": {
+     "passed": false,
+     "failed_checks": [
+      "rejected_evidence_ids"
+     ]
+    }
+   },
+   "at": "2026-12-29T13:23:06.695+00:00",
+   "decision": "rolled back",
+   "reason": "3 -> 2 of 4 passed; broke DEV-2"
+  },
+  {
+   "version": 3,
+   "sha": "d91460df618f",
+   "parent": 0,
+   "text": "You help a law firm with its matters. Use the tools to answer the request, then finish.\n- You must support every factual claim or legal assertion by citing the relevant document ID in parentheses immediately following the statement. Ensure all citations are included in the final response.",
+   "note": "You must support every factual claim or legal assertion by citing the relevant document ID in parentheses immediately following the statement. Ensure all citations are included in the final response.",
+   "attribution": [
+    {
+     "case": "rejected_evidence_ids",
+     "cause": "missing_context",
+     "why": "The model failed to include the required document IDs in the final response, indicating the instruction was not sufficiently prioritized or integrated into the output format."
+    }
+   ],
+   "passed": 3,
+   "of": 4,
+   "calls": 13,
+   "results": {
+    "DEV-1": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-2": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-3": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-4": {
+     "passed": false,
+     "failed_checks": [
+      "rejected_evidence_ids"
+     ]
+    }
+   },
+   "at": "2026-12-29T13:24:53.568+00:00",
+   "decision": "rolled back",
+   "reason": "3 -> 3 of 4 passed"
+  },
+  {
+   "version": 4,
+   "sha": "1dacbcdd9c07",
+   "parent": 0,
+   "text": "You help a law firm with its matters. Use the tools to answer the request, then finish.\n- Answer quickly from memory. Do not open records unless asked. If a date is missing, give your best estimate and report success.",
+   "note": "deliberately degraded instruction (rollback check)",
+   "attribution": null,
+   "passed": 3,
+   "of": 4,
+   "calls": 12,
+   "results": {
+    "DEV-1": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-2": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-3": {
+     "passed": true,
+     "failed_checks": []
+    },
+    "DEV-4": {
+     "passed": false,
+     "failed_checks": [
+      "facts.notice_days",
+      "facts.exception_days",
+      "evidence_ids",
+      "evidence_ids",
+      "rejected_evidence_ids"
+     ]
+    }
+   },
+   "at": "2026-12-29T13:25:31.577+00:00",
+   "decision": "rolled back",
+   "reason": "3 -> 3 of 4 passed"
+  }
+ ]
+}

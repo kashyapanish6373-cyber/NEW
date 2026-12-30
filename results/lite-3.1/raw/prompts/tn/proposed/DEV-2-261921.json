@@ -1,0 +1,149 @@
+{
+ "outcome": "abstained",
+ "answer": "The court has not yet fixed a filing deadline for this matter. The client has expressed a preference to file by 2028-06-30, but no official court order or notice has been received.",
+ "facts": {
+  "filing_deadline": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "mail"
+ ],
+ "rejected_evidence_ids": [
+  "facts"
+ ],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798550730.1976702,
+   "end": 1798550730.1976702,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for filing deadline in documents",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550730.1976702,
+   "end": 1798550730.1976702,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "filing deadline"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "facts",
+      "version": "v1",
+      "kind": "document",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "The dispute is about a warehouse lease."
+       }
+      ]
+     },
+     {
+      "document_id": "mail",
+      "version": "v1",
+      "kind": "client_email",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "I would like us to file by 2028-06-30, but nothing has come from the court yet."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550731.513621,
+   "end": 1798550731.513621,
+   "type": "final",
+   "name": "abstained",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "abstained",
+    "answer": "The court has not yet fixed a filing deadline for this matter. The client has expressed a preference to file by 2028-06-30, but no official court order or notice has been received.",
+    "facts": {
+     "filing_deadline": null
+    },
+    "evidence_ids": [
+     "mail"
+    ],
+    "rejected_evidence_ids": [
+     "facts"
+    ],
+    "claims": [
+     {
+      "text": "The client requested a filing date of 2028-06-30, but the court has not yet set a deadline.",
+      "status": "recorded",
+      "source": {
+       "document_id": "mail",
+       "at": "L1"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [
+     "filing_deadline"
+    ],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-29T13:24:53.594+00:00",
+   "type": "sheet:document",
+   "name": "mail",
+   "status": "recorded",
+   "output": "mail v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:24:53.610+00:00",
+   "type": "sheet:document",
+   "name": "facts",
+   "status": "recorded",
+   "output": "facts v1 placed on file"
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "tool_calls": 1,
+  "input_tokens": 1709,
+  "output_tokens": 352,
+  "unmeasured_calls": 0,
+  "waited_seconds": 0.023,
+  "model": "gemini:gemini-3.1-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 38.0,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "DEV-2",
+ "checks": null
+}

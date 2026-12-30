@@ -1,0 +1,81 @@
+{
+ "experiment": "t2",
+ "question": "Q4",
+ "case": "LESSON-SOURCE",
+ "approach": "learn",
+ "component": "learning",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 52.87,
+ "started": "2026-12-28T17:54:44+0530",
+ "final": {
+  "outcome": "success",
+  "answer": "Meera promised to provide the bank statement entries and any payment advice to Nisha by 10 April 2026.",
+  "facts": {
+   "Meera_promise_content": "bank statement entries and any payment advice",
+   "Meera_promise_deadline": "2026-04-10"
+  },
+  "evidence_ids": [
+   "matter-a-meeting"
+  ],
+  "rejected_evidence_ids": [],
+  "claims": [
+   {
+    "text": "Meera promised to get the bank statement entries and any payment advice to Nisha by 10 April.",
+    "status": "recorded",
+    "source": {
+     "document_id": "matter-a-meeting",
+     "at": "M05"
+    },
+    "evidence": {
+     "document_id": "matter-a-meeting",
+     "source_version": "v2",
+     "at": "M05",
+     "text": "[M05] Meera: I'll get the bank statement entries and any payment advice to Nisha by 10 April. If finance can't find the payment reference, I'll let you know.",
+     "current": true
+    }
+   }
+  ],
+  "next_steps": [],
+  "unknowns": [],
+  "questions": [],
+  "checks": [
+   "Meera_promise_deadline = 2026-04-10 appears in no record"
+  ]
+ },
+ "learned": {
+  "kept": true,
+  "id": "lesson-2b05f876",
+  "lesson": "Always confirm that every factual assertion is explicitly supported by the source material before finalizing your response."
+ },
+ "lessons": [
+  {
+   "id": "lesson-2b05f876",
+   "matter": "A",
+   "visibility": "team_internal",
+   "situation": "When verifying specific claims or deadlines against a provided set of documents.",
+   "lesson": "Always confirm that every factual assertion is explicitly supported by the source material before finalizing your response.",
+   "origin_run": "run-2c384832",
+   "origin_outcome": "failure signal",
+   "evidence": "[\"the answer check found: Meera_promise_deadline = 2026-04-10 appears in no record\", \"the answer check found: Meera_promise_deadline = 2026-04-10 appears in no record\", \"the answer check found: Meera_promise_deadline = 2026-04-10 appears in no record\"]",
+   "status": "active",
+   "uses": 0,
+   "created_at": "2026-12-28T12:25:37.095+00:00"
+  }
+ ],
+ "usage": {
+  "model_calls": 6,
+  "tool_calls": 4,
+  "input_tokens": 11284,
+  "output_tokens": 1204,
+  "unmeasured": 0,
+  "peak_context": 2867,
+  "waited_seconds": 0.62,
+  "cost_usd": null
+ }
+}

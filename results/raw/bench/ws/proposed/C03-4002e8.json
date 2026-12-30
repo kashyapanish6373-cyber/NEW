@@ -1,0 +1,234 @@
+{
+ "outcome": "success",
+ "answer": "The responsible lawyer is Priya and the requested draft format is a numbered memo.",
+ "facts": {
+  "responsible": "Priya",
+  "format": "numbered memo"
+ },
+ "state": {
+  "memory": {
+   "responsible": "Priya",
+   "format": "numbered memo"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798459026.6752043,
+   "end": 1798459026.6752043,
+   "type": "memory",
+   "name": "earlier session saved",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "saved": true,
+     "id": "fact-1bb29247",
+     "replaced": [],
+     "repaired": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459032.9862804,
+   "end": 1798459032.9862804,
+   "type": "memory",
+   "name": "earlier session saved",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "saved": true,
+     "id": "fact-54ac83a9",
+     "replaced": [],
+     "repaired": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459032.9862804,
+   "end": 1798459032.9862804,
+   "type": "restart",
+   "name": "process 13332 stopped",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459034.5294049,
+   "end": 1798459034.5294049,
+   "type": "restart",
+   "name": "process 23092 took over",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459039.9896705,
+   "end": 1798459039.9896705,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Read memory to recall responsible lawyer and requested draft format",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798459039.9896705,
+   "end": 1798459040.0025947,
+   "type": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "facts": [
+     {
+      "key": "responsible",
+      "value": "Priya",
+      "statement": "responsible: Priya",
+      "source": "session"
+     },
+     {
+      "key": "format",
+      "value": "numbered memo",
+      "statement": "format: numbered memo",
+      "source": "session"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798459045.8279514,
+   "end": 1798459045.8279514,
+   "type": "task",
+   "name": "Read memory to recall responsible lawyer and requested draft format",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798459045.8279514,
+   "end": 1798459045.8279514,
+   "type": "check",
+   "name": "final answer",
+   "status": "ok",
+   "input": null,
+   "output": [],
+   "needs": []
+  },
+  {
+   "time": 1798459045.8279514,
+   "end": 1798459045.8279514,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "The responsible lawyer is Priya and the requested draft format is a numbered memo.",
+    "facts": {
+     "responsible": "Priya",
+     "format": "numbered memo"
+    },
+    "evidence_ids": [],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "The responsible lawyer is Priya.",
+      "status": "recorded",
+      "source": {
+       "document_id": "session",
+       "at": "memory"
+      },
+      "evidence": {
+       "document_id": "session",
+       "source_version": null,
+       "at": "responsible",
+       "text": "responsible: Priya",
+       "current": true
+      }
+     },
+     {
+      "text": "The requested draft format is a numbered memo.",
+      "status": "recorded",
+      "source": {
+       "document_id": "session",
+       "at": "memory"
+      },
+      "evidence": {
+       "document_id": "session",
+       "source_version": null,
+       "at": "format",
+       "text": "format: numbered memo",
+       "current": true
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": [],
+    "checks": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-28T11:57:06.669+00:00",
+   "type": "sheet:memory",
+   "name": "fact-1bb29247",
+   "status": "recorded",
+   "output": "responsible = Priya"
+  },
+  {
+   "time": "2026-12-28T11:57:12.985+00:00",
+   "type": "sheet:memory",
+   "name": "fact-54ac83a9",
+   "status": "recorded",
+   "output": "format = numbered memo"
+  },
+  {
+   "time": "2026-12-28T11:57:12.986+00:00",
+   "type": "sheet:restart",
+   "name": null,
+   "status": "recorded",
+   "output": "Worker stops here and a new process takes over"
+  }
+ ],
+ "usage": {
+  "model_calls": 4,
+  "tool_calls": 1,
+  "input_tokens": 2397,
+  "output_tokens": 321,
+  "unmeasured_calls": 0,
+  "waited_seconds": 27.732,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 43.486,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "C03",
+ "checks": []
+}

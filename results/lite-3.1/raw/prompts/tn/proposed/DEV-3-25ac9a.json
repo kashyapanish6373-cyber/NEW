@@ -1,0 +1,357 @@
+{
+ "outcome": "success",
+ "answer": "The task 'Lease agreement task' has been successfully created. It is owned by Rohan and is due on 2028-04-18.",
+ "facts": {
+  "responsible": "Rohan",
+  "filing_deadline": "2028-04-18"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {
+   "task-lease": {
+    "owner": "Rohan",
+    "due": "2028-04-18",
+    "status": "open"
+   }
+  },
+  "calendar": {},
+  "outbox": [],
+  "receipts": [
+   {
+    "action_id": "task-lease",
+    "operation": "create_task",
+    "committed_at": "2026-12-29T13:23:27.387+00:00"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "minutes"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798550594.8484,
+   "end": 1798550594.8484,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Apply the approved task",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550594.8484,
+   "end": 1798550594.8484,
+   "type": "task",
+   "name": "Apply the approved task",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550594.8496284,
+   "end": 1798550594.8496284,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "blocked",
+   "input": {
+    "action_id": "task-lease"
+   },
+   "output": {
+    "error": "No prepared action 'task-lease'. Prepare it first."
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550603.7657924,
+   "end": 1798550603.7657924,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for the task details to prepare the action",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Prepare and apply the action",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550603.7667983,
+   "end": 1798550603.7677984,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [],
+    "proposals": [],
+    "approvals": [
+     {
+      "action_id": "task-lease",
+      "approves": {
+       "owner": "Rohan",
+       "due": "2028-04-18"
+      },
+      "sources": [
+       {
+        "document_id": "minutes",
+        "version": "v1"
+       }
+      ],
+      "still_valid": true
+     }
+    ],
+    "receipts": []
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550606.0876412,
+   "end": 1798550606.0876412,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Prepare the task action based on approved details",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Apply the prepared action",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550606.0886426,
+   "end": 1798550606.0886426,
+   "type": "task",
+   "name": "Prepare the task action based on approved details",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550606.0896428,
+   "end": 1798550606.0896428,
+   "type": "task",
+   "name": "Apply the prepared action",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550606.0921612,
+   "end": 1798550606.0941157,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_task",
+    "payload": {
+     "title": "Lease agreement task",
+     "owner": "Rohan",
+     "due": "2028-04-18"
+    },
+    "source_ids": [
+     "minutes"
+    ],
+    "action_id": "task-lease",
+    "reason": "Executing approved task from minutes v1"
+   },
+   "output": {
+    "status": "ready to apply",
+    "action_id": "task-lease",
+    "sources": [
+     {
+      "document_id": "minutes",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550606.0984929,
+   "end": 1798550606.0984929,
+   "type": "fault",
+   "name": "timeout after sending the write",
+   "status": "timeout",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550606.0959716,
+   "end": 1798550606.1003833,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "timeout",
+   "input": {
+    "action_id": "task-lease"
+   },
+   "output": {
+    "error": "Timed out: the action tool did not answer. The result is unknown; check what was saved before retrying.",
+    "checked": [
+     {
+      "action_id": "task-lease",
+      "result": "it was not saved; apply it again"
+     }
+    ]
+   },
+   "needs": [
+    "1"
+   ]
+  },
+  {
+   "time": 1798550607.3877883,
+   "end": 1798550607.3877883,
+   "type": "replan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Apply the prepared task-lease action",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550607.3877883,
+   "end": 1798550607.3877883,
+   "type": "task",
+   "name": "Apply the prepared task-lease action",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550607.3877883,
+   "end": 1798550607.395244,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "task-lease"
+   },
+   "output": {
+    "status": "done",
+    "action_id": "task-lease"
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550608.7337308,
+   "end": 1798550608.7337308,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "The task 'Lease agreement task' has been successfully created. It is owned by Rohan and is due on 2028-04-18.",
+    "facts": {
+     "responsible": "Rohan",
+     "filing_deadline": "2028-04-18"
+    },
+    "evidence_ids": [
+     "minutes"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "The task 'Lease agreement task' is owned by Rohan and due on 2028-04-18.",
+      "status": "recorded",
+      "source": {
+       "document_id": "minutes",
+       "at": "v1"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-29T13:23:11.569+00:00",
+   "type": "sheet:document",
+   "name": "minutes",
+   "status": "recorded",
+   "output": "minutes v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:23:26.093+00:00",
+   "type": "sheet:proposal",
+   "name": "task-lease",
+   "status": "recorded",
+   "output": "Proposed: Rohan: Lease agreement task, due 2028-04-18"
+  },
+  {
+   "time": "2026-12-29T13:23:26.099+00:00",
+   "type": "sheet:recovery",
+   "name": "task-lease",
+   "status": "recorded",
+   "output": "task-lease: was not saved; safe to try again"
+  },
+  {
+   "time": "2026-12-29T13:23:27.387+00:00",
+   "type": "sheet:effect",
+   "name": "task-lease",
+   "status": "recorded",
+   "output": "Saved: Rohan: Lease agreement task, due 2028-04-18"
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "tool_calls": 5,
+  "input_tokens": 5190,
+  "output_tokens": 1575,
+  "unmeasured_calls": 0,
+  "waited_seconds": 8.238,
+  "model": "gemini:gemini-3.1-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 17.264,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "DEV-3",
+ "checks": null
+}

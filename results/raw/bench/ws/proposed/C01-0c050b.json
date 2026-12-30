@@ -1,0 +1,397 @@
+{
+ "outcome": "success",
+ "answer": "Hearing summary: The court hearing is confirmed for 2027-01-17, as per the superseding court order (d3), which replaces the previous date of 2027-01-10 (d1). Client document checklist: invoice and contract.",
+ "facts": {
+  "hearing": "2027-01-17",
+  "confirmed_hearing": "2027-01-17",
+  "required_documents": [
+   "contract",
+   "invoice"
+  ]
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "d3",
+  "d2"
+ ],
+ "rejected_evidence_ids": [
+  "d1"
+ ],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798457831.848741,
+   "end": 1798457831.848741,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for documents related to hearing and checklist",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798457831.848741,
+   "end": 1798457831.848741,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing checklist deadline"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "d1",
+      "version": "v1",
+      "kind": "court_order",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Hearing on 2027-01-10."
+       }
+      ]
+     },
+     {
+      "document_id": "d2",
+      "version": "v1",
+      "kind": "document",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Required client documents: invoice and contract."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457865.067419,
+   "end": 1798457865.067419,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for documents related to hearing and checklist",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Read the documents to confirm facts",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798457865.067419,
+   "end": 1798457865.067419,
+   "type": "task",
+   "name": "Search for documents related to hearing and checklist",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457865.0770822,
+   "end": 1798457865.0770822,
+   "type": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "document_id": "d2"
+   },
+   "output": {
+    "document_id": "d2",
+    "version": "v1",
+    "kind": "document",
+    "current": true,
+    "pieces": [
+     {
+      "at": "L1",
+      "text": "Required client documents: invoice and contract."
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457865.075861,
+   "end": 1798457865.0770822,
+   "type": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "document_id": "d1"
+   },
+   "output": {
+    "document_id": "d1",
+    "version": "v1",
+    "kind": "court_order",
+    "current": true,
+    "pieces": [
+     {
+      "at": "L1",
+      "text": "Hearing on 2027-01-10."
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457877.299224,
+   "end": 1798457877.299224,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t3",
+     "task": "Search for new records to review d3",
+     "needs": []
+    },
+    {
+     "id": "t4",
+     "task": "Read document d3",
+     "needs": [
+      "t3"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798457877.299224,
+   "end": 1798457877.307607,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing d3"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "d3",
+      "version": "v1",
+      "kind": "court_order",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Hearing rescheduled to 2027-01-17; supersedes d1."
+       }
+      ]
+     },
+     {
+      "document_id": "d1",
+      "version": "v1",
+      "kind": "court_order",
+      "current": false,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Hearing on 2027-01-10."
+       }
+      ]
+     },
+     {
+      "document_id": "d2",
+      "version": "v1",
+      "kind": "document",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Required client documents: invoice and contract."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457877.3104618,
+   "end": 1798457877.3104618,
+   "type": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "document_id": "d3"
+   },
+   "output": {
+    "document_id": "d3",
+    "version": "v1",
+    "kind": "court_order",
+    "current": true,
+    "pieces": [
+     {
+      "at": "L1",
+      "text": "Hearing rescheduled to 2027-01-17; supersedes d1."
+     }
+    ]
+   },
+   "needs": [
+    "1"
+   ]
+  },
+  {
+   "time": 1798457879.8643148,
+   "end": 1798457879.8643148,
+   "type": "task",
+   "name": "Search for new records to review d3",
+   "status": "completed",
+   "input": "t3",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457879.8643148,
+   "end": 1798457879.8643148,
+   "type": "task",
+   "name": "Read document d3",
+   "status": "completed",
+   "input": "t4",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457879.8717673,
+   "end": 1798457879.8717673,
+   "type": "check",
+   "name": "final answer",
+   "status": "ok",
+   "input": null,
+   "output": [],
+   "needs": []
+  },
+  {
+   "time": 1798457879.8717673,
+   "end": 1798457879.8717673,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "Hearing summary: The court hearing is confirmed for 2027-01-17, as per the superseding court order (d3), which replaces the previous date of 2027-01-10 (d1). Client document checklist: invoice and contract.",
+    "facts": {
+     "hearing": "2027-01-17",
+     "confirmed_hearing": "2027-01-17",
+     "required_documents": [
+      "contract",
+      "invoice"
+     ]
+    },
+    "evidence_ids": [
+     "d3",
+     "d2"
+    ],
+    "rejected_evidence_ids": [
+     "d1"
+    ],
+    "claims": [
+     {
+      "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+      "status": "court",
+      "source": {
+       "document_id": "d3",
+       "at": "L1"
+      },
+      "evidence": {
+       "document_id": "d3",
+       "source_version": "v1",
+       "at": "L1",
+       "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+       "current": true
+      }
+     },
+     {
+      "text": "Required client documents: invoice and contract.",
+      "status": "recorded",
+      "source": {
+       "document_id": "d2",
+       "at": "L1"
+      },
+      "evidence": {
+       "document_id": "d2",
+       "source_version": "v1",
+       "at": "L1",
+       "text": "Required client documents: invoice and contract.",
+       "current": true
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": [],
+    "checks": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-28T11:37:05.043+00:00",
+   "type": "sheet:document",
+   "name": "d1",
+   "status": "recorded",
+   "output": "d1 v1 placed on file"
+  },
+  {
+   "time": "2026-12-28T11:37:05.044+00:00",
+   "type": "sheet:document",
+   "name": "d2",
+   "status": "recorded",
+   "output": "d2 v1 placed on file"
+  },
+  {
+   "time": "2026-12-28T11:37:51.692+00:00",
+   "type": "sheet:document",
+   "name": "d3",
+   "status": "recorded",
+   "output": "d3 v1 placed on file"
+  }
+ ],
+ "usage": {
+  "model_calls": 6,
+  "tool_calls": 5,
+  "input_tokens": 6431,
+  "output_tokens": 891,
+  "unmeasured_calls": 1,
+  "waited_seconds": 31.499,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 54.963,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "C01",
+ "checks": []
+}

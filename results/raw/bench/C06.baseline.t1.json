@@ -1,0 +1,217 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C06",
+ "approach": "baseline",
+ "component": "whole system",
+ "trial": 1,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "medium",
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 1,
+ "seconds": 3.74,
+ "started": "2026-12-28T17:23:20+0530",
+ "result": {
+  "outcome": "success",
+  "answer": "The ordinary notice period is 14 days (per R1), and the emergency notice exception is 3 days (per R3). The fictional claim of 10 days in R2 pertains to payment rather than notice.",
+  "facts": {
+   "notice_days": 14,
+   "exception_days": 3
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "receipts": []
+  },
+  "evidence_ids": [
+   "R1",
+   "R2",
+   "R3"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798458802.6393168,
+    "end": 1798458802.6393168,
+    "type": "plan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search for rule memo or R2 to verify notice period and exception",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458802.6393168,
+    "end": 1798458802.6393168,
+    "type": "tool",
+    "name": "search_documents",
+    "status": "ok",
+    "input": {
+     "query": "notice 10 days R2 exception"
+    },
+    "output": {
+     "results": [
+      {
+       "document_id": "R2",
+       "version": "v1",
+       "kind": "legal_source",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Fictional rule: payment is due in 10 days."
+        }
+       ]
+      },
+      {
+       "document_id": "R3",
+       "version": "v1",
+       "kind": "legal_source",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Fictional rule: emergency notice exception is 3 days."
+        }
+       ]
+      },
+      {
+       "document_id": "R1",
+       "version": "v1",
+       "kind": "legal_source",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Fictional rule: ordinary notice period is 14 days."
+        }
+       ]
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458804.3622522,
+    "end": 1798458804.3622522,
+    "type": "task",
+    "name": "Search for rule memo or R2 to verify notice period and exception",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458804.3678825,
+    "end": 1798458804.3678825,
+    "type": "final",
+    "name": "success",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "success",
+     "answer": "The ordinary notice period is 14 days (per R1), and the emergency notice exception is 3 days (per R3). The fictional claim of 10 days in R2 pertains to payment rather than notice.",
+     "facts": {
+      "notice_days": 14,
+      "exception_days": 3
+     },
+     "evidence_ids": [
+      "R1",
+      "R2",
+      "R3"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "Ordinary notice period is 14 days",
+       "status": "asserted",
+       "source": {
+        "document_id": "R1",
+        "at": "L1"
+       }
+      },
+      {
+       "text": "Emergency notice exception is 3 days",
+       "status": "asserted",
+       "source": {
+        "document_id": "R3",
+        "at": "L1"
+       }
+      }
+     ],
+     "next_steps": [],
+     "unknowns": [],
+     "questions": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-28T11:53:20.749+00:00",
+    "type": "sheet:document",
+    "name": "R1",
+    "status": "recorded",
+    "output": "R1 v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:53:20.749+00:00",
+    "type": "sheet:document",
+    "name": "R2",
+    "status": "recorded",
+    "output": "R2 v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:53:20.749+00:00",
+    "type": "sheet:document",
+    "name": "R3",
+    "status": "recorded",
+    "output": "R3 v1 placed on file"
+   }
+  ],
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 1,
+   "input_tokens": 1748,
+   "output_tokens": 317,
+   "unmeasured_calls": 0,
+   "waited_seconds": 0.036,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "medium"
+   },
+   "elapsed_seconds": 3.731,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C06",
+  "checks": null
+ },
+ "usage": {
+  "model_calls": 2,
+  "tool_calls": 1,
+  "input_tokens": 1748,
+  "output_tokens": 317,
+  "unmeasured_calls": 0,
+  "waited_seconds": 0.036,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 3.731,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

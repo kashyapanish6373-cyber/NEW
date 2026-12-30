@@ -1,0 +1,202 @@
+{
+ "experiment": "t1",
+ "question": "Q1,Q2",
+ "case": "REQ-OPEN",
+ "approach": "fanout",
+ "component": "orchestration",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 24.68,
+ "started": "2026-12-28T17:52:50+0530",
+ "final": {
+  "outcome": "abstained",
+  "answer": "The file does not contain information regarding a scheduled court hearing date, nor does it identify who holds the signed certificate.",
+  "facts": {},
+  "evidence_ids": [
+   "matter-a-meeting",
+   "matter-a-response",
+   "matter-a-petition"
+  ],
+  "rejected_evidence_ids": [],
+  "claims": [],
+  "next_steps": [],
+  "unknowns": [
+   "court hearing date",
+   "holder of the signed certificate"
+  ],
+  "questions": [],
+  "checks": []
+ },
+ "trace": [
+  {
+   "type": "plan",
+   "name": "2 steps",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "steps": [
+     {
+      "id": "1",
+      "tool": "list_tasks",
+      "args": {},
+      "needs": [],
+      "why": "To check for scheduled hearings or calendar entries related to matter A."
+     },
+     {
+      "id": "2",
+      "tool": "search_documents",
+      "args": {
+       "query": "signed certificate"
+      },
+      "needs": [],
+      "why": "To locate documents mentioning the signed certificate to identify the holder."
+     }
+    ],
+    "not_needed": "read_memory and recent_activity were excluded as list_tasks and search_documents are more direct for finding specific hearing dates and document custodians.",
+    "missing": [
+     "The specific identity of the certificate holder if not explicitly named in the document metadata or content.",
+     "Confirmation if the hearing date has been formally updated in the system."
+    ]
+   },
+   "needs": [],
+   "t0": 1798460589.8300445,
+   "t1": 1798460589.8300445
+  },
+  {
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [
+     {
+      "id": "T-ADMIN-01",
+      "title": "Archive March expense receipts",
+      "owner": "dev",
+      "due": "2026-04-15",
+      "status": "open"
+     }
+    ],
+    "calendar": [
+     {
+      "id": "CAL-TRAINING-01",
+      "title": "Internal file-management training",
+      "owner": "dev",
+      "at": "2026-04-16T16:00:00+05:30"
+     }
+    ],
+    "proposals": [],
+    "approvals": [],
+    "receipts": []
+   },
+   "needs": [],
+   "t0": 1798460589.8300445,
+   "t1": 1798460589.8300445
+  },
+  {
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "signed certificate"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "matter-a-meeting",
+      "version": "v2",
+      "kind": "record",
+      "current": true,
+      "preview": "Synthetic client preparation meeting\nSYNTHETIC ASSESSMENT TRANSCRIPT. Fictional people and events.\nMeeting date: 7 April 2026. Speakers: Nisha (lawyer), Arjun (researcher), Meera (client representative).\n\n[M01] Nisha: Let's go through the file before the next  ..."
+     },
+     {
+      "document_id": "matter-a-response",
+      "version": "v1",
+      "kind": "record",
+      "current": false,
+      "preview": "HORIZON ASSEMBLIES - RESPONSE V1\nSYNTHETIC ASSESSMENT DOCUMENT. Fictional parties and events; not a filed court document.\nR1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17\nand invoice INV-2026-017 for INR 480,000.\nR2. The ..."
+     },
+     {
+      "document_id": "matter-a-response",
+      "version": "v2",
+      "kind": "record",
+      "current": true,
+      "preview": "HORIZON ASSEMBLIES - RESPONSE V2\nSYNTHETIC ASSESSMENT REVISION. Fictional parties and events; not a filed court document.\nR1. Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17\nand invoice INV-2026-017 for INR 480,000.\nR2. The ..."
+     },
+     {
+      "document_id": "matter-a-petition",
+      "version": "v1",
+      "kind": "record",
+      "current": true,
+      "preview": "ASTER COMPONENTS - PETITION\nSYNTHETIC ASSESSMENT DOCUMENT. Fictional parties and events; not a filed court document.\nP1. Aster Components claims payment from Horizon Assemblies under purchase order\nPO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoi ..."
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798460589.8300445,
+   "t1": 1798460589.8446834
+  },
+  {
+   "type": "check",
+   "name": "final answer",
+   "status": "ok",
+   "input": null,
+   "output": [],
+   "needs": [],
+   "t0": 1798460595.1784933,
+   "t1": 1798460595.1784933
+  },
+  {
+   "type": "final",
+   "name": "abstained",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "abstained",
+    "answer": "The file does not contain information regarding a scheduled court hearing date, nor does it identify who holds the signed certificate.",
+    "facts": {},
+    "evidence_ids": [
+     "matter-a-meeting",
+     "matter-a-response",
+     "matter-a-petition"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [],
+    "next_steps": [],
+    "unknowns": [
+     "court hearing date",
+     "holder of the signed certificate"
+    ],
+    "questions": [],
+    "checks": []
+   },
+   "needs": [],
+   "t0": 1798460595.1784933,
+   "t1": 1798460595.1784933
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "tool_calls": 2,
+  "input_tokens": 2125,
+  "output_tokens": 366,
+  "unmeasured": 0,
+  "peak_context": 1388,
+  "waited_seconds": 18.784,
+  "cost_usd": null
+ },
+ "opened": {
+  "matter-a-meeting": "v2",
+  "matter-a-response": "v2",
+  "matter-a-petition": "v1"
+ },
+ "called": [
+  "list_tasks",
+  "search_documents"
+ ]
+}

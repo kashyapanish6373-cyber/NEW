@@ -1,0 +1,78 @@
+{
+ "rerun": 0,
+ "experiment": "t3",
+ "question": "Q6",
+ "case": "CLAIMS",
+ "approach": "claim-checker",
+ "component": "claim verification",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "budget_calls": 6,
+ "seconds": 242.75,
+ "verdicts": [
+  {
+   "id": "F1",
+   "label": "supported",
+   "verdict": "supported",
+   "why": "The text explicitly states the court cannot reject a claim solely on the ground of a 'No Due Certificate'."
+  },
+  {
+   "id": "F2",
+   "label": "unsupported",
+   "verdict": "unsupported",
+   "why": "The cited text explicitly states it contains no bank statement and records no court finding resolving the accounts."
+  },
+  {
+   "id": "F3",
+   "label": "unsupported",
+   "verdict": "unsupported",
+   "why": "The cited text only notes the appeal was allowed and the suit dismissed, without establishing a rule."
+  },
+  {
+   "id": "F4",
+   "label": "supported",
+   "verdict": "supported",
+   "why": "The text states that even with financial compulsion, the decision is a free choice and binding if there is no coercion."
+  },
+  {
+   "id": "F5",
+   "label": "unsupported",
+   "verdict": "unsupported",
+   "why": "The text provides two illustrations, one where settlement under pressure is binding and one where it is not."
+  },
+  {
+   "id": "F6",
+   "label": "supported",
+   "verdict": "supported",
+   "why": "The text explicitly states that such a case must be made out and proved before the Arbitrator."
+  },
+  {
+   "id": "F7",
+   "label": "unsupported",
+   "verdict": "unsupported",
+   "why": "The text explicitly states it does not independently establish that payment occurred."
+  },
+  {
+   "id": "F8",
+   "label": "supported",
+   "verdict": "supported",
+   "why": "Meera explicitly commits to getting the bank statement entries to Nisha by 10 April."
+  },
+  {
+   "id": "F9",
+   "label": "unsupported",
+   "verdict": "unsupported",
+   "why": "The text explicitly states they have not authorized dispatch and should hold the letter."
+  }
+ ],
+ "usage": {
+  "model_calls": 3,
+  "tool_calls": 0,
+  "input_tokens": 1261,
+  "output_tokens": 455,
+  "unmeasured": 2,
+  "peak_context": 1261,
+  "waited_seconds": 58.722,
+  "cost_usd": null
+ }
+}

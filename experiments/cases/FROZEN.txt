@@ -1,0 +1,2 @@
+# sha256 of the final test cases, recorded before any prompt was tuned. experiments/run.py refuses to use a changed file.
+37708ada1a394bc3e9e093e1cc7e79914183470dda41704bf3f75077fbba8301  stress.json

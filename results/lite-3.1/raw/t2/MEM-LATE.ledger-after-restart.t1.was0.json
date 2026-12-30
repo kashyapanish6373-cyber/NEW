@@ -1,0 +1,94 @@
+{
+ "experiment": "t2",
+ "question": "Q3",
+ "case": "MEM-LATE",
+ "approach": "ledger-after-restart",
+ "component": "restart",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 4.12,
+ "started": "2026-12-28T17:59:27+0530",
+ "context": {
+  "text": "SOURCED FACTS\n- Meera is inquiring if the hearing is still scheduled for 18 April as noted in an old office diary. [Meera; matter-a-informal-date v1 L4] LIMIT: not confirmed, Meera has not received a court notice\n- The hearing is now listed for 23 April 2026 at 11:00 AM IST. [court; matter-a-court-notice v2 L5] (earlier version said 20 April 2026)\n- I cannot confirm the transfer from what I have so far. [Meera; matter-a-bank-update v1 L4-L5] LIMIT: bank statement entries are still being checked\n- Horizon says the INR 480,000 invoice was paid in full. [Horizon; matter-a-meeting v2 M01]\n- I am still working towards sending the material on 10 April. [Meera; matter-a-bank-update v1 L6]\n- The invoice was issued on 12 February 2026. [Aster Components; matter-a-petition v1 P1]\n- The first copy of the reply said 28 March. [Horizon; matter-a-meeting v2 M03] LIMIT: superseded by corrected reply (earlier version said 30 March)\n- Finance has located a payment advice document. [Meera; matter-a-bank-update v1 L4]\n- Aster's petition says INR 80,000 was received. [Aster; matter-a-meeting v2 M01] LIMIT: alleged in petition\n- The petitioner says it has received only INR 80,000. [Aster Components; matter-a-petition v1 P2]\n- The invoice INV-2026-017 is for INR 480,000. [Horizon Assemblies; matter-a-response v2 R1]\n- It disputes that the certificate was voluntary and denies that the invoice was fully settled. [Aster Components; matter-a-petition v1 P3] LIMIT: no court finding is recorded here\n- The claimant in the matter is Aster Components. [court; matter-a-court-notice v2 L4]\n- Invoice INV-2026-017 is for INR 480,000. [Aster Components; matter-a-petition v1 P1]\n- The no-dues certificate is dated 29 March 2026. [Horizon Assemblies; matter-a-response v2 R3]\n- The court reference for the matter is COMM-2026-017. [court; matter-a-court-notice v2 L4]\n- Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17. [Horizon Assemblies; matter-a-response v2 R1]\n- Payment was due on 15 March 2026. [Aster Components; matter-a-petition v1 P1]\n- Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. [Aster Components; matter-a-petition v1 P1]\n- No finding on payment is made here. [court; matter-a-court-notice v2 L7] LIMIT: No finding on payment is made here (earlier version said no finding)\n- Horizon says the certificate was signed voluntarily. [Horizon; matter-a-meeting v2 M06]\n- The petitioner says a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment. [Aster Components; matter-a-petition v1 P3]\n- The respondent says the no-dues certificate was signed voluntarily and ended the payment dispute. [Horizon Assemblies; matter-a-response v2 R3] LIMIT: denies the allegation that the certificate was demanded under pressure\n- Internal matter reference is A-CEDAR-741. [Aster Components; matter-a-petition v1 P5]\n- It says INR 400,000 remains unpaid. [Aster Components; matter-a-petition v1 P2]\n- The petition says the certificate was signed under pressure. [Aster; matter-a-meeting v2 M06] LIMIT: alleged in petition",
+  "items": [
+   "fact-6c7664c2",
+   "fact-98840e7b",
+   "fact-02337864",
+   "fact-0697a1ff",
+   "fact-acb0665e",
+   "fact-de754380",
+   "fact-bdd7ef5b",
+   "fact-62dc542d",
+   "fact-4c94e9e1",
+   "fact-0e1d13e7",
+   "fact-7435e0c6",
+   "fact-1bc34f9e",
+   "fact-62b0faab",
+   "fact-30bd0e77",
+   "fact-7dbec3f2",
+   "fact-fdda15e9",
+   "fact-86aef87d",
+   "fact-3de841c1",
+   "fact-4fd2e656",
+   "fact-19e0d3c5",
+   "fact-27acdcdc",
+   "fact-5f937293",
+   "fact-5d8efbd0",
+   "fact-74705c7e",
+   "fact-76f2feb8",
+   "fact-d363617f"
+  ],
+  "tokens": 782,
+  "original": 1548
+ },
+ "answers": {
+  "paid_on": {
+   "value": "unknown",
+   "source": null
+  },
+  "received": {
+   "value": "80000",
+   "source": "matter-a-meeting v2 M01"
+  },
+  "bank_due": {
+   "value": "2026-04-10",
+   "source": "matter-a-bank-update v1 L6"
+  },
+  "hearing": {
+   "value": "2026-04-23",
+   "source": "matter-a-court-notice v2 L5"
+  },
+  "room": {
+   "value": "unknown",
+   "source": null
+  },
+  "diary_date": {
+   "value": "no",
+   "source": "matter-a-informal-date v1 L4"
+  },
+  "transfer_confirmed": {
+   "value": "no",
+   "source": "matter-a-bank-update v1 L4-L5"
+  },
+  "letter_authorised": {
+   "value": "unknown",
+   "source": null
+  }
+ },
+ "usage": {
+  "model_calls": 1,
+  "tool_calls": 0,
+  "input_tokens": 1168,
+  "output_tokens": 291,
+  "unmeasured": 0,
+  "peak_context": 1168,
+  "waited_seconds": 0.016,
+  "cost_usd": null
+ },
+ "pid": 20924
+}

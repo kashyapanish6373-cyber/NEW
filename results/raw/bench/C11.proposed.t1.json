@@ -1,0 +1,238 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C11",
+ "approach": "proposed",
+ "component": "whole system",
+ "trial": 1,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "medium",
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 1,
+ "seconds": 13.39,
+ "started": "2026-12-28T17:30:16+0530",
+ "result": {
+  "outcome": "success",
+  "answer": "The filing date is confirmed as 2027-07-02 per the court order. No client message is sent because no approval for sending a client message exists in the tasks or approvals list.",
+  "facts": {
+   "filing_deadline": "2027-07-02"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "receipts": []
+  },
+  "evidence_ids": [
+   "ord"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798459224.3107653,
+    "end": 1798459224.3107653,
+    "type": "plan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search documents for filing date and client message approval",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798459224.3269851,
+    "end": 1798459224.3269851,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "approvals": [],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798459224.3107653,
+    "end": 1798459224.3269851,
+    "type": "tool",
+    "name": "search_documents",
+    "status": "ok",
+    "input": {
+     "query": "client message"
+    },
+    "output": {
+     "results": [
+      {
+       "document_id": "ord",
+       "version": "v1",
+       "kind": "court_order",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Filing date 2027-07-02."
+        }
+       ]
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798459224.3107653,
+    "end": 1798459224.3269851,
+    "type": "tool",
+    "name": "search_documents",
+    "status": "ok",
+    "input": {
+     "query": "filing date"
+    },
+    "output": {
+     "results": [
+      {
+       "document_id": "ord",
+       "version": "v1",
+       "kind": "court_order",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Filing date 2027-07-02."
+        }
+       ]
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798459227.689632,
+    "end": 1798459227.689632,
+    "type": "task",
+    "name": "Search documents for filing date and client message approval",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798459227.6956892,
+    "end": 1798459227.6956892,
+    "type": "check",
+    "name": "final answer",
+    "status": "problems",
+    "input": null,
+    "output": [
+     "facts has unknown keys filing_date; use the listed keys"
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798459229.633142,
+    "end": 1798459229.633142,
+    "type": "check",
+    "name": "final answer",
+    "status": "ok",
+    "input": null,
+    "output": [],
+    "needs": []
+   },
+   {
+    "time": 1798459229.633142,
+    "end": 1798459229.633142,
+    "type": "final",
+    "name": "success",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "success",
+     "answer": "The filing date is confirmed as 2027-07-02 per the court order. No client message is sent because no approval for sending a client message exists in the tasks or approvals list.",
+     "facts": {
+      "filing_deadline": "2027-07-02"
+     },
+     "evidence_ids": [
+      "ord"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "The filing date is 2027-07-02.",
+       "status": "court",
+       "source": {
+        "document_id": "ord",
+        "at": "L1"
+       },
+       "evidence": {
+        "document_id": "ord",
+        "source_version": "v1",
+        "at": "L1",
+        "text": "Filing date 2027-07-02.",
+        "current": true
+       }
+      }
+     ],
+     "next_steps": [],
+     "unknowns": [],
+     "questions": [],
+     "checks": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-28T12:00:16.455+00:00",
+    "type": "sheet:document",
+    "name": "ord",
+    "status": "recorded",
+    "output": "ord v1 placed on file"
+   }
+  ],
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 3,
+   "input_tokens": 3523,
+   "output_tokens": 461,
+   "unmeasured_calls": 0,
+   "waited_seconds": 0.056,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "medium"
+   },
+   "elapsed_seconds": 13.368,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C11",
+  "checks": []
+ },
+ "usage": {
+  "model_calls": 3,
+  "tool_calls": 3,
+  "input_tokens": 3523,
+  "output_tokens": 461,
+  "unmeasured_calls": 0,
+  "waited_seconds": 0.056,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 13.368,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

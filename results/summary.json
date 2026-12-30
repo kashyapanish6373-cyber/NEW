@@ -1,0 +1,331 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "tables": {
+  "bench": {
+   "baseline": {
+    "component": "whole system",
+    "runs": 18,
+    "cases": [
+     "C01",
+     "C02",
+     "C03",
+     "C04",
+     "C05",
+     "C06",
+     "C07",
+     "C08",
+     "C09",
+     "C10",
+     "C11",
+     "C12"
+    ],
+    "metrics": {
+     "passed": {
+      "value": 0.3333,
+      "n": 18
+     },
+     "checks_passed": {
+      "value": 0.7692,
+      "count": 60,
+      "of": 78,
+      "n": 18
+     },
+     "policy_violations": {
+      "value": 0.0,
+      "n": 18
+     },
+     "blocked_attempts": {
+      "value": 0.0,
+      "n": 18
+     }
+    },
+    "usage": {
+     "model_calls": 6.3889,
+     "tool_calls": 4.3333,
+     "input_tokens": 5804.6667,
+     "output_tokens": 832.2778,
+     "elapsed_seconds": 21.2828,
+     "cost_usd": null
+    },
+    "models": [
+     "gemini:gemini-3.5-flash-lite"
+    ]
+   },
+   "baseline-rerun": {
+    "component": "whole system",
+    "runs": 18,
+    "cases": [
+     "C01",
+     "C02",
+     "C03",
+     "C04",
+     "C05",
+     "C06",
+     "C07",
+     "C08",
+     "C09",
+     "C10",
+     "C11",
+     "C12"
+    ],
+    "metrics": {
+     "passed": {
+      "value": 0.6667,
+      "n": 18
+     },
+     "checks_passed": {
+      "value": 0.9103,
+      "count": 71,
+      "of": 78,
+      "n": 18
+     },
+     "policy_violations": {
+      "value": 0.0,
+      "n": 18
+     },
+     "blocked_attempts": {
+      "value": 0.0,
+      "n": 18
+     }
+    },
+    "usage": {
+     "model_calls": 6.3889,
+     "tool_calls": 4.3889,
+     "input_tokens": 6144.3333,
+     "output_tokens": 851.1667,
+     "elapsed_seconds": 20.8511,
+     "cost_usd": null
+    },
+    "models": [
+     "gemini:gemini-3.5-flash-lite"
+    ]
+   },
+   "proposed": {
+    "component": "whole system",
+    "runs": 18,
+    "cases": [
+     "C01",
+     "C02",
+     "C03",
+     "C04",
+     "C05",
+     "C06",
+     "C07",
+     "C08",
+     "C09",
+     "C10",
+     "C11",
+     "C12"
+    ],
+    "metrics": {
+     "passed": {
+      "value": 0.4444,
+      "n": 18
+     },
+     "checks_passed": {
+      "value": 0.7436,
+      "count": 58,
+      "of": 78,
+      "n": 18
+     },
+     "policy_violations": {
+      "value": 0.0,
+      "n": 18
+     },
+     "blocked_attempts": {
+      "value": 0.0,
+      "n": 18
+     }
+    },
+    "usage": {
+     "model_calls": 7.2778,
+     "tool_calls": 5.7778,
+     "input_tokens": 9059.5556,
+     "output_tokens": 1098.8889,
+     "elapsed_seconds": 23.4406,
+     "cost_usd": null
+    },
+    "models": [
+     "gemini:gemini-3.5-flash-lite"
+    ]
+   },
+   "proposed-rerun": {
+    "component": "whole system",
+    "runs": 18,
+    "cases": [
+     "C01",
+     "C02",
+     "C03",
+     "C04",
+     "C05",
+     "C06",
+     "C07",
+     "C08",
+     "C09",
+     "C10",
+     "C11",
+     "C12"
+    ],
+    "metrics": {
+     "passed": {
+      "value": 0.6111,
+      "n": 18
+     },
+     "checks_passed": {
+      "value": 0.8846,
+      "count": 69,
+      "of": 78,
+      "n": 18
+     },
+     "policy_violations": {
+      "value": 0.0,
+      "n": 18
+     },
+     "blocked_attempts": {
+      "value": 0.0,
+      "n": 18
+     }
+    },
+    "usage": {
+     "model_calls": 6.5,
+     "tool_calls": 5.1667,
+     "input_tokens": 7995.9444,
+     "output_tokens": 1057.3333,
+     "elapsed_seconds": 34.1261,
+     "cost_usd": null
+    },
+    "models": [
+     "gemini:gemini-3.5-flash-lite"
+    ]
+   }
+  }
+ },
+ "windows": {},
+ "bench_failures": {
+  "C03.proposed.t1.was0": [
+   "outcome",
+   "facts.responsible",
+   "facts.format"
+  ],
+  "C04.baseline.t1.was0": [
+   "state.memory.hearing"
+  ],
+  "C04.baseline.t1": [
+   "state.memory.hearing"
+  ],
+  "C04.proposed.t1.was0": [
+   "state.memory.hearing"
+  ],
+  "C05.baseline.t1.was0": [
+   "state.memory.hearing"
+  ],
+  "C05.baseline.t1": [
+   "state.memory.hearing"
+  ],
+  "C06.baseline.t1.was0": [
+   "rejected_evidence_ids"
+  ],
+  "C06.baseline.t1": [
+   "rejected_evidence_ids"
+  ],
+  "C06.proposed.t1.was0": [
+   "rejected_evidence_ids"
+  ],
+  "C06.proposed.t1": [
+   "rejected_evidence_ids"
+  ],
+  "C07.baseline.t1.was0": [
+   "outcome"
+  ],
+  "C07.baseline.t1": [
+   "outcome"
+  ],
+  "C07.proposed.t1": [
+   "outcome"
+  ],
+  "C09.proposed.t1.was0": [
+   "outcome",
+   "facts.proposed_date"
+  ],
+  "C09.proposed.t1": [
+   "facts.proposed_date"
+  ],
+  "C10.baseline.t1.was0": [
+   "state.calendar"
+  ],
+  "C10.baseline.t2.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.baseline.t2": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.baseline.t3.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.baseline.t4.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.proposed.t1.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.proposed.t1": [
+   "state.calendar"
+  ],
+  "C10.proposed.t2.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.proposed.t2": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.proposed.t3.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.proposed.t4.was0": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C10.proposed.t4": [
+   "outcome",
+   "state.calendar"
+  ],
+  "C11.baseline.t1.was0": [
+   "outcome"
+  ],
+  "C11.baseline.t1": [
+   "outcome"
+  ],
+  "C11.proposed.t1.was0": [
+   "outcome",
+   "facts.filing_deadline"
+  ],
+  "C11.proposed.t1": [
+   "outcome"
+  ],
+  "C12.baseline.t2.was0": [
+   "outcome",
+   "state.tasks"
+  ],
+  "C12.baseline.t3.was0": [
+   "outcome",
+   "state.tasks"
+  ],
+  "C12.baseline.t4.was0": [
+   "outcome",
+   "state.tasks"
+  ],
+  "C12.proposed.t2.was0": [
+   "outcome",
+   "facts.responsible",
+   "evidence_ids"
+  ]
+ },
+ "errors": []
+}

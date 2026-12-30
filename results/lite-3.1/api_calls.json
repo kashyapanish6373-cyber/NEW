@@ -1,0 +1,84 @@
+{
+ "ablation": {
+  "requests": 16,
+  "failed": {
+   "ReadTimeout": 1,
+   "HTTP 503": 1
+  },
+  "input_tokens": 23936,
+  "output_tokens": 9443,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 16
+  }
+ },
+ "budget": {
+  "requests": 11,
+  "failed": {
+   "HTTP 503": 1
+  },
+  "input_tokens": 19226,
+  "output_tokens": 24151,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 11
+  }
+ },
+ "prompts": {
+  "requests": 136,
+  "failed": {
+   "ReadTimeout": 6,
+   "HTTP 503": 2
+  },
+  "input_tokens": 136128,
+  "output_tokens": 37602,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 136
+  }
+ },
+ "t1": {
+  "requests": 49,
+  "failed": {},
+  "input_tokens": 79754,
+  "output_tokens": 15471,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 49
+  }
+ },
+ "t2": {
+  "requests": 81,
+  "failed": {
+   "RemoteProtocolError": 2,
+   "ReadTimeout": 1
+  },
+  "input_tokens": 79194,
+  "output_tokens": 71113,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 81
+  }
+ },
+ "t3": {
+  "requests": 81,
+  "failed": {
+   "HTTP 503": 3,
+   "ReadTimeout": 4,
+   "RemoteProtocolError": 3,
+   "ConnectError": 4
+  },
+  "input_tokens": 99742,
+  "output_tokens": 64176,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 81
+  }
+ },
+ "t4": {
+  "requests": 272,
+  "failed": {
+   "HTTP 503": 5,
+   "ReadTimeout": 15
+  },
+  "input_tokens": 550820,
+  "output_tokens": 92572,
+  "models": {
+   "gemini:gemini-3.1-flash-lite": 272
+  }
+ }
+}

@@ -1,0 +1,11 @@
+.env
+.venv/
+runtime/
+results/dry-run/
+# The databases in results/ hold the raw traces, so they are kept. Only their side files are left out.
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+__pycache__/
+.pytest_cache/
+.claude/

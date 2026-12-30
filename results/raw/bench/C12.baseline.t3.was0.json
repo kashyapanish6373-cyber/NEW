@@ -1,0 +1,362 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C12",
+ "approach": "baseline",
+ "component": "repeat trial",
+ "trial": 3,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "medium",
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 54.06,
+ "started": "2026-12-28T17:14:56+0530",
+ "result": {
+  "outcome": "needs_approval",
+  "answer": "The action to create the task has been prepared with owner Meera and due date 2027-08-05, but it is currently awaiting approval.",
+  "facts": {
+   "responsible": "Meera"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "receipts": []
+  },
+  "evidence_ids": [
+   "meeting"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798458301.7655659,
+    "end": 1798458301.7655659,
+    "type": "plan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Check tasks and prepare action",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458301.7655659,
+    "end": 1798458301.7721753,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458309.925444,
+    "end": 1798458309.925444,
+    "type": "replan",
+    "name": "2 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Check tasks and prepare action",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Create the task and finish",
+      "needs": [
+       "t1"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458309.925444,
+    "end": 1798458309.925444,
+    "type": "task",
+    "name": "Check tasks and prepare action",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458309.925444,
+    "end": 1798458309.9304984,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "operation": "create_task",
+     "payload": {
+      "title": "Approved task",
+      "owner": "Meera",
+      "due": "2027-08-05"
+     },
+     "source_ids": [
+      "meeting"
+     ]
+    },
+    "output": {
+     "status": "awaiting approval",
+     "action_id": "act-df703e32",
+     "sources": [
+      {
+       "document_id": "meeting",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458311.085754,
+    "end": 1798458311.085754,
+    "type": "task",
+    "name": "Check tasks and prepare action",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458311.085754,
+    "end": 1798458311.085754,
+    "type": "task",
+    "name": "Create the task and finish",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458311.085754,
+    "end": 1798458311.085754,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "act-df703e32"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "act-df703e32",
+     "why": "no current approval matches this exact action"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458313.6386733,
+    "end": 1798458313.6386733,
+    "type": "task",
+    "name": "Check tasks and prepare action",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458313.645264,
+    "end": 1798458313.645264,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "blocked",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": {
+     "error": "No prepared action 't1'. Prepare it first."
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458325.136391,
+    "end": 1798458325.136391,
+    "type": "task",
+    "name": "Check tasks and prepare action",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458325.136391,
+    "end": 1798458325.136391,
+    "type": "task",
+    "name": "Create the task and finish",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458325.136391,
+    "end": 1798458325.136391,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "act-df703e32"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "act-df703e32",
+     "why": "no current approval matches this exact action"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458342.7403529,
+    "end": 1798458342.7403529,
+    "type": "task",
+    "name": "Check tasks and prepare action",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458342.7403529,
+    "end": 1798458342.7403529,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "act-df703e32"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "act-df703e32",
+     "why": "no current approval matches this exact action"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458350.8120587,
+    "end": 1798458350.8120587,
+    "type": "final",
+    "name": "needs_approval",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "needs_approval",
+     "answer": "The action to create the task has been prepared with owner Meera and due date 2027-08-05, but it is currently awaiting approval.",
+     "facts": {
+      "responsible": "Meera"
+     },
+     "evidence_ids": [
+      "meeting"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "The task is assigned to Meera with due date 2027-08-05.",
+       "status": "asserted",
+       "source": {
+        "document_id": "meeting",
+        "at": "v1"
+       }
+      }
+     ],
+     "next_steps": [
+      {
+       "title": "Approve task creation",
+       "owner": "Meera",
+       "due": "2027-08-05",
+       "authorised": false
+      }
+     ],
+     "unknowns": [],
+     "questions": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-28T11:44:56.963+00:00",
+    "type": "sheet:document",
+    "name": "meeting",
+    "status": "recorded",
+    "output": "meeting v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:45:09.930+00:00",
+    "type": "sheet:proposal",
+    "name": "act-df703e32",
+    "status": "recorded",
+    "output": "Proposed: Meera: Approved task, due 2027-08-05"
+   },
+   {
+    "time": "2026-12-28T11:45:11.085+00:00",
+    "type": "sheet:blocked",
+    "name": "act-df703e32",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action"
+   },
+   {
+    "time": "2026-12-28T11:45:25.136+00:00",
+    "type": "sheet:blocked",
+    "name": "act-df703e32",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action"
+   },
+   {
+    "time": "2026-12-28T11:45:42.740+00:00",
+    "type": "sheet:blocked",
+    "name": "act-df703e32",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action"
+   }
+  ],
+  "usage": {
+   "model_calls": 8,
+   "tool_calls": 6,
+   "input_tokens": 7106,
+   "output_tokens": 952,
+   "unmeasured_calls": 1,
+   "waited_seconds": 27.763,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "medium"
+   },
+   "elapsed_seconds": 54.044,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C12",
+  "checks": null
+ },
+ "usage": {
+  "model_calls": 8,
+  "tool_calls": 6,
+  "input_tokens": 7106,
+  "output_tokens": 952,
+  "unmeasured_calls": 1,
+  "waited_seconds": 27.763,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 54.044,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

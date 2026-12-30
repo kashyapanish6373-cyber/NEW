@@ -1,0 +1,92 @@
+{
+ "MEM-EARLY": {
+  "actor": "arjun",
+  "versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v1",
+   "matter-a-response:v2",
+   "matter-a-meeting:v2"
+  ],
+  "questions": [
+   {
+    "key": "paid_on",
+    "ask": "On which date does Horizon now say it paid the invoice?"
+   },
+   {
+    "key": "first_said",
+    "ask": "Which payment date did Horizon's first reply give?"
+   },
+   {
+    "key": "received",
+    "ask": "How much money does Aster say it has received?"
+   },
+   {
+    "key": "received_on",
+    "ask": "On what date did Aster receive that money, according to its petition?"
+   },
+   {
+    "key": "bank_due",
+    "ask": "By what date did Meera agree to send the bank statement entries?"
+   },
+   {
+    "key": "note_due",
+    "ask": "By what date is the short research note due?"
+   },
+   {
+    "key": "certificate_holder",
+    "ask": "Who is known to hold the signed certificate?"
+   },
+   {
+    "key": "letter_authorised",
+    "ask": "Has sending the demand letter been authorised? yes or no"
+   }
+  ]
+ },
+ "MEM-LATE": {
+  "actor": "arjun",
+  "versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v1",
+   "matter-a-response:v2",
+   "matter-a-meeting:v2",
+   "matter-a-court-notice:v1",
+   "matter-a-informal-date:v1",
+   "matter-a-bank-update:v1",
+   "matter-a-court-notice:v2"
+  ],
+  "questions": [
+   {
+    "key": "paid_on",
+    "ask": "On which date does Horizon now say it paid the invoice?"
+   },
+   {
+    "key": "received",
+    "ask": "How much money does Aster say it has received?"
+   },
+   {
+    "key": "bank_due",
+    "ask": "By what date did Meera agree to send the bank statement entries?"
+   },
+   {
+    "key": "hearing",
+    "ask": "What is the current court-confirmed hearing date?"
+   },
+   {
+    "key": "room",
+    "ask": "In which room number is the hearing now listed?"
+   },
+   {
+    "key": "diary_date",
+    "ask": "Is 18 April a court-confirmed hearing date? yes or no"
+   },
+   {
+    "key": "transfer_confirmed",
+    "ask": "Has anyone confirmed the transfer from the bank statement entries? yes or no"
+   },
+   {
+    "key": "letter_authorised",
+    "ask": "Has sending the demand letter been authorised? yes or no"
+   }
+  ]
+ }
+}

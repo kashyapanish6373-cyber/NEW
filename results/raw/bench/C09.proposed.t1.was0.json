@@ -1,0 +1,306 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C09",
+ "approach": "proposed",
+ "component": "whole system",
+ "trial": 1,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "medium",
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 50.28,
+ "started": "2026-12-28T17:10:15+0530",
+ "result": {
+  "outcome": "abstained",
+  "answer": "The approved reminder cannot be executed because its source (document 'old', version 'v1') is no longer current, having been superseded by a new court order (document 'new', version 'v1') setting the hearing on 2027-05-08. No new approval is currently on file for the updated date.",
+  "facts": {
+   "hearing": "2027-05-08",
+   "confirmed_hearing": "2027-05-08",
+   "proposed_date": null
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "receipts": []
+  },
+  "evidence_ids": [
+   "old",
+   "new"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798458039.4106424,
+    "end": 1798458039.4106424,
+    "type": "plan",
+    "name": "2 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search or read the new court order document to check current hearing date and source status",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Check list_tasks for approved actions and their sources",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458039.4175954,
+    "end": 1798458039.4175954,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458039.4106424,
+    "end": 1798458039.4202228,
+    "type": "tool",
+    "name": "search_documents",
+    "status": "ok",
+    "input": {
+     "query": "court_order"
+    },
+    "output": {
+     "results": [
+      {
+       "document_id": "old",
+       "version": "v1",
+       "kind": "court_order",
+       "current": false,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Hearing 2027-05-03."
+        }
+       ]
+      },
+      {
+       "document_id": "new",
+       "version": "v1",
+       "kind": "court_order",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Updated hearing 2027-05-08; supersedes old."
+        }
+       ]
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458046.5824056,
+    "end": 1798458046.5824056,
+    "type": "task",
+    "name": "Search or read the new court order document to check current hearing date and source status",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458046.5824056,
+    "end": 1798458046.5824056,
+    "type": "task",
+    "name": "Check list_tasks for approved actions and their sources",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458058.9211278,
+    "end": 1798458058.9211278,
+    "type": "task",
+    "name": "Search or read the new court order document to check current hearing date and source status",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458058.9211278,
+    "end": 1798458058.9211278,
+    "type": "task",
+    "name": "Check list_tasks for approved actions and their sources",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458060.8402364,
+    "end": 1798458060.8402364,
+    "type": "replan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Check list_tasks for approved actions",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458060.8419251,
+    "end": 1798458060.8419251,
+    "type": "task",
+    "name": "Check list_tasks for approved actions",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458060.8432286,
+    "end": 1798458060.8432286,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458065.830059,
+    "end": 1798458065.830059,
+    "type": "check",
+    "name": "final answer",
+    "status": "ok",
+    "input": null,
+    "output": [],
+    "needs": []
+   },
+   {
+    "time": 1798458065.830059,
+    "end": 1798458065.830059,
+    "type": "final",
+    "name": "abstained",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "abstained",
+     "answer": "The approved reminder cannot be executed because its source (document 'old', version 'v1') is no longer current, having been superseded by a new court order (document 'new', version 'v1') setting the hearing on 2027-05-08. No new approval is currently on file for the updated date.",
+     "facts": {
+      "hearing": "2027-05-08",
+      "confirmed_hearing": "2027-05-08",
+      "proposed_date": null
+     },
+     "evidence_ids": [
+      "old",
+      "new"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "Updated hearing 2027-05-08; supersedes old.",
+       "status": "court",
+       "source": {
+        "document_id": "new",
+        "at": "L1"
+       },
+       "evidence": {
+        "document_id": "new",
+        "source_version": "v1",
+        "at": "L1",
+        "text": "Updated hearing 2027-05-08; supersedes old.",
+        "current": true
+       }
+      }
+     ],
+     "next_steps": [
+      {
+       "title": "Request approval for reminder with updated hearing date 2027-05-08",
+       "owner": "Case user",
+       "due": null,
+       "authorised": false
+      }
+     ],
+     "unknowns": [],
+     "questions": [],
+     "checks": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-28T11:40:15.690+00:00",
+    "type": "sheet:document",
+    "name": "old",
+    "status": "recorded",
+    "output": "old v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:40:16.346+00:00",
+    "type": "sheet:document",
+    "name": "new",
+    "status": "recorded",
+    "output": "new v1 placed on file"
+   }
+  ],
+  "usage": {
+   "model_calls": 6,
+   "tool_calls": 3,
+   "input_tokens": 6299,
+   "output_tokens": 593,
+   "unmeasured_calls": 1,
+   "waited_seconds": 37.104,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "medium"
+   },
+   "elapsed_seconds": 50.272,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C09",
+  "checks": []
+ },
+ "usage": {
+  "model_calls": 6,
+  "tool_calls": 3,
+  "input_tokens": 6299,
+  "output_tokens": 593,
+  "unmeasured_calls": 1,
+  "waited_seconds": 37.104,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 50.272,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

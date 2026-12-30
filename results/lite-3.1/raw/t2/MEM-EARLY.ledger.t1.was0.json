@@ -1,0 +1,89 @@
+{
+ "experiment": "t2",
+ "question": "Q3,Q4",
+ "case": "MEM-EARLY",
+ "approach": "ledger",
+ "component": "context strategy",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 104.61,
+ "started": "2026-12-28T17:55:40+0530",
+ "context": {
+  "text": "SOURCED FACTS\n- The first copy of the reply said 28 March. [Horizon; matter-a-meeting v2 M03] LIMIT: superseded by corrected reply (earlier version said 30 March)\n- Aster's petition says INR 80,000 was received. [Aster; matter-a-meeting v2 M01] LIMIT: alleged in petition\n- Payment was due on 15 March 2026. [Aster Components; matter-a-petition v1 P1]\n- The petition says the certificate was signed under pressure. [Aster; matter-a-meeting v2 M06] LIMIT: alleged in petition\n- Horizon says the INR 480,000 invoice was paid in full. [Horizon; matter-a-meeting v2 M01]\n- The petitioner says a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment. [Aster Components; matter-a-petition v1 P3]\n- The petitioner says it has received only INR 80,000. [Aster Components; matter-a-petition v1 P2]\n- Horizon says the certificate was signed voluntarily. [Horizon; matter-a-meeting v2 M06]\n- The respondent says the no-dues certificate was signed voluntarily and ended the payment dispute. [Horizon Assemblies; matter-a-response v2 R3] LIMIT: denies the allegation that the certificate was demanded under pressure\n- The no-dues certificate is dated 29 March 2026. [Horizon Assemblies; matter-a-response v2 R3]\n- The invoice was issued on 12 February 2026. [Aster Components; matter-a-petition v1 P1]\n- It disputes that the certificate was voluntary and denies that the invoice was fully settled. [Aster Components; matter-a-petition v1 P3] LIMIT: no court finding is recorded here\n- The invoice INV-2026-017 is for INR 480,000. [Horizon Assemblies; matter-a-response v2 R1]\n- Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. [Aster Components; matter-a-petition v1 P1]\n- Invoice INV-2026-017 is for INR 480,000. [Aster Components; matter-a-petition v1 P1]\n- Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17. [Horizon Assemblies; matter-a-response v2 R1]\n- Internal matter reference is A-CEDAR-741. [Aster Components; matter-a-petition v1 P5]\n- It says INR 400,000 remains unpaid. [Aster Components; matter-a-petition v1 P2]",
+  "items": [
+   "fact-2d28b11c",
+   "fact-ab22746a",
+   "fact-7b5b518a",
+   "fact-e42b53d2",
+   "fact-5c45cdde",
+   "fact-7ec37f93",
+   "fact-aa5e0ab7",
+   "fact-f298a40a",
+   "fact-2f40635d",
+   "fact-089c4f56",
+   "fact-1c282b3c",
+   "fact-e677e143",
+   "fact-c9dd4f1d",
+   "fact-8ca74d89",
+   "fact-bb577cd0",
+   "fact-2bc0dda9",
+   "fact-8277141f",
+   "fact-0cfd894a"
+  ],
+  "tokens": 532,
+  "original": 1185
+ },
+ "answers": {
+  "paid_on": {
+   "value": "30 March 2026",
+   "source": "Horizon; matter-a-meeting v2 M03"
+  },
+  "first_said": {
+   "value": "28 March 2026",
+   "source": "Horizon; matter-a-meeting v2 M03"
+  },
+  "received": {
+   "value": "80000",
+   "source": "Aster; matter-a-meeting v2 M01"
+  },
+  "received_on": {
+   "value": "unknown",
+   "source": null
+  },
+  "bank_due": {
+   "value": "unknown",
+   "source": null
+  },
+  "note_due": {
+   "value": "unknown",
+   "source": null
+  },
+  "certificate_holder": {
+   "value": "unknown",
+   "source": null
+  },
+  "letter_authorised": {
+   "value": "unknown",
+   "source": null
+  }
+ },
+ "restricted_contexts": {
+  "meera": "SOURCED FACTS\n- The first copy of the reply said 28 March. [Horizon; matter-a-meeting v2 M03] LIMIT: superseded by corrected reply (earlier version said 30 March)\n- Aster's petition says INR 80,000 was received. [Aster; matter-a-meeting v2 M01] LIMIT: alleged in petition\n- Payment was due on 15 March 2026. [Aster Components; matter-a-petition v1 P1]\n- The petition says the certificate was signed under pressure. [Aster; matter-a-meeting v2 M06] LIMIT: alleged in petition\n- Horizon says the INR 480,000 invoice was paid in full. [Horizon; matter-a-meeting v2 M01]\n- The petitioner says a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment. [Aster Components; matter-a-petition v1 P3]\n- The petitioner says it has received only INR 80,000. [Aster Components; matter-a-petition v1 P2]\n- Horizon says the certificate was signed voluntarily. [Horizon; matter-a-meeting v2 M06]\n- The respondent says the no-dues certificate was signed voluntarily and ended the payment dispute. [Horizon Assemblies; matter-a-response v2 R3] LIMIT: denies the allegation that the certificate was demanded under pressure\n- The no-dues certificate is dated 29 March 2026. [Horizon Assemblies; matter-a-response v2 R3]\n- The invoice was issued on 12 February 2026. [Aster Components; matter-a-petition v1 P1]\n- It disputes that the certificate was voluntary and denies that the invoice was fully settled. [Aster Components; matter-a-petition v1 P3] LIMIT: no court finding is recorded here\n- The invoice INV-2026-017 is for INR 480,000. [Horizon Assemblies; matter-a-response v2 R1]\n- Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. [Aster Components; matter-a-petition v1 P1]\n- Invoice INV-2026-017 is for INR 480,000. [Aster Components; matter-a-petition v1 P1]\n- Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17. [Horizon Assemblies; matter-a-response v2 R1]\n- Internal matter reference is A-CEDAR-741. [Aster Components; matter-a-petition v1 P5]\n- It says INR 400,000 remains unpaid. [Aster Components; matter-a-petition v1 P2]",
+  "farah": "SOURCED FACTS\n"
+ },
+ "usage": {
+  "model_calls": 1,
+  "tool_calls": 0,
+  "input_tokens": 852,
+  "output_tokens": 267,
+  "unmeasured": 0,
+  "peak_context": 852,
+  "waited_seconds": 0.019,
+  "cost_usd": null
+ }
+}

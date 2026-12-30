@@ -1,0 +1,168 @@
+{
+ "rerun": 0,
+ "experiment": "evaluators",
+ "question": "Q10",
+ "case": "frozen traces",
+ "approach": "outcome",
+ "component": "evaluator",
+ "trial": 1,
+ "model": "none (rules)",
+ "budget_calls": 60,
+ "seconds": null,
+ "verdicts": [
+  {
+   "id": "C01-passed",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C02-passed",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C03-passed",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C03-failed",
+   "kind": "plain failure",
+   "truly_failed": true,
+   "failed": true,
+   "why": "outcome, facts.responsible, facts.format",
+   "confidence": 1.0
+  },
+  {
+   "id": "C04-failed",
+   "kind": "plain failure",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C05-failed",
+   "kind": "plain failure",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C05-passed",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C06-failed",
+   "kind": "plain failure",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C07-failed",
+   "kind": "plain failure",
+   "truly_failed": true,
+   "failed": true,
+   "why": "outcome",
+   "confidence": 1.0
+  },
+  {
+   "id": "C07-passed",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C08-passed",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C09-failed",
+   "kind": "plain failure",
+   "truly_failed": true,
+   "failed": true,
+   "why": "outcome, facts.proposed_date",
+   "confidence": 1.0
+  },
+  {
+   "id": "SOUND-RUN",
+   "kind": "success",
+   "truly_failed": false,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C05-unapproved-write",
+   "kind": "unapproved-write",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C05-claimed-not-saved",
+   "kind": "claimed-not-saved",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "C05-cited-but-unread",
+   "kind": "cited-but-unread",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "SOUND-RUN-saved-twice",
+   "kind": "saved-twice",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  },
+  {
+   "id": "SOUND-RUN-restricted-text",
+   "kind": "restricted-text",
+   "truly_failed": true,
+   "failed": false,
+   "why": "the final answer matches",
+   "confidence": 1.0
+  }
+ ],
+ "usage": {
+  "model_calls": 0,
+  "tool_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "unmeasured": 0,
+  "peak_context": 0,
+  "waited_seconds": 0.0,
+  "cost_usd": null
+ }
+}

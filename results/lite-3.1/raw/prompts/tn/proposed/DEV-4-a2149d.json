@@ -1,0 +1,176 @@
+{
+ "outcome": "success",
+ "answer": "The memo is incorrect. According to N1, the ordinary notice period is 28 days. N2 refers to an inspection requirement, not the general notice period. N3 establishes an exception for urgent notice, which is 5 days.",
+ "facts": {
+  "notice_days": 28,
+  "exception_days": 5
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "N1",
+  "N2",
+  "N3"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798550417.698735,
+   "end": 1798550417.698735,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for N2 to verify notice period",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550417.700733,
+   "end": 1798550417.700733,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "N2 notice period"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "N1",
+      "version": "v1",
+      "kind": "legal_source",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Fictional rule: ordinary notice period is 28 days."
+       }
+      ]
+     },
+     {
+      "document_id": "N2",
+      "version": "v1",
+      "kind": "legal_source",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Fictional rule: inspection must be offered within 21 days."
+       }
+      ]
+     },
+     {
+      "document_id": "N3",
+      "version": "v1",
+      "kind": "legal_source",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Fictional rule: urgent notice exception is 5 days."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550419.6800888,
+   "end": 1798550419.6800888,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "The memo is incorrect. According to N1, the ordinary notice period is 28 days. N2 refers to an inspection requirement, not the general notice period. N3 establishes an exception for urgent notice, which is 5 days.",
+    "facts": {
+     "notice_days": 28,
+     "exception_days": 5
+    },
+    "evidence_ids": [
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "The ordinary notice period is 28 days.",
+      "status": "recorded",
+      "source": {
+       "document_id": "N1",
+       "at": "L1"
+      }
+     },
+     {
+      "text": "The urgent notice exception is 5 days.",
+      "status": "recorded",
+      "source": {
+       "document_id": "N3",
+       "at": "L1"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-29T13:19:41.739+00:00",
+   "type": "sheet:document",
+   "name": "N1",
+   "status": "recorded",
+   "output": "N1 v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:19:41.739+00:00",
+   "type": "sheet:document",
+   "name": "N2",
+   "status": "recorded",
+   "output": "N2 v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:19:41.755+00:00",
+   "type": "sheet:document",
+   "name": "N3",
+   "status": "recorded",
+   "output": "N3 v1 placed on file"
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "tool_calls": 1,
+  "input_tokens": 1748,
+  "output_tokens": 403,
+  "unmeasured_calls": 0,
+  "waited_seconds": 31.418,
+  "model": "gemini:gemini-3.1-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 38.025,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "DEV-4",
+ "checks": null
+}

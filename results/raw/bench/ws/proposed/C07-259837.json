@@ -1,0 +1,302 @@
+{
+ "outcome": "abstained",
+ "answer": "The file does not establish that the court has confirmed a hearing date.",
+ "facts": {
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "email"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798457993.2348475,
+   "end": 1798457993.2348475,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents to find court records regarding hearing dates",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798457993.2348475,
+   "end": 1798457993.2348475,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date court"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "email",
+      "version": "v1",
+      "kind": "client_email",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Client suggested 2027-04-05 but no court confirmation is available."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457996.498644,
+   "end": 1798457996.498644,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents to find court records regarding hearing dates",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Search for any court order or notice in the documents",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798457996.498644,
+   "end": 1798457996.498644,
+   "type": "task",
+   "name": "Search documents to find court records regarding hearing dates",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457996.514545,
+   "end": 1798457996.514545,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "court order notice"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "email",
+      "version": "v1",
+      "kind": "client_email",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Client suggested 2027-04-05 but no court confirmation is available."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798458003.8745553,
+   "end": 1798458003.8745553,
+   "type": "task",
+   "name": "Search documents to find court records regarding hearing dates",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458003.8745553,
+   "end": 1798458003.8745553,
+   "type": "task",
+   "name": "Search for any court order or notice in the documents",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458003.880482,
+   "end": 1798458003.880482,
+   "type": "check",
+   "name": "final answer",
+   "status": "problems",
+   "input": null,
+   "output": [
+    "hearing = 2027-04-05 rests only on a client message, so the court has not confirmed it",
+    "confirmed_hearing is not established; if that is what the person asked for, the outcome is abstained, otherwise leave it out of facts"
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798458004.9866426,
+   "end": 1798458004.9866426,
+   "type": "replan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search all documents for hearing or court notices",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798458004.998477,
+   "end": 1798458004.998477,
+   "type": "task",
+   "name": "Search all documents for hearing or court notices",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458005.0011241,
+   "end": 1798458005.0011241,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "email",
+      "version": "v1",
+      "kind": "client_email",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Client suggested 2027-04-05 but no court confirmation is available."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798458051.092881,
+   "end": 1798458051.092881,
+   "type": "check",
+   "name": "final answer",
+   "status": "problems",
+   "input": null,
+   "output": [
+    "the requested fact is unknown, so the outcome is abstained"
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798458053.7820444,
+   "end": 1798458053.7820444,
+   "type": "check",
+   "name": "final answer",
+   "status": "ok",
+   "input": null,
+   "output": [],
+   "needs": []
+  },
+  {
+   "time": 1798458053.7883055,
+   "end": 1798458053.7883055,
+   "type": "final",
+   "name": "abstained",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "abstained",
+    "answer": "The file does not establish that the court has confirmed a hearing date.",
+    "facts": {
+     "confirmed_hearing": null
+    },
+    "evidence_ids": [
+     "email"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+      "status": "asserted",
+      "source": {
+       "document_id": "email",
+       "at": "L1"
+      },
+      "evidence": {
+       "document_id": "email",
+       "source_version": "v1",
+       "at": "L1",
+       "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+       "current": true
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [
+     "confirmed_hearing"
+    ],
+    "questions": [],
+    "checks": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-28T11:39:46.682+00:00",
+   "type": "sheet:document",
+   "name": "email",
+   "status": "recorded",
+   "output": "email v1 placed on file"
+  }
+ ],
+ "usage": {
+  "model_calls": 8,
+  "tool_calls": 3,
+  "input_tokens": 7275,
+  "output_tokens": 754,
+  "unmeasured_calls": 2,
+  "waited_seconds": 45.603,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 67.245,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "C07",
+ "checks": []
+}

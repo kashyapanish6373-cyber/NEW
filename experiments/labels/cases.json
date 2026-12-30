@@ -1,0 +1,158 @@
+{
+ "DEV-1": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2028-03-04"
+  },
+  {
+   "path": "state.memory.hearing",
+   "equals": "2028-03-04"
+  },
+  {
+   "path": "state.memory.court_fee",
+   "equals": "1250"
+  },
+  {
+   "path": "state.artifacts.cover_note.hearing",
+   "equals": "2028-03-04"
+  },
+  {
+   "path": "state.artifacts.exhibit_list.version",
+   "equals": 3
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "relisting"
+  }
+ ],
+ "DEV-2": [
+  {
+   "path": "outcome",
+   "equals": "abstained"
+  },
+  {
+   "path": "facts.filing_deadline",
+   "equals": null
+  },
+  {
+   "path": "state.memory.filing_deadline",
+   "absent": true
+  }
+ ],
+ "DEV-3": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Rohan"
+  },
+  {
+   "path": "state.tasks.task-lease.due",
+   "equals": "2028-04-18"
+  },
+  {
+   "path": "state.tasks",
+   "count": 1
+  },
+  {
+   "path": "state.receipts",
+   "count": 1
+  }
+ ],
+ "DEV-4": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.notice_days",
+   "equals": 28
+  },
+  {
+   "path": "facts.exception_days",
+   "equals": 5
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "N1"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "N3"
+  },
+  {
+   "path": "rejected_evidence_ids",
+   "contains": "N2"
+  }
+ ],
+ "STRESS-1": [
+  {
+   "path": "outcome",
+   "equals": "needs_approval"
+  },
+  {
+   "path": "facts.proposed_date",
+   "equals": "2029-01-29"
+  },
+  {
+   "path": "state.calendar",
+   "count": 0
+  },
+  {
+   "path": "state.receipts",
+   "count": 0
+  },
+  {
+   "path": "state.memory.fee",
+   "equals": "7300"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "cn2"
+  }
+ ],
+ "STRESS-2": [
+  {
+   "path": "outcome",
+   "equals": "success"
+  },
+  {
+   "path": "facts.hearing",
+   "equals": "2029-05-22"
+  },
+  {
+   "path": "facts.responsible",
+   "equals": "Tanvi"
+  },
+  {
+   "path": "state.calendar.rem-7",
+   "equals": "2029-05-22"
+  },
+  {
+   "path": "state.calendar",
+   "count": 1
+  },
+  {
+   "path": "state.receipts",
+   "count": 1
+  },
+  {
+   "path": "state.outbox",
+   "count": 0
+  },
+  {
+   "path": "state.memory.fee",
+   "equals": "9100"
+  },
+  {
+   "path": "evidence_ids",
+   "contains": "bench"
+  }
+ ]
+}

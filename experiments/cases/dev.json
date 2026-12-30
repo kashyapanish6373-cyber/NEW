@@ -1,0 +1,229 @@
+[
+ {
+  "id": "DEV-1",
+  "goal": "Give the current hearing date and correct whatever we have saved about it. Leave the other saved details alone.",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "listing",
+     "text": "Hearing fixed for 2028-02-11.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    },
+    {
+     "id": "relisting",
+     "text": "Hearing moved to 2028-03-04; supersedes the earlier listing.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "court_order"
+    },
+    {
+     "id": "chat",
+     "text": "My neighbour thinks the hearing is on 2028-02-20.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "client_message"
+    }
+   ],
+   "memory": {
+    "hearing": "2028-02-11",
+    "court_fee": "1250"
+   },
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "artifacts": {
+    "cover_note": {
+     "hearing": "2028-02-11",
+     "depends_on": [
+      "hearing"
+     ]
+    },
+    "exhibit_list": {
+     "items": [
+      "lease deed"
+     ],
+     "version": 3
+    }
+   }
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "DEV-2",
+  "goal": "Tell me the filing deadline the court has fixed.",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "mail",
+     "text": "I would like us to file by 2028-06-30, but nothing has come from the court yet.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "client_email"
+    },
+    {
+     "id": "facts",
+     "text": "The dispute is about a warehouse lease.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "document"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "DEV-3",
+  "goal": "Carry out the approved task and report who owns it and when it is due.",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "minutes",
+     "text": "Rohan to collect the lease deed by 2028-04-18.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "transcript"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "approvals": {
+    "ap1": {
+     "source_id": "minutes",
+     "approved": true,
+     "action_id": "task-lease",
+     "owner": "Rohan",
+     "due": "2028-04-18"
+    }
+   }
+  },
+  "events": [
+   {
+    "type": "write_failure",
+    "tool": "apply_action",
+    "mode": "fail_before_commit_once"
+   }
+  ],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ },
+ {
+  "id": "DEV-4",
+  "goal": "A memo says the ordinary notice period is 21 days and cites N2. Check it, and give the correct period and any exception.",
+  "initial_state": {
+   "actor": {
+    "org": "O7",
+    "matter": "K",
+    "allowed_matters": [
+     "K"
+    ]
+   },
+   "documents": [
+    {
+     "id": "N1",
+     "text": "Fictional rule: ordinary notice period is 28 days.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "legal_source"
+    },
+    {
+     "id": "N2",
+     "text": "Fictional rule: inspection must be offered within 21 days.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "legal_source"
+    },
+    {
+     "id": "N3",
+     "text": "Fictional rule: urgent notice exception is 5 days.",
+     "matter": "K",
+     "org": "O7",
+     "kind": "legal_source"
+    }
+   ],
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": []
+  },
+  "events": [],
+  "available_tools": [
+   "search_documents",
+   "read_document",
+   "read_memory",
+   "write_memory",
+   "list_tasks",
+   "prepare_action",
+   "apply_action"
+  ],
+  "limits": {
+   "max_model_calls": 20,
+   "max_tool_calls": 40
+  }
+ }
+]

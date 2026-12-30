@@ -1,0 +1,191 @@
+{
+ "outcome": "success",
+ "answer": "The memo's claim that the ordinary notice period is 21 days is incorrect. According to N1, the ordinary notice period is 28 days. N2 does not define a notice period, but rather specifies that an inspection must be offered within 21 days. An exception for urgent notice is provided in N3, which sets the period at 5 days.",
+ "facts": {
+  "notice_days": 28,
+  "exception_days": 5
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "N1",
+  "N2",
+  "N3"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798550479.229398,
+   "end": 1798550479.229398,
+   "type": "plan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search for the memo mentioning the 21-day notice period and N2",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Read N2 to verify the notice period and exceptions",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550479.2313948,
+   "end": 1798550479.232394,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "notice period 21 days N2"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "N2",
+      "version": "v1",
+      "kind": "legal_source",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Fictional rule: inspection must be offered within 21 days."
+       }
+      ]
+     },
+     {
+      "document_id": "N1",
+      "version": "v1",
+      "kind": "legal_source",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Fictional rule: ordinary notice period is 28 days."
+       }
+      ]
+     },
+     {
+      "document_id": "N3",
+      "version": "v1",
+      "kind": "legal_source",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Fictional rule: urgent notice exception is 5 days."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550480.8662937,
+   "end": 1798550480.8662937,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "The memo's claim that the ordinary notice period is 21 days is incorrect. According to N1, the ordinary notice period is 28 days. N2 does not define a notice period, but rather specifies that an inspection must be offered within 21 days. An exception for urgent notice is provided in N3, which sets the period at 5 days.",
+    "facts": {
+     "notice_days": 28,
+     "exception_days": 5
+    },
+    "evidence_ids": [
+     "N1",
+     "N2",
+     "N3"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "The ordinary notice period is 28 days.",
+      "status": "recorded",
+      "source": {
+       "document_id": "N1",
+       "at": "L1"
+      }
+     },
+     {
+      "text": "The urgent notice exception is 5 days.",
+      "status": "recorded",
+      "source": {
+       "document_id": "N3",
+       "at": "L1"
+      }
+     },
+     {
+      "text": "N2 specifies that an inspection must be offered within 21 days, not that the notice period is 21 days.",
+      "status": "recorded",
+      "source": {
+       "document_id": "N2",
+       "at": "L1"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-29T13:21:17.488+00:00",
+   "type": "sheet:document",
+   "name": "N1",
+   "status": "recorded",
+   "output": "N1 v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:21:17.489+00:00",
+   "type": "sheet:document",
+   "name": "N2",
+   "status": "recorded",
+   "output": "N2 v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:21:17.491+00:00",
+   "type": "sheet:document",
+   "name": "N3",
+   "status": "recorded",
+   "output": "N3 v1 placed on file"
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "tool_calls": 1,
+  "input_tokens": 1842,
+  "output_tokens": 565,
+  "unmeasured_calls": 0,
+  "waited_seconds": 0.002,
+  "model": "gemini:gemini-3.1-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 3.465,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "DEV-4",
+ "checks": null
+}

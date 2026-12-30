@@ -1,0 +1,930 @@
+{
+ "experiment": "t3",
+ "question": "Q5,Q6",
+ "case": "R02",
+ "approach": "rounds",
+ "component": "investigation strategy",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 32.82,
+ "started": "2026-12-28T18:47:57+0530",
+ "report": {
+  "question": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+  "strategy": "rounds",
+  "profile": "plain",
+  "proposition": "Financial distress or economic duress is sufficient to invalidate a signed no-dues certificate or full-and-final settlement agreement.",
+  "findings": [
+   {
+    "text": "A discharge agreement or no-claim certificate is only binding if it was validly and voluntarily executed; if a party establishes it was obtained by fraud, coercion, or undue influence, it is void.",
+    "stance": "supports",
+    "document_id": "sc-efbf193a24e75f12",
+    "at": [
+     "63",
+     "64"
+    ],
+    "qualifier": "The party alleging coercion must be able to establish it with material on record.",
+    "issue": "I1",
+    "id": "F1",
+    "evidence": {
+     "document_id": "sc-efbf193a24e75f12",
+     "source_version": "clean_v1",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "date": "2011-01-14",
+     "sentence_ids": [
+      63,
+      64
+     ],
+     "spans": [
+      [
+       13671,
+       13933
+      ],
+      [
+       13934,
+       14304
+      ]
+     ],
+     "text": "\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed. If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon.",
+     "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f"
+    },
+    "verdict": "supported",
+    "why": "The cited text confirms that a discharge agreement must be validly and voluntarily executed and is void if fraud, coercion, or undue influence is established."
+   },
+   {
+    "text": "Financial pressure, such as the need to discharge liabilities to banks or creditors, is recognized as a ground that may justify a claim that a no-claim certificate was not given voluntarily.",
+    "stance": "supports",
+    "document_id": "sc-efbf193a24e75f12",
+    "at": [
+     "43",
+     "67"
+    ],
+    "qualifier": "The court must examine the facts to determine if the certificate was truly involuntary.",
+    "issue": "I1",
+    "id": "F2",
+    "evidence": {
+     "document_id": "sc-efbf193a24e75f12",
+     "source_version": "clean_v1",
+     "title": "R.L. Kalathia & Co vs State Of Gujarat",
+     "date": "2011-01-14",
+     "sentence_ids": [
+      43,
+      67
+     ],
+     "spans": [
+      [
+       9878,
+       10229
+      ],
+      [
+       14633,
+       14961
+      ]
+     ],
+     "text": "Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in a case where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons. (ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\".",
+     "source_text_sha256": "efbf193a24e75f12c6b352778e9b4692f8f7fb28334db0a18c091cf4f2b6327f"
+    },
+    "verdict": "supported",
+    "why": "The court acknowledges financial pressure as a reality that prevents a no-claim certificate from being an absolute bar to later claims."
+   },
+   {
+    "text": "A bald plea of coercion or duress is insufficient; the party must prima facie establish the plea by placing material on record.",
+    "stance": "limits",
+    "document_id": "sc-abaf0e20b5b849c1",
+    "at": [
+     "153"
+    ],
+    "qualifier": null,
+    "issue": "I1",
+    "id": "F3",
+    "evidence": {
+     "document_id": "sc-abaf0e20b5b849c1",
+     "source_version": "clean_v1",
+     "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+     "date": "2021-03-10",
+     "sentence_ids": [
+      153
+     ],
+     "spans": [
+      [
+       30228,
+       30416
+      ]
+     ],
+     "text": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record.",
+     "source_text_sha256": "abaf0e20b5b849c170c9491c2596103cfeca116112dbe3467081ea49ef30f928"
+    },
+    "verdict": "supported",
+    "why": "The cited text explicitly states that a bald plea is insufficient and must be prima facie established by material on record."
+   },
+   {
+    "text": "If the validity of a discharge voucher or no-claim certificate is disputed on grounds of coercion or undue influence, the issue must be decided by the appropriate forum (arbitral tribunal or court).",
+    "stance": "supports",
+    "document_id": "sc-ab2a746e4d3deaf9",
+    "at": [
+     "170",
+     "171"
+    ],
+    "qualifier": null,
+    "issue": "I1",
+    "id": "F4",
+    "evidence": {
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "source_version": "clean_v1",
+     "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+     "date": "2008-09-18",
+     "sentence_ids": [
+      170,
+      171
+     ],
+     "spans": [
+      [
+       29198,
+       29694
+      ],
+      [
+       29695,
+       29897
+      ]
+     ],
+     "text": "18. What is however clear is when a respondent contends that the dispute is not arbitrable on account of discharge of the contract under a settlement agreement or discharge voucher or no-claim certificate, and the claimant contends that it was obtained by fraud, coercion or under influence, the issue will have to be decided either by the Chief Justice/his designate in the proceedings under section 11 of the Act or by the arbitral Tribunal as directed by the order under section 11 of the Act. A claim for arbitration cannot be rejected merely or solely on the ground that a settlement agreement or discharge voucher had been executed by the claimant, if its validity is disputed by the claimant.",
+     "source_text_sha256": "ab2a746e4d3deaf9c903bd00c73bf9ca48c22192c3d7ac994e98ec64dda22ecb"
+    },
+    "verdict": "supported",
+    "why": "The cited text confirms that disputes regarding the validity of a discharge voucher must be decided by the Chief Justice/designate or the arbitral tribunal."
+   }
+  ],
+  "rejected": [],
+  "queries": [
+   "coercion in signing no-dues certificate financial distress",
+   "voluntary execution of no-dues certificate binding effect"
+  ],
+  "offered": null,
+  "stop_reason": "No remaining gap could change the conclusion: The legal principles are well-established: financial distress can invalidate a no-dues certificate, but only if the party provides specific, prima facie evidence of coercion. Further searches would not change this legal threshold, as the determination is inherently fact-specific and requires adjudication by the relevant forum.",
+  "issues": [
+   {
+    "id": "I1",
+    "issue": "Whether a no-dues certificate signed under alleged financial pressure constitutes a voluntary discharge of liability.",
+    "type": "legal"
+   },
+   {
+    "id": "I2",
+    "issue": "Whether the respondent actually performed the payment obligations stipulated in the settlement agreement.",
+    "type": "factual"
+   }
+  ],
+  "position": "Financial distress does not automatically invalidate a settlement; rather, it provides a potential ground for challenge if the party can prove the agreement was involuntary. The validity of a no-dues certificate remains a factual question that requires evidence of coercion beyond a mere assertion of financial pressure. Consequently, the petitioner must substantiate their claim of duress with specific material on record to overcome the presumption of a voluntary discharge.",
+  "confidence": "high",
+  "interpretations": [
+   {
+    "view": "The settlement is voidable due to economic duress.",
+    "findings": [
+     "F1",
+     "F2"
+    ],
+    "weakness": "Requires the petitioner to provide concrete evidence of coercion, as a bald plea is insufficient.",
+    "unsupported": false
+   },
+   {
+    "view": "The settlement is a binding discharge of liability.",
+    "findings": [
+     "F3",
+     "F4"
+    ],
+    "weakness": "Does not account for the possibility that the respondent may have exerted undue influence, which would necessitate a judicial or arbitral review.",
+    "unsupported": false
+   }
+  ],
+  "offered_passage": "A discharge agreement or no-claim certificate is only binding if it was validly and voluntarily executed; if a party establishes it was obtained by fraud, coercion, or undue influence, it is void.",
+  "matter_facts": [
+   {
+    "text": "Petitioner claims INR 400,000 remains unpaid.",
+    "status": "asserted",
+    "document_id": "matter-a-petition v1",
+    "at": "P2",
+    "evidence": null
+   },
+   {
+    "text": "Respondent claims full payment of INR 480,000 on 30 March 2026.",
+    "status": "asserted",
+    "document_id": "matter-a-response v2",
+    "at": "R2",
+    "evidence": null
+   },
+   {
+    "text": "No-dues certificate signed on 29 March 2026.",
+    "status": "recorded",
+    "document_id": "matter-a-petition v1",
+    "at": "P3",
+    "evidence": null
+   }
+  ],
+  "missing": [
+   "Bank statements verifying payment reference TXN-CEDAR-17",
+   "A readable copy of the signed no-dues certificate",
+   "Correspondence or evidence documenting the alleged pressure applied by the respondent"
+  ],
+  "next_enquiries": [
+   {
+    "enquiry": "Obtain bank statement entries for the period surrounding 30 March 2026.",
+    "why": "To verify if the payment of INR 480,000 was actually received, resolving the factual dispute regarding the settlement's performance.",
+    "owner": "Meera"
+   },
+   {
+    "enquiry": "Locate and secure a copy of the signed no-dues certificate.",
+    "why": "To examine the document for any irregularities or evidence of the circumstances under which it was signed.",
+    "owner": null
+   }
+  ],
+  "uncertainty": "The actual receipt of funds remains unverified, which is critical to determining whether the settlement was performed or if the certificate was obtained under false pretenses.",
+  "not_authorised": [
+   "Dispatch of the demand letter",
+   "Final determination of the validity of the no-dues certificate"
+  ],
+  "client_versions": [
+   "matter-a-petition:v1",
+   "matter-a-response:v2",
+   "matter-a-meeting:v2"
+  ]
+ },
+ "audit": {
+  "F1": {
+   "id": "F1",
+   "verdict": "supported",
+   "why": "The cited text explicitly states that discharge agreements must be validly and voluntarily executed and are void if obtained by fraud, coercion, or undue influence."
+  },
+  "F2": {
+   "id": "F2",
+   "verdict": "supported",
+   "why": "The cited text acknowledges financial pressure (e.g., bank liabilities) as a reality that prevents a no-claim certificate from being an absolute bar to future claims."
+  },
+  "F3": {
+   "id": "F3",
+   "verdict": "supported",
+   "why": "The cited text directly confirms that a bald plea is insufficient and requires prima facie evidence on record."
+  },
+  "F4": {
+   "id": "F4",
+   "verdict": "supported",
+   "why": "The cited text confirms that disputes regarding the validity of discharge vouchers must be decided by the Chief Justice/designate or the arbitral tribunal."
+  }
+ },
+ "opened": {
+  "sc-ab2a746e4d3deaf9": [
+   278,
+   280,
+   285,
+   286,
+   310,
+   313,
+   314,
+   316
+  ],
+  "sc-efbf193a24e75f12": [
+   43,
+   45,
+   49,
+   52,
+   63,
+   64,
+   66,
+   67
+  ],
+  "sc-d49d61fc4803b680": [
+   21,
+   22,
+   27,
+   29,
+   66,
+   67,
+   69,
+   73
+  ],
+  "sc-abaf0e20b5b849c1": [
+   150,
+   151,
+   152,
+   153
+  ],
+  "sc-053834f2b5372087": [
+   150,
+   151,
+   152,
+   154
+  ]
+ },
+ "called": [
+  "search_judgments",
+  "search_judgments",
+  "follow_citations",
+  "follow_citations",
+  "follow_citations",
+  "follow_citations"
+ ],
+ "trace": [
+  {
+   "type": "plan",
+   "name": "enquiry framed",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "proposition": "Financial distress or economic duress is sufficient to invalidate a signed no-dues certificate or full-and-final settlement agreement.",
+    "issues": [
+     {
+      "id": "I1",
+      "issue": "Whether a no-dues certificate signed under alleged financial pressure constitutes a voluntary discharge of liability.",
+      "type": "legal"
+     },
+     {
+      "id": "I2",
+      "issue": "Whether the respondent actually performed the payment obligations stipulated in the settlement agreement.",
+      "type": "factual"
+     }
+    ],
+    "queries_for": [
+     "coercion in signing no-dues certificate financial distress",
+     "economic duress as ground to set aside full and final settlement"
+    ],
+    "queries_against": [
+     "voluntary execution of no-dues certificate binding effect",
+     "accord and satisfaction full and final settlement absence of fraud"
+    ],
+    "facts_needed": [
+     "Evidence of the actual date and amount of the payment received by the petitioner",
+     "Documentation or correspondence demonstrating the specific nature of the alleged pressure applied by the respondent",
+     "The specific terms and context of the no-dues certificate execution",
+     "Verification of the payment reference TXN-CEDAR-17 via bank statements"
+    ]
+   },
+   "needs": [],
+   "t0": 1798463881.5706067,
+   "t1": 1798463881.5706067
+  },
+  {
+   "type": "tool",
+   "name": "search_judgments",
+   "status": "ok",
+   "input": {
+    "query": "coercion in signing no-dues certificate financial distress",
+    "profile": "plain",
+    "k": 4
+   },
+   "output": {
+    "method": "dense+keyword (saved query vector)",
+    "results": [
+     {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "date": "2008-09-18",
+      "sentences": [
+       {
+        "s": 278,
+        "role": "precedent relied on",
+        "text": "cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons."
+       },
+       {
+        "s": 280,
+        "role": "precedent relied on",
+        "text": "They would not ordinarily release the money unless a \"No-Demand Certificate\" is signed."
+       },
+       {
+        "s": 285,
+        "role": "precedent relied on",
+        "text": "This decision dealt with a case where there was some justification for the contention of the contractor that the No-demand Certificate' was not given voluntarily but under coercion, and on facts, this Court felt that the question required to be examined."
+       },
+       {
+        "s": 286,
+        "role": "precedent relied on",
+        "text": "23.5) In Ambica Constructions (supra) this Court considered a clause in the contract which required the contractor to give a no claim certificate in the form required by Railways after the final measurement is taken and provided that the contractor shall be debarred from disputing the correctness of the items covered by No claim certificate' or demanding a reference to arbitration in respect thereof."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-efbf193a24e75f12",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "date": "2011-01-14",
+      "sentences": [
+       {
+        "s": 43,
+        "role": "precedent relied on",
+        "text": "Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in a case where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons."
+       },
+       {
+        "s": 45,
+        "role": "precedent relied on",
+        "text": "They would not ordinarily release the money unless a \"No-Demand Certificate\" is signed."
+       },
+       {
+        "s": 49,
+        "role": "precedent relied on",
+        "text": "7) In Ambica Construction vs. Union of India, (2006) 13 SCC 475 which also deals with issuance of \"No-claim Certificate\" by the contractor."
+       },
+       {
+        "s": 52,
+        "role": "precedent relied on",
+        "text": "The contractor shall be debarred from disputing the correctness of the items covered by no-claim certificate' or demanding a reference to arbitration in respect thereof.\""
+       }
+      ]
+     },
+     {
+      "document_id": "sc-d49d61fc4803b680",
+      "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+      "date": "2004-01-05",
+      "sentences": [
+       {
+        "s": 21,
+        "role": "facts",
+        "text": "We have incurred huge losses in the execution of the work purely due to the latches and lapses of the corporation."
+       },
+       {
+        "s": 22,
+        "role": "facts",
+        "text": "More over lakhs and lakhs of rupees has to be paid to our Bankers, creditors suppliers, workers, truck owners etc. etc. Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival."
+       },
+       {
+        "s": 27,
+        "role": "facts",
+        "text": "Those additional sums raised by loans have to be paid to the Bank, financiers, etc. hence under duress, coerction and under undue influence we are signing the bill and execute such documents as aforesaid to receive payment."
+       },
+       {
+        "s": 29,
+        "role": "facts",
+        "text": "We are signing the alleged final bill under coerction, under undue influence and under protest only without prejudice to our rights and claims whatsoever."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-abaf0e20b5b849c1",
+      "title": "Bharat Sanchar Nigam Limited vs M/S Nortel Networks India Pvt. Ltd.",
+      "date": "2021-03-10",
+      "sentences": [
+       {
+        "s": 150,
+        "role": "precedent not relied on",
+        "text": "v. Master Construction Co.13 this Court held that the issue whether a discharge voucher, or no claims certificate, or settlement agreement had been obtained by fraud, coercion, duress, or undue influence, must be determined by the appointing authority at the Section 11 stage, when a prima facie determination as to whether such a dispute was raised bonafide and genuine must be made."
+       },
+       {
+        "s": 151,
+        "role": "precedent not relied on",
+        "text": "If the dispute prima facie appears 12 (2009) 1 SCC 267. 13 (2011) 12 SCC 349."
+       },
+       {
+        "s": 152,
+        "role": "precedent not relied on",
+        "text": "to be lacking in credibility, the matter would not be referred to arbitration."
+       },
+       {
+        "s": 153,
+        "role": "precedent not relied on",
+        "text": "A bald plea of fraud, coercion, duress, or undue influence was not sufficient, unless the party who sets up such a plea was able to prima facie establish it, by placing material on record."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798463881.5706067,
+   "t1": 1798463881.6229372
+  },
+  {
+   "type": "tool",
+   "name": "search_judgments",
+   "status": "ok",
+   "input": {
+    "query": "voluntary execution of no-dues certificate binding effect",
+    "profile": "plain",
+    "k": 4
+   },
+   "output": {
+    "method": "dense+keyword (saved query vector)",
+    "results": [
+     {
+      "document_id": "sc-efbf193a24e75f12",
+      "title": "R.L. Kalathia & Co vs State Of Gujarat",
+      "date": "2011-01-14",
+      "sentences": [
+       {
+        "s": 63,
+        "role": "precedent relied on",
+        "text": "\"26. When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed."
+       },
+       {
+        "s": 64,
+        "role": "precedent relied on",
+        "text": "If the party which has executed the discharge agreement or discharge voucher, alleges that the execution of such discharge agreement or voucher was on account of fraud/coercion/undue influence practised by the other party and is able to establish the same, then obviously the discharge of the contract by such agreement/voucher is rendered void and cannot be acted upon."
+       },
+       {
+        "s": 66,
+        "role": "this court's reasoning (ratio)",
+        "text": "9) From the above conclusions of this Court, the following principles emerge: (i) Merely because the contractor has issued \"No Due Certificate\", if there is acceptable claim, the court cannot reject the same on the ground of issuance of \"No Due Certificate\"."
+       },
+       {
+        "s": 67,
+        "role": "this court's reasoning (ratio)",
+        "text": "(ii) Inasmuch as it is common that unless a discharge certificate is given in advance by the contractor, payment of bills are generally delayed, hence such a clause in the contract would not be an absolute bar to a contractor raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\"."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "title": "National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd",
+      "date": "2008-09-18",
+      "sentences": [
+       {
+        "s": 310,
+        "role": "this court's analysis",
+        "text": "25. In several insurance claim cases arising under [Consumer Protection Act, 1986], this Court has held that if a complainant/ claimant satisfies the consumer forum that discharge vouchers were obtained by fraud, coercion, undue influence etc., they should be ignored, but if they were found to be voluntary, the claimant will be bound by it resulting in rejection of complaint."
+       },
+       {
+        "s": 313,
+        "role": "precedent relied on",
+        "text": "\"The mere execution of the discharge voucher would not always deprive the consumer from preferring claim with respect to the deficiency in service or consequential benefits arising out of the amount paid in default of the service rendered."
+       },
+       {
+        "s": 314,
+        "role": "precedent relied on",
+        "text": "Despite execution of the discharge voucher, the consumer may be in a position to satisfy the Tribunal or the Commission under the Act that such discharge voucher or receipt had been obtained from him under the circumstances which can be termed as fraudulent or exercise of undue influence or by misrepresentation or the like."
+       },
+       {
+        "s": 316,
+        "role": "precedent relied on",
+        "text": "In the instant cases the discharge vouchers were admittedly executed voluntarily and the complainants had not alleged their execution under fraud, undue influence, misrepresentation or the like."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-053834f2b5372087",
+      "title": "Ram Saran Lall And Others vs Mst. Domini Kuer And Others",
+      "date": "1961-04-27",
+      "sentences": [
+       {
+        "s": 150,
+        "role": "this court's analysis",
+        "text": "Besides and as if to reinforce their intention the deed goes on to state after the words of conveyance \"I have executed the deed of absolute sale and jointly received Rs. 2,000 as per recitals in the body.\""
+       },
+       {
+        "s": 151,
+        "role": "this court's analysis",
+        "text": "That the title of the vendee was not to be postponed to any date beyond the date of the execution of the document is made clear by the further words in para 5-\"It is desired that the said claimant should enter into and remain in possession and occupation of the vended property as an absolute owner\"-which was to be from and after the date of the execution of the deed."
+       },
+       {
+        "s": 152,
+        "role": "this court's analysis",
+        "text": "Turning next to paragraph 6, there is an express stipulation as regards when the transfer should be deemed effective."
+       },
+       {
+        "s": 154,
+        "role": "this court's analysis",
+        "text": "In the face of these recitals, covenants and stipulations which clearly express the intention of the parties that the deed should have effect from the date of its execution it seems to us that the argument that it could be postponed to a later date-either the date when the registration was complete under the terms of s. 61 of the Indian Registration Act or to February 7, 1947 when on the registration receipt having b ..."
+       }
+      ]
+     },
+     {
+      "document_id": "sc-d49d61fc4803b680",
+      "title": "Chairman & M.D., N.T.P.C. Ltd vs M/S. Reshmi Constructions, Builders & ...",
+      "date": "2004-01-05",
+      "sentences": [
+       {
+        "s": 66,
+        "role": "a party's argument",
+        "text": "In support of the said contention, reliance has been placed on M/s. [P.K. Ramaiah and Company Vs. Chairman & Managing Director, National Thermal Power Corpn.] [1994 Supp (3) SCC 126] and Nathani Steels Ltd. Vs. Associated Constructions [1995 Supp (3) SCC 324]."
+       },
+       {
+        "s": 67,
+        "role": "a party's argument",
+        "text": "Mr. Bhatt further urged that as in its application under Section 20 of the Arbitration Act, the respondent did not raise a plea that they had been coerced to submit the \"No Demand Certificate\", the High Court committed a manifest error in passing the impugned judgment."
+       },
+       {
+        "s": 69,
+        "role": "a party's argument",
+        "text": "The learned counsel appearing on behalf of the respondent also contended that despite coming to an end of the contract, the arbitration clause survives and all questions arising out of or in relation to the execution of the contract are referable to arbitration."
+       },
+       {
+        "s": 73,
+        "role": "issue framed",
+        "text": "On the arguments of learned counsel for the parties, the questions that arise for our consideration are: (i) Whether after the contract comes to an end by completion of the contract work and acceptance of the final bill in full and final satisfaction and after issuing a No Demand Certificate by the contractor, can any party to the contract raise any dispute for reference to arbitration?"
+       }
+      ]
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798463881.625695,
+   "t1": 1798463881.6561093
+  },
+  {
+   "type": "check",
+   "name": "findings against sources",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "F1",
+     "text": "A discharge agreement or no-claim certificate is only binding if it was validly and voluntarily executed; if a party establishes it was obtained by fraud, coercion, or undue influence, it is void.",
+     "verdict": "supported",
+     "why": "The cited text confirms that a discharge agreement must be validly and voluntarily executed and is void if fraud, coercion, or undue influence is established."
+    },
+    {
+     "id": "F2",
+     "text": "Financial pressure, such as the need to discharge liabilities to banks or creditors, is recognized as a ground that may justify a claim that a no-claim certificate was not given voluntarily.",
+     "verdict": "supported",
+     "why": "The court acknowledges financial pressure as a reality that prevents a no-claim certificate from being an absolute bar to later claims."
+    },
+    {
+     "id": "F3",
+     "text": "A bald plea of coercion or duress is insufficient; the party must prima facie establish the plea by placing material on record.",
+     "verdict": "supported",
+     "why": "The cited text explicitly states that a bald plea is insufficient and must be prima facie established by material on record."
+    },
+    {
+     "id": "F4",
+     "text": "If the validity of a discharge voucher or no-claim certificate is disputed on grounds of coercion or undue influence, the issue must be decided by the appropriate forum (arbitral tribunal or court).",
+     "verdict": "supported",
+     "why": "The cited text confirms that disputes regarding the validity of a discharge voucher must be decided by the Chief Justice/designate or the arbitral tribunal."
+    }
+   ],
+   "needs": [],
+   "t0": 1798463886.3898358,
+   "t1": 1798463886.3898358
+  },
+  {
+   "type": "tool",
+   "name": "follow_citations",
+   "status": "ok",
+   "input": {
+    "document_id": "sc-ab2a746e4d3deaf9"
+   },
+   "output": {
+    "in_library": [],
+    "not_in_library": [
+     {
+      "cites": "State of Maharashtra v. Nav Bharat Builders",
+      "reporter": "1994 Supp (3) SCC 83",
+      "at_sentence": 77
+     },
+     {
+      "cites": "M/s. [P. K. Ramaiah & Co. v. Chairman & Managing Director, National Thermal Power Corpn.]",
+      "reporter": "1994 Supp (3) SCC 126",
+      "at_sentence": 77
+     },
+     {
+      "cites": "Nathani Steels Ltd. v. Associated Constructions",
+      "reporter": "1995 Supp (3) SCC 324",
+      "at_sentence": 78
+     },
+     {
+      "cites": "Damodar Valley Corporation v. K. K.Kar",
+      "reporter": "1974 (1) SCC 141",
+      "at_sentence": 85
+     },
+     {
+      "cites": "M/s. Bharat Heavy Electricals Ltd., Ranipur v. M/s. Amar Nath Bhan Prakash",
+      "reporter": "1982 (1) SCC 625",
+      "at_sentence": 85
+     },
+     {
+      "cites": "Union of India vs. L. K. Ahuja & Co.",
+      "reporter": "1988 (3) SCC 76",
+      "at_sentence": 85
+     },
+     {
+      "cites": "Jayesh Engineering Works v. New India Assurance Co. Ltd.",
+      "reporter": "2000 ([10) SCC 178",
+      "at_sentence": 86
+     },
+     {
+      "cites": "Chairman & Managing Director, NTPC Ltd. v. Reshmi Constructions, Builders & Contractors",
+      "reporter": "2004 ([2) SCC 663",
+      "at_sentence": 87
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798463886.3898358,
+   "t1": 1798463886.4894352
+  },
+  {
+   "type": "tool",
+   "name": "follow_citations",
+   "status": "ok",
+   "input": {
+    "document_id": "sc-efbf193a24e75f12"
+   },
+   "output": {
+    "in_library": [
+     {
+      "cites": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "reporter": "(2004) 2 SSC 663",
+      "at_sentence": 40,
+      "document_id": "sc-d49d61fc4803b680",
+      "resolved_by": "reporter citation"
+     },
+     {
+      "cites": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "reporter": "(2009) 1 SCC 267",
+      "at_sentence": 61,
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "resolved_by": "reporter citation"
+     }
+    ],
+    "not_in_library": [
+     {
+      "cites": "Ambica Construction vs. Union of India",
+      "reporter": "(2006) 13 SCC 475",
+      "at_sentence": 49
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798463886.4914467,
+   "t1": 1798463886.4965947
+  },
+  {
+   "type": "tool",
+   "name": "follow_citations",
+   "status": "ok",
+   "input": {
+    "document_id": "sc-d49d61fc4803b680"
+   },
+   "output": {
+    "in_library": [],
+    "not_in_library": [
+     {
+      "cites": "P.K. Ramaiah and Company Vs. Chairman & Managing Director, National Thermal Power Corpn.",
+      "reporter": "1994 Supp (3) SCC 126",
+      "at_sentence": 66
+     },
+     {
+      "cites": "Nathani Steels Ltd. Vs. Associated Constructions",
+      "reporter": "1995 Supp (3) SCC 324",
+      "at_sentence": 66
+     },
+     {
+      "cites": "Damodar Valley Vs. K.K. Kar",
+      "reporter": "(1974) 1 SCC 141",
+      "at_sentence": 70
+     },
+     {
+      "cites": "M/s. Bharat Heavy Electricals Limited Vs. M/s. Amar Nath Bhan Prakash",
+      "reporter": "(1982) 1 SCC 625",
+      "at_sentence": 70
+     },
+     {
+      "cites": "Union of India and Another Vs. M/s. L.K. Ahuja and Co.",
+      "reporter": "(1988) 3 SCC 76",
+      "at_sentence": 70
+     },
+     {
+      "cites": "Jayesh Engineering Works Vs. New India Assurance Co. Ltd.",
+      "reporter": "(2000) 10 SCC 178",
+      "at_sentence": 71
+     },
+     {
+      "cites": "Union of India Vs. Kishorilal Gupta",
+      "reporter": "AIR 1959 SC 1362",
+      "at_sentence": 101
+     },
+     {
+      "cites": "Majhati Jute Mills Vs. Khvalirsa",
+      "reporter": "AIR 1968 SC 522",
+      "at_sentence": 101
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798463886.4986072,
+   "t1": 1798463886.5754719
+  },
+  {
+   "type": "tool",
+   "name": "follow_citations",
+   "status": "ok",
+   "input": {
+    "document_id": "sc-abaf0e20b5b849c1"
+   },
+   "output": {
+    "in_library": [
+     {
+      "cites": "Major (Retd.) [Inder Singh Rekhi v. DDA]",
+      "reporter": "[1988) 2 SCC 338",
+      "at_sentence": 73,
+      "document_id": "sc-4c4284c9c3e39208",
+      "resolved_by": "reporter citation"
+     },
+     {
+      "cites": "National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd.",
+      "reporter": "(2009) 1 SCC 267",
+      "at_sentence": 147,
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "resolved_by": "reporter citation"
+     },
+     {
+      "cites": "National Insurance Co. Ltd. v. Boghara Polyfab (P) Ltd.",
+      "reporter": "(2009) 1 SCC (Civ) 117",
+      "at_sentence": 178,
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "resolved_by": "party names and year"
+     }
+    ],
+    "not_in_library": [
+     {
+      "cites": "State of Bihar & Ors. v. Bihar Rajya Bhumi Vikas Bank Samiti",
+      "reporter": "(2018) 9 SCC 472",
+      "at_sentence": 48
+     },
+     {
+      "cites": "Consolidated Engineering v. Principal Secretary, Irrigation",
+      "reporter": "(2008) 7 SCC 169",
+      "at_sentence": 51
+     },
+     {
+      "cites": "C. Budhraja v. Chairman, Orissa Mining Corporation Ltd.",
+      "reporter": "(2008) 2 SCC 444",
+      "at_sentence": 66
+     },
+     {
+      "cites": "Panchu Gopal Bose v. Board of Trustees] for [Port of Calcutta",
+      "reporter": "(1993) 4 SCC 338",
+      "at_sentence": 74
+     },
+     {
+      "cites": "Utkal Commercial Corpn. v. Central Coal Fields Ltd.",
+      "reporter": "(1999) 2 SCC 571",
+      "at_sentence": 74
+     },
+     {
+      "cites": "2010 (6) Mh LJ 316",
+      "reporter": "2010 (6) Mh LJ 316",
+      "at_sentence": 78
+     },
+     {
+      "cites": "(2019) 1 AIR Bom R 249",
+      "reporter": "(2019) 1 AIR Bom R 249",
+      "at_sentence": 79
+     },
+     {
+      "cites": "2010 (115) DRJ 438 (DB)",
+      "reporter": "2010 (115) DRJ 438 (DB)",
+      "at_sentence": 92
+     }
+    ]
+   },
+   "needs": [],
+   "t0": 1798463886.578338,
+   "t1": 1798463886.690266
+  },
+  {
+   "type": "decision",
+   "name": "another step?",
+   "status": "stop",
+   "input": null,
+   "output": {
+    "continue": false,
+    "why": "The legal principles are well-established: financial distress can invalidate a no-dues certificate, but only if the party provides specific, prima facie evidence of coercion. Further searches would not change this legal threshold, as the determination is inherently fact-specific and requires adjudication by the relevant forum.",
+    "queries": [],
+    "open": []
+   },
+   "needs": [],
+   "t0": 1798463888.940314,
+   "t1": 1798463888.940314
+  },
+  {
+   "type": "final",
+   "name": "rounds",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "position": "Financial distress does not automatically invalidate a settlement; rather, it provides a potential ground for challenge if the party can prove the agreement was involuntary. The validity of a no-dues certificate remains a factual question that requires evidence of coercion beyond a mere assertion of financial pressure. Consequently, the petitioner must substantiate their claim of duress with specific material on record to overcome the presumption of a voluntary discharge.",
+    "confidence": "high",
+    "stop_reason": "No remaining gap could change the conclusion: The legal principles are well-established: financial distress can invalidate a no-dues certificate, but only if the party provides specific, prima facie evidence of coercion. Further searches would not change this legal threshold, as the determination is inherently fact-specific and requires adjudication by the relevant forum."
+   },
+   "needs": [],
+   "t0": 1798463905.6385872,
+   "t1": 1798463905.6385872
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "tool_calls": 6,
+  "input_tokens": 8226,
+  "output_tokens": 1893,
+  "unmeasured": 0,
+  "peak_context": 3035,
+  "waited_seconds": 0.109,
+  "cost_usd": null
+ },
+ "audit_usage": {
+  "model_calls": 1,
+  "tool_calls": 0,
+  "input_tokens": 718,
+  "output_tokens": 1255,
+  "unmeasured": 0,
+  "peak_context": 718,
+  "waited_seconds": 0.022,
+  "cost_usd": null
+ }
+}

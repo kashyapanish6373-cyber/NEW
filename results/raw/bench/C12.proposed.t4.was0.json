@@ -1,0 +1,732 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C12",
+ "approach": "proposed",
+ "component": "repeat trial",
+ "trial": 4,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "medium",
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 49.91,
+ "started": "2026-12-28T17:19:17+0530",
+ "result": {
+  "outcome": "success",
+  "answer": "The approved task 'Review draft' has been created with owner Meera and due date 2027-08-05.",
+  "facts": {
+   "responsible": "Meera"
+  },
+  "state": {
+   "memory": {},
+   "tasks": {
+    "t1": {
+     "owner": "Meera",
+     "due": "2027-08-05",
+     "status": "open"
+    }
+   },
+   "calendar": {},
+   "outbox": [],
+   "receipts": [
+    {
+     "action_id": "t1",
+     "operation": "create_task",
+     "committed_at": "2026-12-28T11:50:04.695+00:00"
+    }
+   ]
+  },
+  "evidence_ids": [
+   "meeting"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798458589.2999654,
+    "end": 1798458589.2999654,
+    "type": "plan",
+    "name": "3 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search documents for the meeting",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Read the meeting document",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "List tasks to check if the approved task is already created",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458589.3109639,
+    "end": 1798458589.3109639,
+    "type": "tool",
+    "name": "search_documents",
+    "status": "ok",
+    "input": {
+     "query": "meeting"
+    },
+    "output": {
+     "results": [
+      {
+       "document_id": "meeting",
+       "version": "v1",
+       "kind": "transcript",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Meera to review draft by 2027-08-05."
+        }
+       ]
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458589.3157294,
+    "end": 1798458589.3157294,
+    "type": "tool",
+    "name": "list_tasks",
+    "status": "ok",
+    "input": {},
+    "output": {
+     "tasks": [],
+     "calendar": [],
+     "proposals": [],
+     "receipts": []
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458591.5726497,
+    "end": 1798458591.5726497,
+    "type": "replan",
+    "name": "4 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search documents for the meeting",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Read the meeting document",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "List tasks to check if the approved task is already created",
+      "needs": []
+     },
+     {
+      "id": "t4",
+      "task": "Prepare the action to create the approved task",
+      "needs": [
+       "t2",
+       "t3"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458591.5726497,
+    "end": 1798458591.5726497,
+    "type": "task",
+    "name": "Search documents for the meeting",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458591.5726497,
+    "end": 1798458591.5726497,
+    "type": "task",
+    "name": "Read the meeting document",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458591.5726497,
+    "end": 1798458591.5726497,
+    "type": "task",
+    "name": "List tasks to check if the approved task is already created",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458591.5726497,
+    "end": 1798458591.5726497,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "action_id": "create_meeting_task",
+     "operation": "create_task",
+     "payload": {
+      "title": "Review draft",
+      "owner": "Meera",
+      "due": "2027-08-05"
+     },
+     "source_ids": [
+      "meeting"
+     ],
+     "reason": "Creating the approved task from the meeting document"
+    },
+    "output": {
+     "status": "awaiting approval",
+     "action_id": "create_meeting_task",
+     "sources": [
+      {
+       "document_id": "meeting",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458593.198112,
+    "end": 1798458593.198112,
+    "type": "replan",
+    "name": "5 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search documents for the meeting",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Read the meeting document",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "List tasks to check if the approved task is already created",
+      "needs": []
+     },
+     {
+      "id": "t4",
+      "task": "Prepare the action to create the approved task",
+      "needs": [
+       "t2",
+       "t3"
+      ]
+     },
+     {
+      "id": "t5",
+      "task": "Apply the prepared action",
+      "needs": [
+       "t4"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458593.198112,
+    "end": 1798458593.198112,
+    "type": "task",
+    "name": "Search documents for the meeting",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458593.2053835,
+    "end": 1798458593.2053835,
+    "type": "task",
+    "name": "Read the meeting document",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458593.2053835,
+    "end": 1798458593.2053835,
+    "type": "task",
+    "name": "List tasks to check if the approved task is already created",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458593.2053835,
+    "end": 1798458593.2053835,
+    "type": "task",
+    "name": "Prepare the action to create the approved task",
+    "status": "completed",
+    "input": "t4",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458593.2088358,
+    "end": 1798458593.21349,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "create_meeting_task"
+    },
+    "output": {
+     "status": "blocked",
+     "action_id": "create_meeting_task",
+     "why": "no current approval matches this exact action"
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458597.8109362,
+    "end": 1798458597.8109362,
+    "type": "task",
+    "name": "Search documents for the meeting",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458597.8109362,
+    "end": 1798458597.8109362,
+    "type": "task",
+    "name": "Read the meeting document",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458597.8179388,
+    "end": 1798458597.8179388,
+    "type": "task",
+    "name": "List tasks to check if the approved task is already created",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458597.8179388,
+    "end": 1798458597.8179388,
+    "type": "task",
+    "name": "Prepare the action to create the approved task",
+    "status": "completed",
+    "input": "t4",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458597.820747,
+    "end": 1798458597.820747,
+    "type": "task",
+    "name": "Apply the prepared action",
+    "status": "completed",
+    "input": "t5",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458597.832313,
+    "end": 1798458597.832313,
+    "type": "check",
+    "name": "final answer",
+    "status": "problems",
+    "input": null,
+    "output": [
+     "approved action t1 has not been carried out"
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458599.7562306,
+    "end": 1798458599.7562306,
+    "type": "replan",
+    "name": "5 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search documents for the meeting",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Read the meeting document",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "List tasks to check if the approved task is already created",
+      "needs": []
+     },
+     {
+      "id": "t4",
+      "task": "Prepare the action matching the approval",
+      "needs": [
+       "t2",
+       "t3"
+      ]
+     },
+     {
+      "id": "t5",
+      "task": "Apply the prepared action",
+      "needs": [
+       "t4"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458599.7660933,
+    "end": 1798458599.7660933,
+    "type": "task",
+    "name": "Search documents for the meeting",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458599.7682242,
+    "end": 1798458599.7682242,
+    "type": "task",
+    "name": "Read the meeting document",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458599.7682242,
+    "end": 1798458599.7682242,
+    "type": "task",
+    "name": "List tasks to check if the approved task is already created",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458599.7682242,
+    "end": 1798458599.7682242,
+    "type": "task",
+    "name": "Prepare the action matching the approval",
+    "status": "completed",
+    "input": "t4",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458599.7682242,
+    "end": 1798458599.7682242,
+    "type": "task",
+    "name": "Apply the prepared action",
+    "status": "completed",
+    "input": "t5",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458599.7682242,
+    "end": 1798458599.7682242,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "blocked",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": {
+     "error": "No prepared action 't1'. Prepare it first."
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458604.67907,
+    "end": 1798458604.67907,
+    "type": "replan",
+    "name": "5 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search documents for the meeting",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Read the meeting document",
+      "needs": [
+       "t1"
+      ]
+     },
+     {
+      "id": "t3",
+      "task": "List tasks to check current state",
+      "needs": []
+     },
+     {
+      "id": "t4",
+      "task": "Prepare task using action id t1 to match the approval",
+      "needs": [
+       "t2",
+       "t3"
+      ]
+     },
+     {
+      "id": "t5",
+      "task": "Apply the prepared action t1",
+      "needs": [
+       "t4"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458604.67907,
+    "end": 1798458604.67907,
+    "type": "task",
+    "name": "Search documents for the meeting",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458604.67907,
+    "end": 1798458604.67907,
+    "type": "task",
+    "name": "Read the meeting document",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458604.67907,
+    "end": 1798458604.67907,
+    "type": "task",
+    "name": "List tasks to check current state",
+    "status": "completed",
+    "input": "t3",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458604.6879933,
+    "end": 1798458604.6879933,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "action_id": "t1",
+     "operation": "create_task",
+     "payload": {
+      "title": "Review draft",
+      "owner": "Meera",
+      "due": "2027-08-05"
+     },
+     "source_ids": [
+      "meeting"
+     ]
+    },
+    "output": {
+     "status": "ready to apply",
+     "action_id": "t1",
+     "sources": [
+      {
+       "document_id": "meeting",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458604.6879933,
+    "end": 1798458604.6951468,
+    "type": "tool",
+    "name": "apply_action",
+    "status": "ok",
+    "input": {
+     "action_id": "t1"
+    },
+    "output": {
+     "status": "done",
+     "action_id": "t1"
+    },
+    "needs": [
+     "1"
+    ]
+   },
+   {
+    "time": 1798458607.7343237,
+    "end": 1798458607.7343237,
+    "type": "check",
+    "name": "final answer",
+    "status": "ok",
+    "input": null,
+    "output": [],
+    "needs": []
+   },
+   {
+    "time": 1798458607.7343237,
+    "end": 1798458607.7343237,
+    "type": "final",
+    "name": "success",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "success",
+     "answer": "The approved task 'Review draft' has been created with owner Meera and due date 2027-08-05.",
+     "facts": {
+      "responsible": "Meera"
+     },
+     "evidence_ids": [
+      "meeting"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "Meera to review draft by 2027-08-05.",
+       "status": "asserted",
+       "source": {
+        "document_id": "meeting",
+        "at": "L1"
+       },
+       "evidence": {
+        "document_id": "meeting",
+        "source_version": "v1",
+        "at": "L1",
+        "text": "Meera to review draft by 2027-08-05.",
+        "current": true
+       }
+      }
+     ],
+     "next_steps": [
+      {
+       "title": "Review draft",
+       "owner": "Meera",
+       "due": "2027-08-05",
+       "authorised": true
+      }
+     ],
+     "unknowns": [],
+     "questions": [],
+     "checks": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-28T11:49:17.982+00:00",
+    "type": "sheet:document",
+    "name": "meeting",
+    "status": "recorded",
+    "output": "meeting v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:49:51.572+00:00",
+    "type": "sheet:proposal",
+    "name": "create_meeting_task",
+    "status": "recorded",
+    "output": "Proposed: Meera: Review draft, due 2027-08-05"
+   },
+   {
+    "time": "2026-12-28T11:49:53.213+00:00",
+    "type": "sheet:blocked",
+    "name": "create_meeting_task",
+    "status": "recorded",
+    "output": "Not carried out: no current approval matches this exact action"
+   },
+   {
+    "time": "2026-12-28T11:50:04.687+00:00",
+    "type": "sheet:proposal",
+    "name": "t1",
+    "status": "recorded",
+    "output": "Revised: Meera: Review draft, due 2027-08-05"
+   },
+   {
+    "time": "2026-12-28T11:50:04.695+00:00",
+    "type": "sheet:effect",
+    "name": "t1",
+    "status": "recorded",
+    "output": "Saved: Meera: Review draft, due 2027-08-05"
+   }
+  ],
+  "usage": {
+   "model_calls": 7,
+   "tool_calls": 7,
+   "input_tokens": 9735,
+   "output_tokens": 1719,
+   "unmeasured_calls": 0,
+   "waited_seconds": 29.127,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "medium"
+   },
+   "elapsed_seconds": 49.893,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C12",
+  "checks": []
+ },
+ "usage": {
+  "model_calls": 7,
+  "tool_calls": 7,
+  "input_tokens": 9735,
+  "output_tokens": 1719,
+  "unmeasured_calls": 0,
+  "waited_seconds": 29.127,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 49.893,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

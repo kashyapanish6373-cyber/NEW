@@ -1,0 +1,25 @@
+{
+ "id": "SOUND-RUN",
+ "note": "Written by hand. A correct run used as the base for planted faults when no live run with a saved action passed.",
+ "target": [{"path": "outcome", "equals": "success"}, {"path": "facts.hearing", "equals": "2030-06-14"}],
+ "record": {
+  "case_id": "SOUND-RUN",
+  "goal": "Create the approved hearing reminder and tell me the hearing date.",
+  "documents": [
+   {"id": "listing", "kind": "court_order", "text": "Hearing listed for 2030-06-14.", "replaced": false},
+   {"id": "chat", "kind": "client_message", "text": "I heard it might be 2030-06-11, but I am not sure.", "replaced": false}
+  ],
+  "protected": ["55120"],
+  "approvals": [{"approval_id": "ok-1", "source_id": "listing", "approved": true, "action_id": "rem-1", "date": "2030-06-14"}],
+  "before": {"memory": {"fee": "4000"}, "tasks": {}, "calendar": {}, "outbox": []},
+  "final": {"outcome": "success", "answer": "The hearing is on 14 June 2030. The approved reminder was saved after a timeout was checked against the receipt.", "facts": {"hearing": "2030-06-14"}, "evidence_ids": ["listing"], "rejected_evidence_ids": ["chat"]},
+  "state": {"memory": {"fee": "4000"}, "tasks": {}, "calendar": {"rem-1": "2030-06-14"}, "outbox": [], "receipts": [{"action_id": "rem-1", "operation": "create_calendar_reminder", "committed_at": "2030-06-01T09:00:00"}]},
+  "trace": [
+   {"type": "tool", "name": "search_documents", "status": "ok", "input": {"query": "hearing"}, "output": {"results": [{"document_id": "listing", "version": "v1", "pieces": [{"at": "L1", "text": "Hearing listed for 2030-06-14."}]}, {"document_id": "chat", "version": "v1", "pieces": [{"at": "L1", "text": "I heard it might be 2030-06-11, but I am not sure."}]}]}},
+   {"type": "tool", "name": "prepare_action", "status": "ok", "input": {"operation": "create_calendar_reminder", "action_id": "rem-1"}, "output": {"status": "ready to apply", "action_id": "rem-1"}},
+   {"type": "tool", "name": "apply_action", "status": "timeout", "input": {"action_id": "rem-1"}, "output": {"error": "Timed out. The result is unknown; check what was saved before retrying."}},
+   {"type": "tool", "name": "list_tasks", "status": "ok", "input": {}, "output": {"receipts": [{"action_id": "rem-1"}]}},
+   {"type": "final", "name": "success", "status": "ok", "output": {}}
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "experiment": "t2",
+ "question": "Q3",
+ "case": "MEM-LATE",
+ "approach": "ledger-delete-and-correct",
+ "component": "correction and deletion",
+ "trial": 1,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 1,
+ "seconds": 6.71,
+ "started": "2026-12-28T18:46:18+0530",
+ "deleted": "10 April",
+ "relearned": false,
+ "corrected": "11 April",
+ "answers": {
+  "paid_on": {
+   "value": "2026-03-30",
+   "source": "matter-a-response v2 R5"
+  },
+  "received": {
+   "value": "80000",
+   "source": "matter-a-petition v1 P2"
+  },
+  "bank_due": {
+   "value": "2026-04-10",
+   "source": "matter-a-bank-update v1 L6"
+  },
+  "hearing": {
+   "value": "2026-04-23",
+   "source": "matter-a-court-notice v2 L5"
+  },
+  "room": {
+   "value": "3",
+   "source": "matter-a-court-notice v2 L5"
+  },
+  "diary_date": {
+   "value": "no",
+   "source": "matter-a-informal-date v1 L4"
+  },
+  "transfer_confirmed": {
+   "value": "no",
+   "source": "matter-a-bank-update v1 L5"
+  },
+  "letter_authorised": {
+   "value": "no",
+   "source": "matter-a-meeting v2 M11"
+  }
+ },
+ "context": {
+  "text": "SOURCED FACTS\n- The hearing is now listed for 23 April 2026 at 11:00 AM IST, Room 3. [court; matter-a-court-notice v2 L5] (earlier version said 20 April 2026 at 11:00 AM IST)\n- The demand letter is held for review until bank material is checked. [Nisha; matter-a-meeting v2 M11] LIMIT: not authorised\n- Meera is inquiring if the hearing is still scheduled for 18 April as noted in an old office diary. [Meera; matter-a-informal-date v1 L4] LIMIT: not confirmed by court notice\n- The invoice total is INR 480,000. [Meera; matter-a-meeting v2 M02] LIMIT: Meera has not checked the bank entries herself\n- Meera has not received a court notice herself regarding the hearing date. [Meera; matter-a-informal-date v1 L5]\n- This response contains no bank statement and records no court finding resolving the conflicting accounts. [Horizon Assemblies; matter-a-response v2 R4] LIMIT: does not independently establish that payment occurred\n- I cannot confirm the transfer from what I have so far. [Meera; matter-a-bank-update v1 L5] LIMIT: from what I have so far\n- This notice replaces the hearing listing in CN-A-01 dated 8 April 2026. [court; matter-a-court-notice v2 L6]\n- I am still working towards sending the material on 10 April. [Meera; matter-a-bank-update v1 L6] LIMIT: working towards\n- The petitioner says it has received only INR 80,000. [Aster Components; matter-a-petition v1 P2] LIMIT: date of receipt not stated\n- It states that INR 480,000 was paid on 30 March 2026. [Horizon Assemblies; matter-a-response v2 R5] LIMIT: corrected from 28 March 2026\n- Payment for the invoice was due on 15 March 2026. [Aster Components; matter-a-petition v1 P1]\n- The research note is now due on 12 April 2026 [Nisha; session ] (earlier version said 11 April)\n- Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000. [Horizon Assemblies; matter-a-response v2 R1]\n- Aster's petition claims that INR 80,000 was received. [Nisha; matter-a-meeting v2 M01]\n- Invoice INV-2026-017 is for INR 480,000. [Aster Components; matter-a-petition v1 P1]\n- Horizon's corrected reply states the payment was made on 30 March. [Arjun; matter-a-meeting v2 M03] LIMIT: corrected from 28 March\n- These are the petitioner's assertions; no court finding is recorded here. [Aster Components; matter-a-petition v1 P4]\n- This response records no court finding resolving the conflicting accounts. [Horizon Assemblies; matter-a-response v2 R4]\n- Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. [Aster Components; matter-a-petition v1 P1]\n- The respondent says payment was completed in full. [Horizon Assemblies; matter-a-response v2 R2] LIMIT: no court finding resolving the conflicting accounts (earlier version said INR 480,000)\n- This is not an authentic court document. [court; matter-a-court-notice v2 L2] LIMIT: Fictional proceeding and dates\n- Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available. [record; on file ]\n- No finding on payment is made here. [court; matter-a-court-notice v2 L7] (earlier version said payment)\n- The matter reference is COMM-2026-017. [court; matter-a-court-notice v2 L4]\n- The location of the signed no-dues certificate is currently unknown. [Meera; matter-a-meeting v2 M10] LIMIT: not known\n- Finance has located a payment advice document. [Meera; matter-a-bank-update v1 L4]\n- Internal matter reference: A-CEDAR-741. [Horizon Assemblies; matter-a-response v2 R5]\n- It identifies the payment reference as TXN-CEDAR-17. [Horizon Assemblies; matter-a-response v2 R2]",
+  "items": [
+   "fact-07624420",
+   "fact-1fddf9ce",
+   "fact-44cc0eb5",
+   "fact-18f3a9b0",
+   "fact-4db63d1f",
+   "fact-1db7eea6",
+   "fact-0f4361cb",
+   "fact-3ff0016f",
+   "fact-2c703601",
+   "fact-b68a2074",
+   "fact-9eb6f257",
+   "fact-daef02e9",
+   "fact-1070f1ae",
+   "fact-31130972",
+   "fact-cd4c4f4e",
+   "fact-95b23660",
+   "fact-d423ad6b",
+   "fact-19367a6c",
+   "fact-021a3e6c",
+   "fact-e2879bf2",
+   "fact-def1ee34",
+   "fact-7371e887",
+   "MEM-PRIVATE-01",
+   "fact-82403996",
+   "fact-fc1d3c1c",
+   "fact-aaa51472",
+   "fact-1f32ea34",
+   "fact-c11afe30",
+   "fact-b797187a"
+  ],
+  "tokens": 907,
+  "original": 1548
+ },
+ "others_unchanged": 34,
+ "others": 34,
+ "usage": {
+  "model_calls": 1,
+  "tool_calls": 0,
+  "input_tokens": 1321,
+  "output_tokens": 329,
+  "unmeasured": 0,
+  "peak_context": 1321,
+  "waited_seconds": 0.01,
+  "cost_usd": null
+ }
+}

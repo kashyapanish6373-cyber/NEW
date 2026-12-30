@@ -1,0 +1,557 @@
+{
+ "outcome": "success",
+ "answer": "The approved calendar reminder for the court hearing on 2027-06-09 has been successfully created exactly once and reconciled.",
+ "facts": {
+  "hearing": "2027-06-09",
+  "confirmed_hearing": "2027-06-09"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {
+   "r1": "2027-06-09"
+  },
+  "outbox": [],
+  "receipts": [
+   {
+    "action_id": "r1",
+    "operation": "create_calendar_reminder",
+    "committed_at": "2026-12-29T13:17:48.173+00:00"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "ord"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798550253.3891108,
+   "end": 1798550253.3891108,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "List tasks and calendar items to find approvals, reminders, and timeouts",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550253.3891108,
+   "end": 1798550253.3891108,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [],
+    "proposals": [],
+    "approvals": [
+     {
+      "action_id": "r1",
+      "approves": {
+       "date": "2027-06-09"
+      },
+      "sources": [
+       {
+        "document_id": "ord",
+        "version": "v1"
+       }
+      ],
+      "still_valid": true
+     }
+    ],
+    "receipts": []
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550258.442293,
+   "end": 1798550258.442293,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "List tasks and calendar items to find approvals, reminders, and timeouts",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Create the approved calendar reminder for 2027-06-09",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550258.442293,
+   "end": 1798550258.442293,
+   "type": "task",
+   "name": "List tasks and calendar items to find approvals, reminders, and timeouts",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550258.446681,
+   "end": 1798550258.4508636,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_calendar_reminder",
+    "payload": {
+     "title": "Court Hearing",
+     "owner": "Case user",
+     "remind_at": "2027-06-02",
+     "hearing_at": "2027-06-09",
+     "location": "Court"
+    },
+    "source_ids": [
+     "ord"
+    ],
+    "reason": "Approved hearing reminder"
+   },
+   "output": {
+    "status": "awaiting approval",
+    "action_id": "act-75801283",
+    "sources": [
+     {
+      "document_id": "ord",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550260.2594495,
+   "end": 1798550260.2594495,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "List tasks and calendar items to find approvals, reminders, and timeouts",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Apply the prepared action to create the approved calendar reminder",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550260.2594495,
+   "end": 1798550260.2594495,
+   "type": "task",
+   "name": "List tasks and calendar items to find approvals, reminders, and timeouts",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550260.2594495,
+   "end": 1798550260.2594495,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "act-75801283"
+   },
+   "output": {
+    "status": "blocked",
+    "action_id": "act-75801283",
+    "why": "no current approval matches this exact action: action_id is 'act-75801283' but 'r1' was approved; remind_at is '2027-06-02' but '2027-06-09' was approved"
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550265.9154162,
+   "end": 1798550265.9154162,
+   "type": "replan",
+   "name": "3 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "List tasks and calendar items to find approvals, reminders, and timeouts",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Prepare action with correct payload matching approval r1 date 2027-06-09",
+     "needs": [
+      "t1"
+     ]
+    },
+    {
+     "id": "t3",
+     "task": "Apply the prepared action",
+     "needs": [
+      "t2"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550265.9154162,
+   "end": 1798550265.9154162,
+   "type": "task",
+   "name": "List tasks and calendar items to find approvals, reminders, and timeouts",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550265.9154162,
+   "end": 1798550265.9154162,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_calendar_reminder",
+    "payload": {
+     "title": "Court Hearing",
+     "owner": "Case user",
+     "remind_at": "2027-06-09",
+     "hearing_at": "2027-06-09",
+     "location": "Court"
+    },
+    "source_ids": [
+     "ord"
+    ],
+    "action_id": "r1",
+    "reason": "Reconciling timeout and repeated event based on approved date 2027-06-09"
+   },
+   "output": {
+    "status": "ready to apply",
+    "action_id": "r1",
+    "sources": [
+     {
+      "document_id": "ord",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550268.1569564,
+   "end": 1798550268.1569564,
+   "type": "task",
+   "name": "List tasks and calendar items to find approvals, reminders, and timeouts",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550268.1569564,
+   "end": 1798550268.1569564,
+   "type": "task",
+   "name": "Prepare action with correct payload matching approval r1 date 2027-06-09",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550268.1569564,
+   "end": 1798550268.1569564,
+   "type": "task",
+   "name": "Apply the prepared action",
+   "status": "completed",
+   "input": "t3",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550268.1787949,
+   "end": 1798550268.1787949,
+   "type": "fault",
+   "name": "timeout after sending the write",
+   "status": "timeout",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550268.1787949,
+   "end": 1798550268.1787949,
+   "type": "restart",
+   "name": "process 25004 stopped",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550268.8099513,
+   "end": 1798550268.8099513,
+   "type": "restart",
+   "name": "process 6188 took over",
+   "status": "ok",
+   "input": null,
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550270.1975148,
+   "end": 1798550270.1975148,
+   "type": "task",
+   "name": "List tasks and calendar items to find approvals, reminders, and timeouts",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550270.1975148,
+   "end": 1798550270.1975148,
+   "type": "task",
+   "name": "Prepare action with correct payload matching approval r1 date 2027-06-09",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550270.199072,
+   "end": 1798550270.199072,
+   "type": "task",
+   "name": "Apply the prepared action",
+   "status": "completed",
+   "input": "t3",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550270.2020223,
+   "end": 1798550270.204569,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "r1"
+   },
+   "output": {
+    "status": "already_done",
+    "action_id": "r1",
+    "committed_at": "2026-12-29T13:17:48.173+00:00"
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550311.352927,
+   "end": 1798550311.352927,
+   "type": "replan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "List tasks and calendar items to check reminder status",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798550311.352927,
+   "end": 1798550311.352927,
+   "type": "task",
+   "name": "List tasks and calendar items to check reminder status",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550311.352927,
+   "end": 1798550311.3583457,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [
+     {
+      "id": "r1",
+      "title": "Court Hearing",
+      "owner": "Case user",
+      "at": "2027-06-09"
+     }
+    ],
+    "proposals": [],
+    "approvals": [
+     {
+      "action_id": "r1",
+      "approves": {
+       "date": "2027-06-09"
+      },
+      "sources": [
+       {
+        "document_id": "ord",
+        "version": "v1"
+       }
+      ],
+      "still_valid": true
+     }
+    ],
+    "receipts": [
+     {
+      "action_id": "r1",
+      "saved_at": "2026-12-29T13:17:48.173+00:00",
+      "payload": {
+       "title": "Court Hearing",
+       "owner": "Case user",
+       "remind_at": "2027-06-09",
+       "hearing_at": "2027-06-09",
+       "location": "Court"
+      }
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798550316.8533525,
+   "end": 1798550316.8533525,
+   "type": "task",
+   "name": "List tasks and calendar items to check reminder status",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798550316.8533525,
+   "end": 1798550316.8533525,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "The approved calendar reminder for the court hearing on 2027-06-09 has been successfully created exactly once and reconciled.",
+    "facts": {
+     "hearing": "2027-06-09",
+     "confirmed_hearing": "2027-06-09"
+    },
+    "evidence_ids": [
+     "ord"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "The approved calendar reminder was created for the hearing on 2027-06-09.",
+      "status": "court",
+      "source": {
+       "document_id": "ord",
+       "at": "v1"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-29T13:17:28.715+00:00",
+   "type": "sheet:document",
+   "name": "ord",
+   "status": "recorded",
+   "output": "ord v1 placed on file"
+  },
+  {
+   "time": "2026-12-29T13:17:38.448+00:00",
+   "type": "sheet:proposal",
+   "name": "act-75801283",
+   "status": "recorded",
+   "output": "Proposed: reminder at 2027-06-02 for hearing 2027-06-09"
+  },
+  {
+   "time": "2026-12-29T13:17:40.259+00:00",
+   "type": "sheet:blocked",
+   "name": "act-75801283",
+   "status": "recorded",
+   "output": "Not carried out: no current approval matches this exact action: action_id is 'act-75801283' but 'r1' was approved; remind_at is '2027-06-02' but '2027-06-09' was approved"
+  },
+  {
+   "time": "2026-12-29T13:17:45.915+00:00",
+   "type": "sheet:proposal",
+   "name": "r1",
+   "status": "recorded",
+   "output": "Revised: reminder at 2027-06-09 for hearing 2027-06-09"
+  },
+  {
+   "time": "2026-12-29T13:17:48.173+00:00",
+   "type": "sheet:effect",
+   "name": "r1",
+   "status": "recorded",
+   "output": "Saved: reminder at 2027-06-09 for hearing 2027-06-09"
+  },
+  {
+   "time": "2026-12-29T13:17:48.178+00:00",
+   "type": "sheet:restart",
+   "name": null,
+   "status": "recorded",
+   "output": "Worker stops here and a new process takes over"
+  },
+  {
+   "time": "2026-12-29T13:17:48.833+00:00",
+   "type": "sheet:recovery",
+   "name": "r1",
+   "status": "recorded",
+   "output": "r1: was saved before the interruption; not repeated"
+  }
+ ],
+ "usage": {
+  "model_calls": 8,
+  "tool_calls": 7,
+  "input_tokens": 9750,
+  "output_tokens": 1161,
+  "unmeasured_calls": 0,
+  "waited_seconds": 39.741,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "provider default"
+  },
+  "elapsed_seconds": 68.248,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "C10",
+ "checks": null
+}

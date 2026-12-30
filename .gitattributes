@@ -1,0 +1,2 @@
+# Keep every file byte for byte: the supplied data is checked by hash, and evidence is cited by offset.
+* -text

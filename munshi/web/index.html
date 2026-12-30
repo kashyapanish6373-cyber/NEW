@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munshi, the matter clerk</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Munshi</h1>
+  <p id="matter"></p>
+  <p id="clock"></p>
+  <button id="restart" class="quiet" type="button">Start again</button>
+</header>
+<p id="banner" hidden></p>
+<nav id="desk" aria-label="Who is at the desk"></nav>
+<main>
+  <section class="file" aria-label="Case file">
+    <div id="views" role="tablist" aria-label="Parts of the case file"></div>
+    <div id="view" role="tabpanel" tabindex="0"></div>
+    <div id="foot">
+      <div id="story"></div>
+      <form id="ask">
+        <div class="row"><label for="text" id="asklabel"></label><span id="working" role="status"></span></div>
+        <textarea id="text" rows="2" maxlength="4000"></textarea>
+        <div class="send">
+          <select id="kind" aria-label="Kind of request">
+            <option value="">Let Munshi decide how</option>
+            <option value="question">Answer a question</option>
+            <option value="brief">Prepare a brief</option>
+            <option value="investigation">Research a legal point</option>
+          </select>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <aside id="side" aria-label="Details"></aside>
+</main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

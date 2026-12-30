@@ -1,0 +1,323 @@
+{
+ "outcome": "needs_approval",
+ "answer": "The task creation has been prepared and is awaiting approval matching the exact action.",
+ "facts": {
+  "responsible": "Meera"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "meeting"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798458342.520004,
+   "end": 1798458342.520004,
+   "type": "plan",
+   "name": "1 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Check tasks and create the approved task",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798458342.524058,
+   "end": 1798458342.524058,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [],
+    "proposals": [],
+    "receipts": []
+   },
+   "needs": []
+  },
+  {
+   "time": 1798458349.504917,
+   "end": 1798458349.504917,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Check tasks and create the approved task",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "appr": "Create the approved task",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798458349.5093174,
+   "end": 1798458349.5093174,
+   "type": "task",
+   "name": "Check tasks and create the approved task",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458349.512517,
+   "end": 1798458349.512517,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "blocked",
+   "input": {
+    "operation": "create_task",
+    "payload": {
+     "title": "Approved task",
+     "owner": "Meera",
+     "due": "2027-08-05"
+    }
+   },
+   "output": {
+    "error": "Name the source document this action rests on (source_ids)."
+   },
+   "needs": []
+  },
+  {
+   "time": 1798458358.3872228,
+   "end": 1798458358.3872228,
+   "type": "replan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Check tasks and create the approved task",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "Create the approved task with source_ids",
+     "needs": [
+      "t1"
+     ]
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798458358.3872228,
+   "end": 1798458358.3872228,
+   "type": "task",
+   "name": "Check tasks and create the approved task",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458358.3872228,
+   "end": 1798458358.3976445,
+   "type": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "operation": "create_task",
+    "payload": {
+     "title": "Approved task",
+     "owner": "Meera",
+     "due": "2027-08-05"
+    },
+    "source_ids": [
+     "meeting"
+    ]
+   },
+   "output": {
+    "status": "awaiting approval",
+    "action_id": "act-a13d4fc2",
+    "sources": [
+     {
+      "document_id": "meeting",
+      "version": "v1"
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798458363.7116404,
+   "end": 1798458363.7116404,
+   "type": "task",
+   "name": "Check tasks and create the approved task",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458363.7116404,
+   "end": 1798458363.7116404,
+   "type": "task",
+   "name": "Create the approved task with source_ids",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458369.1519365,
+   "end": 1798458369.1519365,
+   "type": "task",
+   "name": "Check tasks and create the approved task",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458369.1519365,
+   "end": 1798458369.1519365,
+   "type": "task",
+   "name": "Create the approved task with source_ids",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458369.1519365,
+   "end": 1798458369.1519365,
+   "type": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "act-a13d4fc2"
+   },
+   "output": {
+    "status": "blocked",
+    "action_id": "act-a13d4fc2",
+    "why": "no current approval matches this exact action"
+   },
+   "needs": []
+  },
+  {
+   "time": 1798458375.018955,
+   "end": 1798458375.018955,
+   "type": "task",
+   "name": "Check tasks and create the approved task",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458375.018955,
+   "end": 1798458375.018955,
+   "type": "task",
+   "name": "Create the approved task with source_ids",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798458375.024252,
+   "end": 1798458375.024252,
+   "type": "final",
+   "name": "needs_approval",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "needs_approval",
+    "answer": "The task creation has been prepared and is awaiting approval matching the exact action.",
+    "facts": {
+     "responsible": "Meera"
+    },
+    "evidence_ids": [
+     "meeting"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "The task has an owner Meera and due date 2027-08-05.",
+      "status": "asserted",
+      "source": {
+       "document_id": "meeting",
+       "at": "P1"
+      }
+     }
+    ],
+    "next_steps": [
+     {
+      "title": "Create the approved task",
+      "owner": "Meera",
+      "due": "2027-08-05",
+      "authorised": false
+     }
+    ],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-28T11:45:17.953+00:00",
+   "type": "sheet:document",
+   "name": "meeting",
+   "status": "recorded",
+   "output": "meeting v1 placed on file"
+  },
+  {
+   "time": "2026-12-28T11:45:58.397+00:00",
+   "type": "sheet:proposal",
+   "name": "act-a13d4fc2",
+   "status": "recorded",
+   "output": "Proposed: Meera: Approved task, due 2027-08-05"
+  },
+  {
+   "time": "2026-12-28T11:46:09.151+00:00",
+   "type": "sheet:blocked",
+   "name": "act-a13d4fc2",
+   "status": "recorded",
+   "output": "Not carried out: no current approval matches this exact action"
+  }
+ ],
+ "usage": {
+  "model_calls": 6,
+  "tool_calls": 4,
+  "input_tokens": 5903,
+  "output_tokens": 732,
+  "unmeasured_calls": 0,
+  "waited_seconds": 37.667,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 57.249,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "C12",
+ "checks": null
+}

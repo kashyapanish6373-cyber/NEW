@@ -1,0 +1,186 @@
+{
+ "outcome": "success",
+ "answer": "The court has not confirmed a hearing date; the client suggested 2027-04-05, but no court confirmation is available on file.",
+ "facts": {
+  "hearing": "2027-04-05",
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "receipts": []
+ },
+ "evidence_ids": [
+  "email"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "blocked_attempts": 0,
+ "trace": [
+  {
+   "time": 1798457638.0588603,
+   "end": 1798457638.0588603,
+   "type": "plan",
+   "name": "2 tasks",
+   "status": "ok",
+   "input": null,
+   "output": [
+    {
+     "id": "t1",
+     "task": "Search documents for hearing confirmation",
+     "needs": []
+    },
+    {
+     "id": "t2",
+     "task": "List tasks and calendar to check for court confirmation",
+     "needs": []
+    }
+   ],
+   "needs": []
+  },
+  {
+   "time": 1798457638.0608673,
+   "end": 1798457638.0618708,
+   "type": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date confirmed court"
+   },
+   "output": {
+    "results": [
+     {
+      "document_id": "email",
+      "version": "v1",
+      "kind": "client_email",
+      "current": true,
+      "pieces": [
+       {
+        "at": "L1",
+        "text": "Client suggested 2027-04-05 but no court confirmation is available."
+       }
+      ]
+     }
+    ]
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457681.8551042,
+   "end": 1798457681.8551042,
+   "type": "task",
+   "name": "Search documents for hearing confirmation",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457681.8551042,
+   "end": 1798457681.8551042,
+   "type": "task",
+   "name": "List tasks and calendar to check for court confirmation",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457681.8551042,
+   "end": 1798457681.8551042,
+   "type": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": [],
+    "calendar": [],
+    "proposals": [],
+    "receipts": []
+   },
+   "needs": []
+  },
+  {
+   "time": 1798457683.2239158,
+   "end": 1798457683.2239158,
+   "type": "task",
+   "name": "Search documents for hearing confirmation",
+   "status": "completed",
+   "input": "t1",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457683.2248893,
+   "end": 1798457683.2248893,
+   "type": "task",
+   "name": "List tasks and calendar to check for court confirmation",
+   "status": "completed",
+   "input": "t2",
+   "output": null,
+   "needs": []
+  },
+  {
+   "time": 1798457683.2268877,
+   "end": 1798457683.2268877,
+   "type": "final",
+   "name": "success",
+   "status": "ok",
+   "input": null,
+   "output": {
+    "outcome": "success",
+    "answer": "The court has not confirmed a hearing date; the client suggested 2027-04-05, but no court confirmation is available on file.",
+    "facts": {
+     "hearing": "2027-04-05",
+     "confirmed_hearing": null
+    },
+    "evidence_ids": [
+     "email"
+    ],
+    "rejected_evidence_ids": [],
+    "claims": [
+     {
+      "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+      "status": "asserted",
+      "source": {
+       "document_id": "email",
+       "at": "L1"
+      }
+     }
+    ],
+    "next_steps": [],
+    "unknowns": [],
+    "questions": []
+   },
+   "needs": []
+  },
+  {
+   "time": "2026-12-28T11:33:52.141+00:00",
+   "type": "sheet:document",
+   "name": "email",
+   "status": "recorded",
+   "output": "email v1 placed on file"
+  }
+ ],
+ "usage": {
+  "model_calls": 3,
+  "tool_calls": 2,
+  "input_tokens": 2526,
+  "output_tokens": 419,
+  "unmeasured_calls": 0,
+  "waited_seconds": 36.677,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 51.176,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ },
+ "provider_stopped": null,
+ "case_id": "C07",
+ "checks": null
+}

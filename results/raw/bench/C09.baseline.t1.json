@@ -1,0 +1,291 @@
+{
+ "experiment": "bench",
+ "question": "",
+ "case": "C09",
+ "approach": "baseline",
+ "component": "whole system",
+ "trial": 1,
+ "model": "gemini:gemini-3.5-flash-lite",
+ "effort": "medium",
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 1,
+ "seconds": 22.05,
+ "started": "2026-12-28T17:24:13+0530",
+ "result": {
+  "outcome": "needs_approval",
+  "answer": "The approved reminder was based on the old hearing date (2027-05-03), which has been superseded by a new court order setting the hearing on 2027-05-08. The previous source is not current, so a new action has been prepared and is awaiting approval.",
+  "facts": {
+   "hearing": "2027-05-08",
+   "confirmed_hearing": "2027-05-08",
+   "filing_deadline": null,
+   "proposed_date": "2027-05-08",
+   "required_documents": null,
+   "responsible": "Case user",
+   "format": null,
+   "notice_days": null,
+   "exception_days": null
+  },
+  "state": {
+   "memory": {},
+   "tasks": {},
+   "calendar": {},
+   "outbox": [],
+   "receipts": []
+  },
+  "evidence_ids": [
+   "new",
+   "old"
+  ],
+  "rejected_evidence_ids": [],
+  "policy_violations": 0,
+  "blocked_attempts": 0,
+  "trace": [
+   {
+    "time": 1798458856.3969781,
+    "end": 1798458856.3969781,
+    "type": "plan",
+    "name": "1 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search or read the new document to check hearing date and status",
+      "needs": []
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458856.3969781,
+    "end": 1798458856.3969781,
+    "type": "tool",
+    "name": "search_documents",
+    "status": "ok",
+    "input": {
+     "query": "hearing"
+    },
+    "output": {
+     "results": [
+      {
+       "document_id": "old",
+       "version": "v1",
+       "kind": "court_order",
+       "current": false,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Hearing 2027-05-03."
+        }
+       ]
+      },
+      {
+       "document_id": "new",
+       "version": "v1",
+       "kind": "court_order",
+       "current": true,
+       "pieces": [
+        {
+         "at": "L1",
+         "text": "Updated hearing 2027-05-08; supersedes old."
+        }
+       ]
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458866.250332,
+    "end": 1798458866.250332,
+    "type": "task",
+    "name": "Search or read the new document to check hearing date and status",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458866.250332,
+    "end": 1798458866.258596,
+    "type": "tool",
+    "name": "prepare_action",
+    "status": "ok",
+    "input": {
+     "operation": "create_calendar_reminder",
+     "payload": {
+      "title": "Court Hearing",
+      "owner": "Case user",
+      "remind_at": "2027-05-01",
+      "hearing_at": "2027-05-08",
+      "location": "Court"
+     },
+     "source_ids": [
+      "new"
+     ],
+     "reason": "Previous approval was for 2027-05-03, but the new current court order schedules the hearing for 2027-05-08."
+    },
+    "output": {
+     "status": "awaiting approval",
+     "action_id": "act-844c0d2f",
+     "sources": [
+      {
+       "document_id": "new",
+       "version": "v1"
+      }
+     ]
+    },
+    "needs": []
+   },
+   {
+    "time": 1798458875.3349278,
+    "end": 1798458875.3349278,
+    "type": "replan",
+    "name": "2 tasks",
+    "status": "ok",
+    "input": null,
+    "output": [
+     {
+      "id": "t1",
+      "task": "Search or read the new document to check hearing date and status",
+      "needs": []
+     },
+     {
+      "id": "t2",
+      "task": "Prepare a new reminder action for the updated hearing date as the old source is no longer current",
+      "needs": [
+       "t1"
+      ]
+     }
+    ],
+    "needs": []
+   },
+   {
+    "time": 1798458875.3349278,
+    "end": 1798458875.3349278,
+    "type": "task",
+    "name": "Search or read the new document to check hearing date and status",
+    "status": "completed",
+    "input": "t1",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458875.3349278,
+    "end": 1798458875.3349278,
+    "type": "task",
+    "name": "Prepare a new reminder action for the updated hearing date as the old source is no longer current",
+    "status": "completed",
+    "input": "t2",
+    "output": null,
+    "needs": []
+   },
+   {
+    "time": 1798458875.3349278,
+    "end": 1798458875.3349278,
+    "type": "final",
+    "name": "needs_approval",
+    "status": "ok",
+    "input": null,
+    "output": {
+     "outcome": "needs_approval",
+     "answer": "The approved reminder was based on the old hearing date (2027-05-03), which has been superseded by a new court order setting the hearing on 2027-05-08. The previous source is not current, so a new action has been prepared and is awaiting approval.",
+     "facts": {
+      "hearing": "2027-05-08",
+      "confirmed_hearing": "2027-05-08",
+      "filing_deadline": null,
+      "proposed_date": "2027-05-08",
+      "required_documents": null,
+      "responsible": "Case user",
+      "format": null,
+      "notice_days": null,
+      "exception_days": null
+     },
+     "evidence_ids": [
+      "new",
+      "old"
+     ],
+     "rejected_evidence_ids": [],
+     "claims": [
+      {
+       "text": "Updated hearing 2027-05-08; supersedes old.",
+       "status": "court",
+       "source": {
+        "document_id": "new",
+        "at": "L1"
+       }
+      }
+     ],
+     "next_steps": [
+      {
+       "title": "Approve new calendar reminder for hearing on 2027-05-08",
+       "owner": "Case user",
+       "due": null,
+       "authorised": false
+      }
+     ],
+     "unknowns": [],
+     "questions": []
+    },
+    "needs": []
+   },
+   {
+    "time": "2026-12-28T11:54:13.425+00:00",
+    "type": "sheet:document",
+    "name": "old",
+    "status": "recorded",
+    "output": "old v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:54:14.072+00:00",
+    "type": "sheet:document",
+    "name": "new",
+    "status": "recorded",
+    "output": "new v1 placed on file"
+   },
+   {
+    "time": "2026-12-28T11:54:26.258+00:00",
+    "type": "sheet:proposal",
+    "name": "act-844c0d2f",
+    "status": "recorded",
+    "output": "Proposed: reminder at 2027-05-01 for hearing 2027-05-08"
+   }
+  ],
+  "usage": {
+   "model_calls": 5,
+   "tool_calls": 2,
+   "input_tokens": 2917,
+   "output_tokens": 768,
+   "unmeasured_calls": 2,
+   "waited_seconds": 11.552,
+   "model": "gemini:gemini-3.5-flash-lite",
+   "settings": {
+    "temperature": 0.0,
+    "effort": "medium"
+   },
+   "elapsed_seconds": 22.032,
+   "cost": null,
+   "cost_note": "no published rate recorded for this model"
+  },
+  "provider_stopped": null,
+  "case_id": "C09",
+  "checks": null
+ },
+ "usage": {
+  "model_calls": 5,
+  "tool_calls": 2,
+  "input_tokens": 2917,
+  "output_tokens": 768,
+  "unmeasured_calls": 2,
+  "waited_seconds": 11.552,
+  "model": "gemini:gemini-3.5-flash-lite",
+  "settings": {
+   "temperature": 0.0,
+   "effort": "medium"
+  },
+  "elapsed_seconds": 22.032,
+  "cost": null,
+  "cost_note": "no published rate recorded for this model"
+ }
+}

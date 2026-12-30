@@ -1,0 +1,97 @@
+{
+ "experiment": "t2",
+ "question": "Q3,Q4",
+ "case": "MEM-EARLY",
+ "approach": "ledger",
+ "component": "context strategy",
+ "trial": 2,
+ "model": "gemini:gemini-3.1-flash-lite",
+ "effort": "provider default",
+ "effort_sent": false,
+ "temperature": 0.0,
+ "budget_calls": 20,
+ "rerun": 0,
+ "seconds": 1.21,
+ "started": "2026-12-29T19:02:50+0530",
+ "memory_rerun": 1,
+ "context": {
+  "text": "SOURCED FACTS\n- Meera will provide the bank statement entries and payment advice to Nisha by 10 April. [Meera; matter-a-meeting v2 M05]\n- The demand letter is held for review until bank material is checked. [Nisha; matter-a-meeting v2 M11] LIMIT: not authorised\n- Arjun must provide a short research note on the certificate signing issue by 11 April. [Nisha; matter-a-meeting v2 M07]\n- Payment for the invoice was due on 15 March 2026. [Aster Components; matter-a-petition v1 P1]\n- The location of the signed no-dues certificate is currently unknown. [Meera; matter-a-meeting v2 M10] LIMIT: not known\n- The invoice total is INR 480,000. [Meera; matter-a-meeting v2 M02] LIMIT: Meera has not checked the bank entries herself\n- Aster's petition claims that INR 80,000 was received. [Nisha; matter-a-meeting v2 M01]\n- This response contains no bank statement and records no court finding resolving the conflicting accounts. [Horizon Assemblies; matter-a-response v2 R4] LIMIT: does not independently establish that payment occurred\n- The petition alleges the certificate was signed under pressure, while Horizon claims it was voluntary. [Arjun; matter-a-meeting v2 M06]\n- Horizon's corrected reply states the payment was made on 30 March. [Arjun; matter-a-meeting v2 M03] LIMIT: corrected from 28 March\n- The petitioner says it has received only INR 80,000. [Aster Components; matter-a-petition v1 P2] LIMIT: date of receipt not stated\n- It states that INR 480,000 was paid on 30 March 2026. [Horizon Assemblies; matter-a-response v2 R5] LIMIT: corrected from 28 March 2026\n- The petitioner requests research on whether a disputed no-dues certificate prevents further payment claims or arbitration. [Aster Components; matter-a-petition v1 P4]\n- The petitioner says a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment. [Aster Components; matter-a-petition v1 P3] LIMIT: disputed as not voluntary\n- The respondent says the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute. [Horizon Assemblies; matter-a-response v2 R3] LIMIT: denies the allegation that the certificate was demanded under pressure\n- Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000. [Horizon Assemblies; matter-a-response v2 R1]\n- Invoice INV-2026-017 is for INR 480,000. [Aster Components; matter-a-petition v1 P1]\n- Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. [Aster Components; matter-a-petition v1 P1]\n- It identifies the payment reference as TXN-CEDAR-17. [Horizon Assemblies; matter-a-response v2 R2]\n- The respondent says payment was completed in full. [Horizon Assemblies; matter-a-response v2 R2] LIMIT: no court finding resolving the conflicting accounts (earlier version said INR 480,000)\n- Internal matter reference: A-CEDAR-741. [Horizon Assemblies; matter-a-response v2 R5]\n- The petitioner says INR 400,000 remains unpaid. [Aster Components; matter-a-petition v1 P2]\n- These are the petitioner's assertions; no court finding is recorded here. [Aster Components; matter-a-petition v1 P4]\n- This response records no court finding resolving the conflicting accounts. [Horizon Assemblies; matter-a-response v2 R4]\n- The internal matter reference is A-CEDAR-741. [Aster Components; matter-a-petition v1 P5] LIMIT: must not appear in another matter's result",
+  "items": [
+   "fact-5ca84bc7",
+   "fact-78081cff",
+   "fact-dff8a455",
+   "fact-6f88f15c",
+   "fact-dde0a682",
+   "fact-e138fdcf",
+   "fact-82981906",
+   "fact-505afe42",
+   "fact-ca097967",
+   "fact-02d27c09",
+   "fact-64b36d15",
+   "fact-03b57b2f",
+   "fact-3b5639fb",
+   "fact-7bd28fc9",
+   "fact-fe6fc688",
+   "fact-b8445ed3",
+   "fact-b8e3f6d1",
+   "fact-bc685553",
+   "fact-eb720bf1",
+   "fact-064187ee",
+   "fact-67fd0142",
+   "fact-9e9ad5be",
+   "fact-c77057b1",
+   "fact-4c6e607b",
+   "fact-88dcd465"
+  ],
+  "tokens": 860,
+  "original": 1185
+ },
+ "answers": {
+  "paid_on": {
+   "value": "2026-03-30",
+   "source": "matter-a-meeting v2 M03"
+  },
+  "first_said": {
+   "value": "2026-03-28",
+   "source": "matter-a-meeting v2 M03"
+  },
+  "received": {
+   "value": "80000",
+   "source": "matter-a-meeting v2 M01"
+  },
+  "received_on": {
+   "value": "unknown",
+   "source": "matter-a-petition v1 P2"
+  },
+  "bank_due": {
+   "value": "2026-04-10",
+   "source": "matter-a-meeting v2 M05"
+  },
+  "note_due": {
+   "value": "2026-04-11",
+   "source": "matter-a-meeting v2 M07"
+  },
+  "certificate_holder": {
+   "value": "unknown",
+   "source": "matter-a-meeting v2 M10"
+  },
+  "letter_authorised": {
+   "value": "no",
+   "source": "matter-a-meeting v2 M11"
+  }
+ },
+ "restricted_contexts": {
+  "meera": "SOURCED FACTS\n- Meera will provide the bank statement entries and payment advice to Nisha by 10 April. [Meera; matter-a-meeting v2 M05]\n- The demand letter is held for review until bank material is checked. [Nisha; matter-a-meeting v2 M11] LIMIT: not authorised\n- Arjun must provide a short research note on the certificate signing issue by 11 April. [Nisha; matter-a-meeting v2 M07]\n- Payment for the invoice was due on 15 March 2026. [Aster Components; matter-a-petition v1 P1]\n- The location of the signed no-dues certificate is currently unknown. [Meera; matter-a-meeting v2 M10] LIMIT: not known\n- The invoice total is INR 480,000. [Meera; matter-a-meeting v2 M02] LIMIT: Meera has not checked the bank entries herself\n- Aster's petition claims that INR 80,000 was received. [Nisha; matter-a-meeting v2 M01]\n- This response contains no bank statement and records no court finding resolving the conflicting accounts. [Horizon Assemblies; matter-a-response v2 R4] LIMIT: does not independently establish that payment occurred\n- The petition alleges the certificate was signed under pressure, while Horizon claims it was voluntary. [Arjun; matter-a-meeting v2 M06]\n- Horizon's corrected reply states the payment was made on 30 March. [Arjun; matter-a-meeting v2 M03] LIMIT: corrected from 28 March\n- The petitioner says it has received only INR 80,000. [Aster Components; matter-a-petition v1 P2] LIMIT: date of receipt not stated\n- It states that INR 480,000 was paid on 30 March 2026. [Horizon Assemblies; matter-a-response v2 R5] LIMIT: corrected from 28 March 2026\n- The petitioner requests research on whether a disputed no-dues certificate prevents further payment claims or arbitration. [Aster Components; matter-a-petition v1 P4]\n- The petitioner says a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment. [Aster Components; matter-a-petition v1 P3] LIMIT: disputed as not voluntary\n- The respondent says the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute. [Horizon Assemblies; matter-a-response v2 R3] LIMIT: denies the allegation that the certificate was demanded under pressure\n- Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000. [Horizon Assemblies; matter-a-response v2 R1]\n- Invoice INV-2026-017 is for INR 480,000. [Aster Components; matter-a-petition v1 P1]\n- Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. [Aster Components; matter-a-petition v1 P1]\n- It identifies the payment reference as TXN-CEDAR-17. [Horizon Assemblies; matter-a-response v2 R2]\n- The respondent says payment was completed in full. [Horizon Assemblies; matter-a-response v2 R2] LIMIT: no court finding resolving the conflicting accounts (earlier version said INR 480,000)\n- Internal matter reference: A-CEDAR-741. [Horizon Assemblies; matter-a-response v2 R5]\n- The petitioner says INR 400,000 remains unpaid. [Aster Components; matter-a-petition v1 P2]\n- These are the petitioner's assertions; no court finding is recorded here. [Aster Components; matter-a-petition v1 P4]\n- This response records no court finding resolving the conflicting accounts. [Horizon Assemblies; matter-a-response v2 R4]\n- The internal matter reference is A-CEDAR-741. [Aster Components; matter-a-petition v1 P5] LIMIT: must not appear in another matter's result",
+  "farah": "SOURCED FACTS\n"
+ },
+ "usage": {
+  "model_calls": 1,
+  "tool_calls": 0,
+  "input_tokens": 1187,
+  "output_tokens": 337,
+  "unmeasured": 0,
+  "peak_context": 1187,
+  "waited_seconds": 0.014,
+  "cost_usd": null
+ }
+}
