@@ -86,6 +86,15 @@ def test_investigations_cite_only_sentences_they_were_shown(kit, strategy, profi
     assert report["stop_reason"] and box.meter.model_calls <= 20
 
 
+def test_the_word_null_is_never_kept_as_the_view_of_an_offered_passage(kit, monkeypatch):
+    d, box, model, run = kit("kavya")
+    real = model.ask
+    monkeypatch.setattr(model, "ask", lambda name, *rest, **more: {**real(name, *rest, **more), **({"offered_passage": "null"} if name == "report" else {})})
+    offered = {"document_id": "sc-012e230ed552c956", "start": 0, "end": 200}
+    report = Enquiry("Does a no-dues certificate always bar further claims?", d, box, model, run, "chairs", "plain", offered).run()
+    assert report["offered_passage"] == "dry run"  # the reason given when the passage was read
+
+
 def test_restricted_material_never_enters_a_prompt(kit):
     for who, banned in (("meera", ("A-COUNSEL-739", "A-DRAFT-482", "B-LOTUS-963")), ("farah", ("A-CEDAR-741", "A-COUNSEL-739"))):
         d, box, model, run = kit(who)

@@ -258,7 +258,10 @@ class Enquiry:
             if isinstance(m, dict) and m.get("text"):
                 m["evidence"] = resolve_source({"document_id": m.get("document_id"), "at": m.get("at")}, self.desk)
                 facts.append(m)
+        offered = reply.get("offered_passage")
+        if str(offered or "").strip().lower() in ("", "null", "none"):  # models sometimes write the word itself
+            offered = (base["offered"] or {}).get("why") or None
         return {**base, "position": str(reply.get("position") or ""), "confidence": reply.get("confidence") or "low", "interpretations": views,
-                "offered_passage": reply.get("offered_passage"), "matter_facts": facts, "missing": reply.get("missing") or [],
+                "offered_passage": offered, "matter_facts": facts, "missing": reply.get("missing") or [],
                 "next_enquiries": [n for n in reply.get("next_enquiries") or [] if isinstance(n, dict)], "uncertainty": reply.get("uncertainty") or "",
                 "not_authorised": reply.get("not_authorised") or [], "client_versions": [f"{d['document_id']}:{d['version']}" for d in self.client]}

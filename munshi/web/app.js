@@ -117,7 +117,7 @@ function entry(e, f) {
     case "reply": case "review": {
       const run = f.runs[e.ref], r = run?.result || {}, [label, tone] = OUTCOME[r.outcome] || ["", ""];
       if (e.kind === "review") return row(e, "small", el("p", {}, `Munshi checked the new records before anyone asked. ${e.summary} `, link("See the check", () => open("run", e.ref))));
-      return row(e, "reply", el("p", {}, el("span", { class: "who" }, "Munshi "), el("span", { class: `state ${tone}` }, label)), el("p", { class: "words" }, human(r.answer || e.summary)),
+      return row(e, "reply", el("p", {}, el("span", { class: "who" }, "Munshi "), el("span", { class: `state ${tone}` }, label)), el("p", { class: "words" }, human(r.answer || e.summary).replace(/\s*Offered passage: null\s*$/, "")),
         r.next_steps?.length ? el("ul", { class: "list" }, r.next_steps.map((n) => el("li", {}, `${n.title}${n.owner ? `, ${person(n.owner)}` : ""}${n.due ? `, by ${when(n.due)}` : ""}`))) : null,
         el("div", { class: "row" }, me().external ? null : link("How this was worked out", () => open("run", e.ref)), r.report ? link("Open the research note", () => show("research")) : null, r.claims?.length && !r.report && !me().external ? el("span", { class: "note" }, `${count(r.claims.length, "statement")} with sources`) : null));
     }
@@ -178,12 +178,18 @@ function researchView() {
   return el("div", { class: "page" }, r ? [
     el("header", {}, el("p", { class: "note" }, "The point tested, not a conclusion"), el("h2", {}, `"${r.proposition || r.question}"`), el("p", { class: "note" }, `Research note, version ${a.version}. Confidence: ${r.confidence}. ${r.stop_reason || ""}`), a.status === "stale" ? el("p", { class: "state none" }, `Out of date: ${human(a.stale_reason)}`) : null),
     el("p", { class: "lead" }, r.position),
-    r.offered_passage ? el("section", {}, el("h3", {}, "The passage that was offered"), el("p", { class: "lead" }, String(r.offered_passage))) : null,
+    offeredPassage(r),
     r.interpretations?.length ? el("section", {}, el("h3", {}, "Competing readings"), el("div", { class: "two" }, r.interpretations.map((v) => el("div", { class: "slip" }, el("p", {}, v.view), v.weakness ? el("p", { class: "note" }, `Weak point: ${v.weakness}`) : null, el("p", { class: "note" }, v.unsupported ? "No checked finding supports this reading." : `Rests on ${v.findings.join(", ")}`))))) : null,
     el("section", {}, el("h3", {}, `Checked findings (${r.findings.length})`), r.findings.map(finding)),
     r.rejected?.length ? el("details", {}, el("summary", {}, `${count(r.rejected.length, "claim")} rejected by the check`), r.rejected.map((x) => el("div", { class: "slip" }, el("p", {}, x.text), el("p", { class: "state bad" }, x.why || "The cited sentences do not say this.")))) : null,
     el("div", { class: "two" }, listOf("Evidence the file does not have", r.missing?.map(String)), listOf("Next enquiries", r.next_enquiries?.map((n) => `${n.enquiry}${n.owner ? ` (${person(n.owner)})` : ""}${n.why ? `: ${n.why}` : ""}`)), listOf("Not authorised yet", r.not_authorised?.map(String))),
   ] : el("header", {}, el("h2", {}, "No research note yet"), el("p", { class: "lead" }, "Ask Munshi to research a legal point below, or play the supplied story until Kavya questions the note.")), searchPanel());
+}
+function offeredPassage(r) {
+  const o = r.offered, said = [r.offered_passage, o?.why].find((x) => x && !/^(null|none)$/i.test(String(x).trim()));
+  if (!said) return null;
+  return el("section", {}, el("h3", {}, "The passage that was offered"), o ? el("p", { class: o.supports_the_claim ? "state ok" : "state bad" }, o.supports_the_claim ? "Supports the claim" : "Does not support the claim") : null,
+    el("p", {}, String(said)), o?.document_id ? link("Open the judgment", () => open("judgment", o.document_id)) : null);
 }
 const listOf = (name, items) => (items?.length ? el("section", {}, el("h3", {}, name), el("ul", { class: "list" }, items.map((i) => el("li", {}, i)))) : null);
 const finding = (f) => el("div", { class: "slip" }, el("p", {}, el("span", { class: `stance ${f.stance}` }, `${f.id} ${f.stance}`), f.text), f.qualifier ? el("p", { class: "note" }, `Limit: ${f.qualifier}`) : null, el("blockquote", {}, f.evidence.text),
