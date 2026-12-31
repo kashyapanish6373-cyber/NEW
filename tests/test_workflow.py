@@ -46,6 +46,7 @@ def test_replay_command_survives_being_killed_and_resumed(tmp_path):
     import subprocess
     import sys
     import time
+    from pathlib import Path
 
     from munshi.config import ROOT
     from munshi.store import Store
@@ -54,6 +55,9 @@ def test_replay_command_survives_being_killed_and_resumed(tmp_path):
     first = subprocess.Popen(command, cwd=ROOT, env=os.environ, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     pid, end = None, time.time() + 40
     while time.time() < end and first.poll() is None:
+        if not Path(path).exists():  # opening it first would create it, and Windows then stops the replay from clearing it
+            time.sleep(0.02)
+            continue
         try:
             store = Store(path)
             item = store.row("select pid from inbox where status='working'")
